@@ -389,6 +389,17 @@ img {
     }
 }
 
+/* Phones in portrait only ever show a tall slice of the 1920x1080 photo, so they
+   get that slice as its own file (hero-image-portrait.webp: an 810x1080 crop
+   starting 777px from the left, 61 KB instead of 159 KB). The crop offset and
+   the 70% position below are chosen so the framing is identical to the full
+   image; if either changes, re-cut the crop. */
+@media screen and (max-width: 768px) and (max-aspect-ratio: 3/4) {
+    .hero {
+        background-image: url("/assets/images/hero-image-portrait.webp");
+    }
+}
+
 /* On portrait screens only a narrow slice of the photo fits: frame the sunset
    and swap the flat green wash for a lighter gradient so the photo shows. */
 @media screen and (max-width: 768px) {

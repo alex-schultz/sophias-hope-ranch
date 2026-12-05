@@ -117,7 +117,7 @@
     <link rel="preload" href="/assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Bump ?v= on styles.css/script.js whenever they change, so cached copies can't pair stale assets with new HTML -->
-    <link rel="stylesheet" href="styles.css?v=17">
+    <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 <!-- Skip to main content for accessibility -->
@@ -130,6 +130,8 @@
             <div class="logo">
                 <a href="#home" class="logo-link">
                     <img src="/assets/horse.webp"
+                         srcset="/assets/horse-160.webp 160w, /assets/horse-240.webp 240w, /assets/horse.webp 500w"
+                         sizes="80px"
                          alt="Sophia’s Hope Ranch Logo"
                          class="site-logo loaded no-border"
                          height="80px"
@@ -264,6 +266,8 @@
 
                 <div class="about-image">
                     <img src="/assets/images/woman-and-child.webp"
+                         srcset="/assets/images/woman-and-child-720.webp 720w, /assets/images/woman-and-child.webp 1365w"
+                         sizes="(max-width: 768px) calc(100vw - 30px), 548px"
                          class="loaded"
                          loading="lazy"
                          alt="Woman and her child walking in the grass with a sunset in the background"
@@ -904,6 +908,8 @@
             <div class="footer-section">
                 <div class="footer-logo">
                     <img src="assets/horse.webp"
+                         srcset="/assets/horse-160.webp 160w, /assets/horse-240.webp 240w, /assets/horse.webp 500w"
+                         sizes="75px"
                          alt="Sophia’s Hope Ranch Logo"
                          class="site-logo loaded no-border"
                          loading="lazy"
