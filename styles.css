@@ -143,13 +143,6 @@ img {
     height: 100%;
     object-fit: cover;
     border: none;
-    opacity: 0.85;
-    transition: opacity 0.3s ease;
-}
-
-.video-facade:hover img,
-.video-facade:focus img {
-    opacity: 1;
 }
 
 .video-facade .play-badge {
@@ -1237,6 +1230,18 @@ section {
     color: #b0c4b1;
     line-height: 1.6;
     margin-bottom: 1.5rem;
+}
+
+.footer-address {
+    color: #b0c4b1;
+    font-style: normal;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.footer-address a {
+    color: white;
+    text-decoration: underline;
 }
 
 .footer-section h2 {
