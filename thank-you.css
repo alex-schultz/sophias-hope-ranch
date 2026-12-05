@@ -1,4 +1,14 @@
 /* Thank-you page (post-donation). Builds on styles.css brand tokens. */
+
+/* Playfair Display italic: only this page uses it (verse and signature) */
+@font-face {
+    font-family: 'Playfair Display';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("assets/fonts/playfair-display-italic-latin.woff2") format("woff2");
+}
+
 .thank-you-page {
     background: #fffdf8;
 }
@@ -79,7 +89,7 @@
     pointer-events: none;
 }
 
-.ty-hearts i {
+.ty-hearts .icon {
     position: absolute;
     bottom: 22%;
     color: #e86a7a;
@@ -87,12 +97,12 @@
     animation: ty-float 3s ease-in 1; /* one pass; last heart finishes at 4.8s */
 }
 
-.ty-hearts i:nth-child(1) { left: 42%; font-size: 1rem;   animation-delay: 0.3s; }
-.ty-hearts i:nth-child(2) { left: 50%; font-size: 1.4rem; animation-delay: 0.6s; color: #f29aa5; }
-.ty-hearts i:nth-child(3) { left: 57%; font-size: 0.9rem; animation-delay: 0.9s; }
-.ty-hearts i:nth-child(4) { left: 46%; font-size: 1.2rem; animation-delay: 1.2s; color: #ffb84d; }
-.ty-hearts i:nth-child(5) { left: 54%; font-size: 1rem;   animation-delay: 1.5s; color: #f29aa5; }
-.ty-hearts i:nth-child(6) { left: 38%; font-size: 0.8rem; animation-delay: 1.8s; }
+.ty-hearts .icon:nth-child(1) { left: 42%; font-size: 1rem;   animation-delay: 0.3s; }
+.ty-hearts .icon:nth-child(2) { left: 50%; font-size: 1.4rem; animation-delay: 0.6s; color: #f29aa5; }
+.ty-hearts .icon:nth-child(3) { left: 57%; font-size: 0.9rem; animation-delay: 0.9s; }
+.ty-hearts .icon:nth-child(4) { left: 46%; font-size: 1.2rem; animation-delay: 1.2s; color: #ffb84d; }
+.ty-hearts .icon:nth-child(5) { left: 54%; font-size: 1rem;   animation-delay: 1.5s; color: #f29aa5; }
+.ty-hearts .icon:nth-child(6) { left: 38%; font-size: 0.8rem; animation-delay: 1.8s; }
 
 /* Body */
 .ty-body {
@@ -231,7 +241,7 @@
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
 }
 
-.ty-receipt i {
+.ty-receipt .icon {
     font-size: 1.4rem;
     color: var(--brand-bright);
     margin-top: 0.2rem;

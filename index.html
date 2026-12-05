@@ -15,9 +15,9 @@
     <!-- Content Security Policy -->
     <meta http-equiv="Content-Security-Policy" content="
       default-src 'self';
-      script-src 'self' https://cdnjs.cloudflare.com https://www.youtube.com 'sha256-qXGvj/7ZRFMipjrYS6egadN7kOqeqCwWP8giBm9clUM=';
-      style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com 'sha256-GlxMfbDl73kN2FaXl+u9fQBtHyzLwC2evwinuyKmgXM=' 'sha256-lqaUTp4AFIo+P2WUs81N56QrKUfr0hkCPnj7cX5YE1I=';
-      font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
+      script-src 'self' https://www.youtube.com 'sha256-qXGvj/7ZRFMipjrYS6egadN7kOqeqCwWP8giBm9clUM=';
+      style-src 'self' 'sha256-GlxMfbDl73kN2FaXl+u9fQBtHyzLwC2evwinuyKmgXM=' 'sha256-lqaUTp4AFIo+P2WUs81N56QrKUfr0hkCPnj7cX5YE1I=';
+      font-src 'self';
       img-src 'self' data: https://i.ytimg.com;
       connect-src 'self' https://venmo.com https://cash.app https://api.web3forms.com https://assets.mailerlite.com;
       frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com;
@@ -112,15 +112,12 @@
     <link rel="shortcut icon" href="/assets/favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
 
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
-          rel="stylesheet">
-
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fonts: self-hosted, declared in styles.css. Preload the two used above the fold. -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Bump ?v= on styles.css/script.js whenever they change, so cached copies can't pair stale assets with new HTML -->
-    <link rel="stylesheet" href="styles.css?v=16">
+    <link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
 <!-- Skip to main content for accessibility -->
@@ -212,7 +209,7 @@
                             aria-label="Play video: Sophia's Hope Ranch introduction">
                         <img src="https://i.ytimg.com/vi/vbiPtlPfs3Y/hqdefault.jpg" alt="" loading="lazy"
                              class="loaded no-border">
-                        <span class="play-badge"><i class="fas fa-play" aria-hidden="true"></i></span>
+                        <span class="play-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#play"/></svg></span>
                     </button>
                 </div>
             </div>
@@ -287,7 +284,7 @@
                         aria-label="Play video: A local family's adoption story">
                     <img src="https://i.ytimg.com/vi/cyucGXUa17Q/hqdefault.jpg" alt="" loading="lazy"
                          class="loaded no-border">
-                    <span class="play-badge"><i class="fas fa-play" aria-hidden="true"></i></span>
+                    <span class="play-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#play"/></svg></span>
                 </button>
             </div>
         </div>
@@ -308,7 +305,7 @@
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-icon">
-                        <i class="fas fa-brain" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#brain"/></svg>
                     </div>
                     <h3 class="accent serif">Trauma Recovery</h3>
                     <p>Trust-Based Relational Intervention (TBRI) for vulnerable children who have experienced
@@ -318,7 +315,7 @@
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <i class="fas fa-person" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#person"/></svg>
                     </div>
                     <h3 class="accent serif">Individual Therapy</h3>
                     <p>Tailored sessions for personal healing and growth; available for children, adults, and
@@ -327,7 +324,7 @@
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <i class="fas fa-people-group" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#people-group"/></svg>
                     </div>
                     <h3 class="accent serif">Family Therapy</h3>
                     <p>Strengthening family bonds and addressing collective challenges through personalized therapy
@@ -336,7 +333,7 @@
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <i class="fas fa-heart" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#heart"/></svg>
                     </div>
                     <h3 class="accent serif">Couples Therapy</h3>
                     <p>Reviving intimacy, building teamwork, and realizing your family's vision. Strong focus on
@@ -345,7 +342,7 @@
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <i class="fas fa-horse" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#horse"/></svg>
                     </div>
                     <h3 class="accent serif">Equine Therapy</h3>
                     <p>Leverage unique sensitivity of horses to facilitate emotional, mental, and physical
@@ -355,7 +352,7 @@
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <i class="fas fa-cube" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#cube"/></svg>
                     </div>
                     <h3 class="accent serif">Play Therapy</h3>
                     <p>Use children's natural medium of expression to help them communicate and resolve emotional or
@@ -365,7 +362,7 @@
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <i class="fas fa-palette" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#palette"/></svg>
                     </div>
                     <h3 class="accent serif">Expressive Arts Therapy</h3>
                     <p>Integrates multiple artistic modalities, including visual arts, music, dance, drama, poetry, and
@@ -374,7 +371,7 @@
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <i class="fas fa-dna" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#dna"/></svg>
                     </div>
                     <h3 class="accent serif">Workshop: Breaking Generational Curses</h3>
                     <p>Addressing and overcoming patterns crossed through generations. We evaluate environmental and
@@ -383,7 +380,7 @@
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <i class="fas fa-hands-holding-child" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#hands-holding-child"/></svg>
                     </div>
                     <h3 class="accent serif">Workshop: Parenting</h3>
                     <p>Learn and develop new strategies for parenting. Connecting, empowering, and correcting are the
@@ -665,7 +662,7 @@
             <dialog class="board-dialog" id="board-dialog" aria-labelledby="board-dialog-name">
                 <div class="dialog-content">
                     <button type="button" class="dialog-close" aria-label="Close bio">
-                        <i class="fas fa-xmark" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#xmark"/></svg>
                     </button>
                     <div class="dialog-header">
                         <img class="dialog-img no-border loaded" src="" alt="">
@@ -713,7 +710,7 @@
                 <div class="contact-info">
                     <h3 class="accent serif">Contact Information</h3>
                     <div class="contact-item">
-                        <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-check"/></svg>
                         <div>
                             <h4>Schedule an Appointment</h4>
                             <p>Book a session with Theresa Schultz online through Headway.</p>
@@ -727,7 +724,7 @@
                     </div>
 
                     <div class="contact-item">
-                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#phone"/></svg>
                         <div>
                             <h4>Phone</h4>
                             <a href="tel:+15033815391">(503) 381-5391</a>
@@ -735,7 +732,7 @@
                     </div>
 
                     <div class="contact-item">
-                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#envelope"/></svg>
                         <div>
                             <h4>Email</h4>
                             <a href="mailto:theresa@sophiashoperanch.org">theresa@sophiashoperanch.org</a>
@@ -743,7 +740,7 @@
                     </div>
 
                     <div class="contact-item">
-                        <i class="fas fa-location-dot" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#location-dot"/></svg>
                         <div>
                             <h4>Location</h4>
                             <address>
@@ -755,7 +752,7 @@
                     </div>
 
                     <div class="contact-item">
-                        <i class="fas fa-clock" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#clock"/></svg>
                         <div>
                             <h4>Hours</h4>
                             <p>Office: Mon-Fri 8AM-6PM</p>
@@ -840,7 +837,7 @@
             <div class="donate-grid">
                 <div class="donate-card">
                     <div class="donate-icon">
-                        <i class="fas fa-credit-card" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#credit-card"/></svg>
                     </div>
                     <h3 class="accent serif">Card or Bank</h3>
                     <p>Give securely by credit card, debit card, or bank transfer</p>
@@ -853,7 +850,7 @@
                 </div>
                 <div class="donate-card">
                     <div class="donate-icon">
-                        <i class="fab fa-cc-paypal" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#cc-paypal"/></svg>
                     </div>
                     <h3 class="accent serif">Venmo</h3>
                     <p>Send your donation securely through Venmo</p>
@@ -866,7 +863,7 @@
 
                 <div class="donate-card">
                     <div class="donate-icon">
-                        <i class="fas fa-dollar-sign" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#dollar-sign"/></svg>
                     </div>
                     <h3 class="accent serif">Cash App</h3>
                     <p>Send your donation securely through Cash App</p>
@@ -879,7 +876,7 @@
 
                 <div class="donate-card">
                     <div class="donate-icon">
-                        <i class="fas fa-money-check" aria-hidden="true"></i>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#money-check"/></svg>
                     </div>
                     <h3 class="accent serif">Check</h3>
                     <p>Send your donation via check</p>
@@ -921,13 +918,10 @@
                        target="_blank" rel="noopener noreferrer">Open in Google Maps<span class="sr-only"> (opens in a new tab)</span></a>
                 </address>
                 <div class="social-links">
-                    <a href="https://www.facebook.com/profile.php?id=61565293413895" aria-label="Follow us on Facebook"><i
-                            class="fab fa-facebook" aria-hidden="true"></i></a>
-                    <a href="https://www.instagram.com/sophiashoperanch" aria-label="Follow us on Instagram"><i
-                            class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=61565293413895" aria-label="Follow us on Facebook"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#facebook"/></svg></a>
+                    <a href="https://www.instagram.com/sophiashoperanch" aria-label="Follow us on Instagram"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#instagram"/></svg></a>
                     <a href="https://www.linkedin.com/company/sophiashoperanch" target="_blank"
-                       rel="noopener noreferrer" aria-label="Follow us on LinkedIn (opens in a new tab)"><i
-                            class="fab fa-linkedin" aria-hidden="true"></i></a>
+                       rel="noopener noreferrer" aria-label="Follow us on LinkedIn (opens in a new tab)"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#linkedin"/></svg></a>
                 </div>
             </div>
 

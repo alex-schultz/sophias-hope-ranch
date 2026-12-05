@@ -1,3 +1,20 @@
+/* Self-hosted fonts: Latin subset, one variable file per family covering weights 400-700 */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("assets/fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("assets/fonts/playfair-display-latin.woff2") format("woff2");
+}
+
 /* Brand palette: change colors here, not inline */
 :root {
     --brand: #2c5530;          /* deep forest green: headings, accents, decorative icons */
@@ -63,6 +80,15 @@ img {
 
 .italic {
     font-style: italic;
+}
+
+/* Icons: <svg class="icon"><use href="assets/icons.svg#name"/></svg>. Sized by font-size, colored by color. */
+.icon {
+    width: 1.25em;
+    height: 1em;
+    fill: currentColor;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
 }
 
 .serif {
@@ -813,7 +839,7 @@ section {
     transform: scale(1.1);
 }
 
-.service-icon i {
+.service-icon .icon {
     font-size: 2rem;
     color: white;
 }
@@ -980,7 +1006,7 @@ section {
     margin-bottom: 2rem;
 }
 
-.contact-item i {
+.contact-item .icon {
     font-size: 1.5rem;
     color: var(--brand-bright);
     margin-top: 0.25rem;
@@ -1162,7 +1188,7 @@ section {
     transform: scale(1.1);
 }
 
-.donate-icon i {
+.donate-icon .icon {
     font-size: 2rem;
     color: white;
 }
@@ -1219,11 +1245,6 @@ section {
     font-size: 1.5rem;
     font-weight: 600;
     margin-bottom: 1rem;
-}
-
-.footer-logo i {
-    font-size: 1.8rem;
-    color: var(--brand-bright);
 }
 
 .footer-section p {
