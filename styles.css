@@ -1434,14 +1434,6 @@ section {
     font-family: inherit;
 }
 
-.tier-btn:disabled {
-    border-color: var(--field-border);
-    color: var(--text-muted);
-    background: transparent;
-    cursor: not-allowed;
-    transform: none;
-}
-
 .adopt-disclosure {
     max-width: 850px;
     margin: 0 auto;
@@ -1532,12 +1524,6 @@ section {
     outline-offset: 2px;
 }
 
-.adopt-option input:disabled + label {
-    cursor: not-allowed;
-    color: var(--text-muted);
-    background: var(--surface-alt);
-}
-
 .adopt-animal-choices .adopt-option label {
     flex-direction: column;
     gap: 0.35rem;
@@ -1603,11 +1589,6 @@ section {
     padding: 15px 0;
     font-weight: 600;
     color: var(--text-muted);
-}
-
-.adopt-note a {
-    color: var(--cta-solid);
-    font-weight: 600;
 }
 
 .adopt-note {

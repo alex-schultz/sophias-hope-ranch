@@ -37,9 +37,9 @@ The "Adopt a Horse" section on the home page is a symbolic adoption program. Eve
 change is plain HTML in `index.html`:
 
 - **Animals**: one `<article class="animal-card">` each. Photos live in `assets/images/herd-NAME.webp` (800x1000)
-  and `herd-NAME-400.webp` (400x500). Add the animal to the `<select>` in `certificate.html` too.
-- **Giving levels**: one `<div class="tier-card">` each. `data-amount` is the price in whole dollars,
-  `data-recurring` says whether it repeats, and `data-recommended` marks the level preselected in the dialog.
+  and `herd-NAME-400.webp` (400x500).
+- **Giving levels**: one `<div class="tier-card">` each. `data-recommended` marks the level preselected in the
+  dialog. The price shown is text only; the amount charged comes from the Stripe link.
 - **Campaign banner**: the `campaign-banner` link at the top of the hero. Delete it (and the "Adopt a Horse" menu
   and footer links) when no campaign is running.
 
@@ -60,14 +60,14 @@ Each link:
 To add an animal, create four products and Payment Links the same way (one per level) and add them to
 `ADOPT_TIER_LINKS`. To change a price, add a new price to each of that level's products and update its links.
 
-A level with no link falls back to the general donation link with the amount prefilled if it is one-time, and
-shows "Coming soon" if it is recurring (the general link cannot take a recurring gift). The site also appends
-`?client_reference_id=adopt_ANIMAL_LEVEL` to every link as a backup record on the Checkout Session.
+The site also appends `?client_reference_id=adopt_ANIMAL_LEVEL` to every link as a backup record on the Checkout
+Session. If an animal has no link for a level, the dialog says that level is not available for that animal.
 
 ## Certificates
 
-`certificate.html` is an unlisted page for volunteers: type the name, pick the animal and level, then print or save
-as PDF (landscape, with background graphics on). Nothing typed there is saved or sent anywhere.
+Certificates are not sent automatically. When an adoption comes in, a volunteer opens the payment in the Stripe
+Dashboard (it shows the animal, the level and the name to print), fills in the Word certificate template, and
+emails it to the donor. The template is kept outside this repository.
 
 # Standards
 

@@ -155,16 +155,9 @@ document.addEventListener("DOMContentLoaded", () => {
 // of truth; this builds the dialog's choices from them and sends the donor to
 // Stripe with the chosen animal and level attached.
 //
-// ADOPT_TIER_LINKS: Stripe Payment Links per giving level (see README). Each
-// entry is either
-//   - an object with one link per animal: { mimosa: 'https://…', milo: 'https://…' }
-//     (preferred: the link itself tells Stripe who was adopted), or
-//   - a single link shared by every animal: 'https://…'
-// Until a level has a link:
-//   - one-time levels fall back to the general donation link with the amount
-//     prefilled (the donor can still change it);
-//   - recurring levels are shown as "Coming soon", because the general link
-//     can only charge once and must never stand in for a monthly/yearly gift.
+// ADOPT_TIER_LINKS: one Stripe Payment Link per giving level per animal (see
+// README). The link itself tells Stripe who was adopted: its product is named
+// after the animal and it asks for the name to print on the certificate.
 const ADOPT_TIER_LINKS = {
     'carrot-club': {
         mimosa: 'https://donate.stripe.com/fZu4gyh0Y1Ss2mfcTA0Ny03',
@@ -191,7 +184,6 @@ const ADOPT_TIER_LINKS = {
         peter: 'https://buy.stripe.com/dRm28qcKIgNmgd58Dk0Ny0i'
     }
 };
-const ADOPT_FALLBACK_LINK = 'https://donate.stripe.com/5kQfZg120eFe8KDg5M0Ny00';
 
 document.addEventListener('DOMContentLoaded', () => {
     const dialog = document.getElementById('adopt-dialog');
@@ -211,19 +203,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const tiers = [...document.querySelectorAll('.tier-card')].map(card => {
         const id = card.dataset.tier;
-        const recurring = card.dataset.recurring === 'true';
-        const links = ADOPT_TIER_LINKS[id] || '';
+        const links = ADOPT_TIER_LINKS[id] || {};
         return {
             id,
             name: card.querySelector('h4').textContent.trim(),
             price: card.querySelector('.tier-price').textContent.replace(/\s+/g, ' ').trim(),
-            amount: Number(card.dataset.amount),
             summary: card.dataset.summary || '',
             recommended: card.hasAttribute('data-recommended'),
-            recurring,
-            // The level's own Stripe link for this animal, or '' if there is none
-            linkFor: (animalId) => (typeof links === 'string' ? links : links[animalId] || ''),
-            available: !recurring || (typeof links === 'string' ? Boolean(links) : Object.keys(links).length > 0),
+            linkFor: (animalId) => links[animalId] || '',
             card
         };
     });
@@ -234,11 +221,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const checkout = dialog.querySelector('.adopt-checkout');
     const checkoutLabel = dialog.querySelector('.adopt-checkout-label');
     const hint = dialog.querySelector('.adopt-hint');
-    const giftNote = dialog.querySelector('.adopt-gift-note');
     const placeholderSrc = dialogImg.getAttribute('src');
 
     // One radio + label pair per choice
-    const buildOption = (group, value, labelNodes, disabled) => {
+    const buildOption = (group, value, labelNodes) => {
         const option = document.createElement('div');
         option.className = 'adopt-option';
         const input = document.createElement('input');
@@ -246,7 +232,6 @@ document.addEventListener('DOMContentLoaded', () => {
         input.name = group;
         input.value = value;
         input.id = `adopt-${group}-${value}`;
-        input.disabled = disabled;
         const label = document.createElement('label');
         label.htmlFor = input.id;
         label.append(...labelNodes);
@@ -267,7 +252,7 @@ document.addEventListener('DOMContentLoaded', () => {
         thumb.alt = '';
         thumb.className = 'loaded';
         thumb.dataset.animal = animal.id;
-        animalOptions.append(buildOption('animal', animal.id, [thumb, span('', animal.name)], false));
+        animalOptions.append(buildOption('animal', animal.id, [thumb, span('', animal.name)]));
     });
 
     const tierOptions = dialog.querySelector('.adopt-tier-choices .adopt-options');
@@ -275,15 +260,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const text = span('adopt-tier-text', '');
         text.append(
             span('adopt-tier-name', tier.name),
-            span('adopt-tier-summary', tier.available ? tier.summary : 'Coming soon')
+            span('adopt-tier-summary', tier.summary)
         );
-        tierOptions.append(buildOption('tier', tier.id, [text, span('adopt-tier-price', tier.price)], !tier.available));
-
-        if (!tier.available) {
-            const btn = tier.card.querySelector('.tier-btn');
-            btn.disabled = true;
-            btn.textContent = 'Coming soon';
-        }
+        tierOptions.append(buildOption('tier', tier.id, [text, span('adopt-tier-price', tier.price)]));
     });
 
     const form = dialog.querySelector('.adopt-form');
@@ -293,16 +272,11 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const checkoutUrl = (animal, tier) => {
-        const ownLink = tier.linkFor(animal.id);
-        // A recurring level must never fall back to the one-time donation link
-        if (!ownLink && tier.recurring) return '';
-        const url = new URL(ownLink || ADOPT_FALLBACK_LINK);
-        if (!ownLink) {
-            url.searchParams.set('prefilled_amount', String(tier.amount * 100)); // cents
-        }
-        // Backup record of who was adopted (letters, digits, dashes and underscores
-        // only). Stripe keeps it on the Checkout Session, which the Dashboard's
-        // payment page does not show, so per-animal links are the primary record.
+        const link = tier.linkFor(animal.id);
+        if (!link) return '';
+        const url = new URL(link);
+        // Backup record of who was adopted, kept by Stripe on the Checkout Session
+        // (letters, digits, dashes and underscores only)
         url.searchParams.set('client_reference_id', `adopt_${animal.id}_${tier.id}`);
         return url.toString();
     };
@@ -329,24 +303,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 : !tier ? 'Choose a giving level to continue.'
                 : `${tier.name} is not available for ${animal.name} yet. Please choose another level.`;
         }
-
-        // Dedicated links ask for the certificate name at checkout; the fallback link cannot
-        if (tier && animal && tier.linkFor(animal.id)) {
-            giftNote.textContent = 'Giving this as a gift? Put the recipient\u2019s name on the certificate and add a gift message at checkout. ';
-        } else {
-            const mail = document.createElement('a');
-            mail.href = 'mailto:theresa@sophiashoperanch.org?subject=' + encodeURIComponent('Adopt a Horse certificate name');
-            mail.textContent = 'email us the recipient\u2019s name';
-            giftNote.replaceChildren('Giving this as a gift? After checkout, ', mail, ' for the certificate. ');
-        }
     };
 
     form.addEventListener('change', render);
     form.addEventListener('submit', (e) => e.preventDefault());
 
     const openDialog = (animalId, tierId) => {
-        const defaultTier = tiers.find(t => t.recommended && t.available) || tiers.find(t => t.available);
-        const tierToCheck = tierId || (defaultTier && defaultTier.id);
+        const tierToCheck = tierId || (tiers.find(t => t.recommended) || tiers[0]).id;
 
         form.querySelectorAll('input').forEach(input => {
             input.checked = input.value === (input.name === 'animal' ? animalId : tierToCheck);
