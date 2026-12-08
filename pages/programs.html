@@ -1,0 +1,47 @@
+---
+layout: page
+permalink: /programs/
+title: Programs
+h1: "Outpatient & Extended Stay Counseling Programs"
+seo_title: "Outpatient & Extended Stay Programs | Sophia's Hope Ranch, Boerne TX"
+description: "Faith-centered outpatient counseling and an immersive extended stay program for children, adults and families at Sophia's Hope Ranch in Boerne, TX."
+lead: "Families are our clients, not just individuals. Our structured programs are designed for lasting transformation."
+last_modified: 2026-12-08
+faq_heading: "Program Questions"
+faqs:
+  - q: "What is the difference between the outpatient and extended stay programs?"
+    a: "In the Extensive Outpatient Program, you come to the ranch for scheduled sessions and go home in between. The Extended Stay Program is immersive: individuals or families stay in a supportive, therapeutic environment with 24/7 care, daily therapy sessions and equine therapy."
+  - q: "What ages do you serve?"
+    a: "The Extensive Outpatient Program serves children ages 2 and up and adults. The Extended Stay Program serves individuals ages 5 and up, or whole families."
+  - q: "Is the Extended Stay Program faith-based?"
+    a: "Yes. The Extended Stay Program follows a structured, faith-centered recovery process, alongside daily therapy, group therapy, crisis intervention support and equine therapy."
+  - q: "How do we find out which program fits our family?"
+    a: "Contact us and tell us what is going on. We will talk through your family's needs and recommend a starting point. Call (503) 381-5391 or send a message from our contact page."
+---
+<section class="programs" aria-labelledby="programs-heading">
+    <div class="container">
+        <div class="section-header">
+            <h2 id="programs-heading" class="accent serif">Treatment Programs</h2>
+            <p class="section-subtitle">Individualized treatment plans are developed for all members of the
+                family, whichever program you choose.</p>
+        </div>
+
+{% include program-cards.html %}
+    </div>
+</section>
+
+<section class="prose-section section-alt" aria-labelledby="included-heading">
+    <div class="container prose">
+        <h2 id="included-heading">What Your Plan Can Include</h2>
+        <p>Both programs draw on the same set of services. Your plan is built around your family and may
+            include:</p>
+        <ul>
+            {% assign services = site.services | sort: "order" %}
+            {% for service in services %}
+            <li><a href="{{ service.url }}">{{ service.title | escape }}</a></li>
+            {% endfor %}
+        </ul>
+        <p>Care is led by <a href="/about/#theresa-schultz">Theresa Schultz, LCSW</a>, a trauma and attachment
+            specialist with more than 30 years of experience serving children and families.</p>
+    </div>
+</section>

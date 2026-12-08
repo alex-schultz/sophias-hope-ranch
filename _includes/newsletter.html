@@ -1,0 +1,20 @@
+    <!-- Newsletter Section -->
+    <section id="newsletter" class="newsletter" aria-labelledby="newsletter-heading">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="newsletter-heading" class="accent serif">Join Our Mailing List</h2>
+                <p class="section-subtitle">Get updates on new programs, upcoming events, and stories of hope
+                    delivered to your inbox.</p>
+            </div>
+            <!-- method="post" so a native (no-JS) submit never puts the email in the URL -->
+            <form class="newsletter-form" method="post" aria-labelledby="newsletter-heading">
+                <div class="form-group">
+                    <label for="newsletter-email">Email Address <span class="required" aria-hidden="true">*</span></label>
+                    <input type="email" id="newsletter-email" name="email" required aria-required="true"
+                           placeholder="janedoe@example.com" autocomplete="email">
+                </div>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+                <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>

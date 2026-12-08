@@ -1,0 +1,14 @@
+{% comment %} One card per file in _services/, in `order`. Add a service file and it appears here automatically. {% endcomment %}
+<div class="services-grid">
+    {% assign services = site.services | sort: "order" %}
+    {% for service in services %}
+    <div class="service-card">
+        <div class="service-icon">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#{{ service.icon }}"/></svg>
+        </div>
+        <h3 class="accent serif"><a href="{{ service.url }}">{{ service.title | escape }}</a></h3>
+        <p>{{ service.summary }}</p>
+        <a href="{{ service.url }}" class="card-link" aria-hidden="true" tabindex="-1">Learn more &rarr;</a>
+    </div>
+    {% endfor %}
+</div>

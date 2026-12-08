@@ -6,6 +6,31 @@ Website for non-profit Sophia's Hope Ranch.
 
 If you would like to improve this site, please open an issue.
 
+# Site structure
+
+The site is built by Jekyll, which GitHub Pages runs automatically on every push to `main`. There is no build step
+to run by hand and nothing generated is committed.
+
+| What | Where |
+|---|---|
+| Home page | `index.html` |
+| About, Contact, Services, Programs, Adopt a Horse, Donate | `pages/` |
+| One page per service (`/services/NAME/`) | `_services/NAME.md` |
+| Header, footer, page head, FAQ, call to action, structured data | `_includes/` |
+| Page shells | `_layouts/` |
+| Phone, email, address, hours, booking link, asset versions | `_config.yml` |
+
+- **Add a service**: copy a file in `_services/`, change its front matter and text. It appears in the services grid,
+  the footer, the sitemap and `llms.txt` automatically.
+- **SEO fields** live at the top of each page: `seo_title` (browser/search title), `description`, `h1`, and `faqs`.
+  The `faqs` list renders on the page and also produces the FAQ structured data, so edit it in one place.
+- **After editing `styles.css` or `script.js`**, bump `css_version` / `js_version` in `_config.yml`.
+- **Do not edit `_includes/robots-script.html`**: its exact bytes are allow-listed by hash in the Content Security
+  Policy in `_includes/head.html`.
+- **Old links** such as `/#donate` are redirected to the new pages by `LEGACY_ANCHORS` at the top of `script.js`.
+
+To preview locally: `gem install jekyll -v 3.10.0 && jekyll serve`, then open http://localhost:4000.
+
 # Form & Mailing List Setup
 
 The site uses two free services for its forms. Both are configured; if a key is ever removed or breaks, the forms
@@ -16,7 +41,7 @@ fail gracefully (the contact form offers a mailto fallback).
 The "Send Us a Message" form delivers submissions to `theresa@sophiashoperanch.org` via [Web3Forms](https://web3forms.com)
 (free tier: 250 submissions/month). The reply-to is set to the visitor's email.
 
-The access key lives in a hidden input in `index.html` and is public-safe to commit. The key was created under
+The access key lives in a hidden input in `_includes/contact-grid.html` and is public-safe to commit. The key was created under
 `alex@sophiashoperanch.org`, with delivery routed to Theresa via the account's **Linked Email** setting — to change
 where submissions go, update that setting in the Web3Forms dashboard rather than the code. Sending to multiple
 recipients (`ccemail`) requires the Pro plan.
@@ -33,14 +58,14 @@ appear as active after clicking it — the site's success message already tells 
 
 # Adopt a Horse campaign
 
-The "Adopt a Horse" section on the home page is a symbolic adoption program. Everything a volunteer is likely to
-change is plain HTML in `index.html`:
+The "Adopt a Horse" page (`/adopt-a-horse/`) is a symbolic adoption program. Everything a volunteer is likely to
+change is plain HTML in `_includes/adopt-body.html`:
 
 - **Animals**: one `<article class="animal-card">` each. Photos live in `assets/images/herd-NAME.webp` (800x1000)
   and `herd-NAME-400.webp` (400x500).
 - **Giving levels**: one `<div class="tier-card">` each. `data-recommended` marks the level preselected in the
   dialog. The price shown is text only; the amount charged comes from the Stripe link.
-- **Campaign banner**: the `campaign-banner` link at the top of the hero. Delete it (and the "Adopt a Horse" menu
+- **Campaign banner**: the `campaign-banner` link at the top of the hero in `index.html`. Delete it (and the "Adopt a Horse" menu
   and footer links) when no campaign is running.
 
 ## Stripe links

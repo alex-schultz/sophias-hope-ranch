@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{% include page-hero.html %}
+
+{{ content }}
+
+{% include faq.html %}
+
+{% unless page.hide_cta %}{% include cta.html %}{% endunless %}

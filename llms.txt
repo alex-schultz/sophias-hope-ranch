@@ -1,0 +1,29 @@
+---
+layout: null
+---
+# Sophia's Hope Ranch
+
+> Sophia's Hope Ranch is a faith-centered, 501(c)(3) nonprofit counseling ranch in Boerne, Texas, serving San Antonio and the Texas Hill Country. It offers Christian counseling, equine therapy, and trauma and attachment therapy for children, adults, couples and families.
+
+- Founder: Theresa Schultz, LCSW (Licensed Clinical Social Worker), a trauma and attachment specialist with more than 30 years serving children and families as a foster mom, CASA volunteer and therapist.
+- Address: {{ site.street }}, {{ site.city }}, {{ site.region }} {{ site.postal_code }} (about 30 miles northwest of downtown San Antonio along I-10)
+- Phone: {{ site.phone_display }}
+- Email: {{ site.email }}
+- Office hours: {{ site.hours_display }}
+- Who it serves: children ages 2 and up, teens, adults, couples and families, including veterans, first responders, and adoptive and foster families.
+- Booking: online through Headway, by phone, or through the contact page.
+
+## Services
+
+{% assign services = site.services | sort: "order" -%}
+{% for service in services -%}
+- [{{ service.title }}]({{ site.url }}{{ service.url }}): {{ service.summary }}
+{% endfor %}
+## Pages
+
+- [Home]({{ site.url }}/): Overview, who we help, founder, and common questions
+- [About]({{ site.url }}/about/): Mission, Theresa Schultz, LCSW, and the board of directors
+- [Programs]({{ site.url }}/programs/): Extensive Outpatient Program and Extended Stay Program
+- [Contact]({{ site.url }}/contact/): Booking, phone, email, address and hours
+- [Adopt a Horse]({{ site.url }}/adopt-a-horse/): Symbolic adoption of the ranch's therapy animals
+- [Donate]({{ site.url }}/donate/): Ways to give

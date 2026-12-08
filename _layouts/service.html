@@ -1,0 +1,46 @@
+---
+layout: default
+---
+{% include page-hero.html %}
+
+<section class="prose-section" aria-label="{{ page.title | escape }}">
+    <div class="container prose">
+{{ content }}
+    </div>
+</section>
+
+<section class="provider section-alt" aria-labelledby="provider-heading">
+    <div class="container provider-inner">
+        <img src="/assets/images/theresa-schultz.webp"
+             alt="Theresa Schultz, LCSW, founder of Sophia's Hope Ranch"
+             loading="lazy"
+             class="provider-img loaded">
+        <div>
+            <h2 id="provider-heading" class="accent serif">Led by Theresa Schultz, LCSW</h2>
+            <p>Sophia's Hope Ranch was founded and is led by Theresa Schultz, a Licensed Clinical Social Worker
+                and trauma and attachment specialist. For more than 30 years she has served children and families
+                as a foster mom, CASA volunteer, and therapist. She is also an adoptive mom, so she knows this
+                road from both sides.</p>
+            <p><a href="/about/#theresa-schultz">Read Theresa's story</a></p>
+        </div>
+    </div>
+</section>
+
+{% include faq.html %}
+
+<section class="related" aria-labelledby="related-heading">
+    <div class="container">
+        <div class="section-header">
+            <h2 id="related-heading" class="accent serif">Other Services at the Ranch</h2>
+            <p class="section-subtitle">Most families use more than one. Your plan is built around what you need.</p>
+        </div>
+        <ul class="related-list">
+            {% assign services = site.services | sort: "order" %}
+            {% for service in services %}{% unless service.url == page.url %}
+            <li><a href="{{ service.url }}"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#{{ service.icon }}"/></svg> {{ service.title | escape }}</a></li>
+            {% endunless %}{% endfor %}
+        </ul>
+    </div>
+</section>
+
+{% include cta.html %}

@@ -1,0 +1,21 @@
+<!-- Page header for every page except the home page: breadcrumbs, the page's one H1, and a short lead -->
+<section class="page-hero" aria-labelledby="page-heading">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+                <li><a href="/">Home</a></li>
+                {% if page.collection == "services" %}<li><a href="/services/">Services</a></li>{% endif %}
+                <li aria-current="page">{{ page.title | escape }}</li>
+            </ol>
+        </nav>
+        <h1 id="page-heading" class="serif">{{ page.h1 | default: page.title | escape }}</h1>
+        {% if page.lead %}<p class="page-lead">{{ page.lead }}</p>{% endif %}
+        {% if page.collection == "services" %}
+        <div class="hero-buttons">
+            <a href="/contact/" class="btn btn-primary">Get Help Today</a>
+            <a href="{{ site.headway_url | escape }}" class="btn btn-secondary"
+               target="_blank" rel="noopener noreferrer">Book on Headway<span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+        {% endif %}
+    </div>
+</section>

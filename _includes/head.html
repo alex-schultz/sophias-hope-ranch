@@ -1,0 +1,57 @@
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page.seo_title | default: page.title | escape }}</title>
+
+    <!-- SEO Meta Tags: set seo_title and description in each page's front matter -->
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta name="author" content="Sophia's Hope Ranch">
+
+    <!-- Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      script-src 'self' https://www.youtube.com 'sha256-qXGvj/7ZRFMipjrYS6egadN7kOqeqCwWP8giBm9clUM=';
+      style-src 'self' 'sha256-GlxMfbDl73kN2FaXl+u9fQBtHyzLwC2evwinuyKmgXM=' 'sha256-lqaUTp4AFIo+P2WUs81N56QrKUfr0hkCPnj7cX5YE1I=';
+      font-src 'self';
+      img-src 'self' data: https://i.ytimg.com;
+      connect-src 'self' https://venmo.com https://cash.app https://api.web3forms.com https://assets.mailerlite.com;
+      frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com;
+      object-src 'self';
+      base-uri 'self';
+      form-action 'self' https://api.web3forms.com;
+    ">
+
+    <!-- Schema -->
+{% include schema.html %}
+
+    <!-- Robots: this inline script is allowed by its hash in the Content Security Policy above.
+         Changing a single character (even whitespace) in _includes/robots-script.html breaks it. -->
+{% include robots-script.html %}
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:site_name" content="Sophia's Hope Ranch">
+    <meta property="og:title" content="{{ page.seo_title | default: page.title | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    <meta property="og:image" content="{{ site.url }}/assets/og-image.webp">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page.seo_title | default: page.title | escape }}">
+    <meta name="twitter:description" content="{{ page.description | escape }}">
+    <meta name="twitter:image" content="{{ site.url }}/assets/og-image.webp">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}"/>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="shortcut icon" href="/assets/favicon/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+
+    <!-- Fonts: self-hosted, declared in styles.css. Preload the two used above the fold. -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Version numbers live in _config.yml (css_version / js_version) -->
+    <link rel="stylesheet" href="/styles.css?v={{ site.css_version }}">

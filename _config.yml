@@ -1,0 +1,48 @@
+# Site settings. GitHub Pages builds this site with Jekyll on every push to main.
+# Values here are available in every page as {{ site.NAME }}.
+title: "Sophia's Hope Ranch"
+url: "https://sophiashoperanch.org"
+tagline: "Healing Hearts, Restoring Hope"
+
+# Contact details: change them here and every page, footer and schema block updates.
+phone_display: "(503) 381-5391"
+phone_e164: "+15033815391"
+email: "theresa@sophiashoperanch.org"
+street: "334 Sisterdale Rd"
+city: "Boerne"
+region: "TX"
+postal_code: "78006"
+hours_display: "Monday to Friday, 8 AM to 6 PM"
+maps_url: "https://www.google.com/maps/search/?api=1&query=Sophia%27s+Hope+Ranch%2C+334+Sisterdale+Rd%2C+Boerne%2C+TX+78006&query_place_id=ChIJGTeX51d3XIYRA3FAkRBkBps"
+headway_url: "https://care.headway.co/providers/theresa-schultz?utm_source=pem&utm_medium=direct_link&utm_campaign=223941"
+
+# Bump these whenever styles.css / script.js change, so cached copies can't pair stale assets with new HTML.
+css_version: 24
+js_version: 15
+
+# One file per service in _services/. Each becomes /services/FILE-NAME/.
+collections:
+  services:
+    output: true
+    permalink: /services/:name/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      path: ""
+      type: services
+    values:
+      layout: service
+
+markdown: kramdown
+
+exclude:
+  - README.md
+  - .idea
+  - .github
+  - Gemfile
+  - Gemfile.lock
+  - vendor
