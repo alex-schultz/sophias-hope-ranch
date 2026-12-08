@@ -1,0 +1,21 @@
+{% comment %}
+  Questions and answers come from the `faqs` list in the page's front matter.
+  The same list also feeds the FAQPage structured data in schema.html, so the two never drift apart.
+{% endcomment %}
+{% if page.faqs %}
+<section id="faq" class="faq" aria-labelledby="faq-heading">
+    <div class="container">
+        <div class="section-header">
+            <h2 id="faq-heading" class="accent serif">{{ page.faq_heading | default: "Frequently Asked Questions" }}</h2>
+        </div>
+        <div class="faq-list">
+            {% for item in page.faqs %}
+            <div class="faq-item">
+                <h3>{{ item.q | escape }}</h3>
+                <p>{{ item.a | escape }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}

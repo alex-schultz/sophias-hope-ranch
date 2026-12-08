@@ -1,3 +1,18 @@
+// Old single-page links (sophiashoperanch.org/#donate and friends) may still be
+// out there in emails, flyers and social posts. Send them to the page that
+// now holds that section.
+const LEGACY_ANCHORS = {
+    '#donate': '/donate/',
+    '#adopt-a-horse': '/adopt-a-horse/',
+    '#contact': '/contact/',
+    '#board': '/about/#board',
+    '#programs': '/programs/',
+    '#adoption-story': '/#stories'
+};
+if (window.location.pathname === '/' && LEGACY_ANCHORS[window.location.hash]) {
+    window.location.replace(LEGACY_ANCHORS[window.location.hash]);
+}
+
 // Mobile Navigation Toggle
 const navToggle = document.querySelector('.nav-toggle');
 const navMenu = document.querySelector('.nav-menu');
@@ -13,6 +28,7 @@ const closeNavMenu = () => {
     }
     navMenu.classList.remove('active');
     navToggle.setAttribute('aria-expanded', 'false');
+    document.querySelectorAll('.has-submenu.open .submenu-toggle').forEach(btn => btn.click());
 };
 
 navToggle.addEventListener('click', () => {
@@ -21,6 +37,33 @@ navToggle.addEventListener('click', () => {
     // Update ARIA attribute
     const isExpanded = navMenu.classList.contains('active');
     navToggle.setAttribute('aria-expanded', isExpanded.toString());
+});
+
+// Services submenu. Desktop opens it on hover (CSS); the arrow button opens it
+// for keyboard, touch and the mobile menu, where it works as an accordion.
+document.querySelectorAll('.has-submenu').forEach(item => {
+    const toggle = item.querySelector('.submenu-toggle');
+    const setOpen = (open) => {
+        item.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open.toString());
+    };
+
+    toggle.addEventListener('click', () => setOpen(!item.classList.contains('open')));
+
+    // Close when focus moves elsewhere, or when the mouse leaves on desktop
+    item.addEventListener('focusout', (e) => {
+        if (e.relatedTarget && !item.contains(e.relatedTarget)) setOpen(false);
+    });
+    item.addEventListener('mouseleave', () => {
+        if (window.matchMedia('(min-width: 769px)').matches) setOpen(false);
+    });
+    item.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && item.classList.contains('open')) {
+            e.stopPropagation(); // close just the submenu, not the whole mobile menu
+            setOpen(false);
+            toggle.focus();
+        }
+    });
 });
 
 // Close mobile menu when clicking on a link
@@ -151,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // Adopt a Horse: symbolic adoptions.
-// The animal cards and giving-level cards in index.html are the single source
+// The animal cards and giving-level cards in _includes/adopt-body.html are the single source
 // of truth; this builds the dialog's choices from them and sends the donor to
 // Stripe with the chosen animal and level attached.
 //
@@ -193,7 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const img = card.querySelector('.animal-img');
         return {
             id: card.dataset.animal,
-            name: card.querySelector('h4').textContent.trim(),
+            name: card.querySelector('h3').textContent.trim(),
             tagline: card.querySelector('.animal-tagline').textContent.trim(),
             // currentSrc is whichever srcset candidate the browser already downloaded
             imgSrc: () => img.currentSrc || img.src,
@@ -206,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const links = ADOPT_TIER_LINKS[id] || {};
         return {
             id,
-            name: card.querySelector('h4').textContent.trim(),
+            name: card.querySelector('h3').textContent.trim(),
             price: card.querySelector('.tier-price').textContent.replace(/\s+/g, ' ').trim(),
             summary: card.dataset.summary || '',
             recommended: card.hasAttribute('data-recommended'),
@@ -384,8 +427,9 @@ document.querySelectorAll('.video-facade').forEach(facade => {
     });
 });
 
-// Phone validation
-document.getElementById("phone").addEventListener("input", function (e) {
+// Phone validation (the phone field only exists on the contact page)
+const phoneInput = document.getElementById("phone");
+if (phoneInput) phoneInput.addEventListener("input", function (e) {
     let input = e.target;
     let numbers = input.value.replace(/\D/g, ""); // strip non-digits
 
@@ -716,7 +760,7 @@ window.addEventListener('scroll', debouncedScrollHandler);
 
 // Consolidated DOMContentLoaded handler for donate buttons and flyer viewer
 document.addEventListener('DOMContentLoaded', () => {
-    // The donate buttons are ordinary links (URLs live in index.html) that open
+    // The donate buttons are ordinary links (URLs live in _includes/donate-body.html) that open
     // in a new tab. The one exception: on phones, try the Venmo app first.
     const venmoButton = document.querySelector('.donate-btn[data-payment="venmo"]');
 

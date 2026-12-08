@@ -1,0 +1,116 @@
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3 class="accent serif">Contact Information</h3>
+                    <div class="contact-item">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-check"/></svg>
+                        <div>
+                            <h4>Schedule an Appointment</h4>
+                            <p>Book a session with Theresa Schultz online through Headway.</p>
+                            <a href="https://care.headway.co/providers/theresa-schultz?utm_source=pem&utm_medium=direct_link&utm_campaign=223941"
+                               class="btn btn-primary schedule-btn"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Book on Headway<span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#phone"/></svg>
+                        <div>
+                            <h4>Phone</h4>
+                            <a href="tel:+15033815391">(503) 381-5391</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#envelope"/></svg>
+                        <div>
+                            <h4>Email</h4>
+                            <a href="mailto:theresa@sophiashoperanch.org">theresa@sophiashoperanch.org</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#location-dot"/></svg>
+                        <div>
+                            <h4>Location</h4>
+                            <address>
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query=Sophia%27s+Hope+Ranch%2C+334+Sisterdale+Rd%2C+Boerne%2C+TX+78006&amp;query_place_id=ChIJGTeX51d3XIYRA3FAkRBkBps"
+                                   target="_blank" rel="noopener noreferrer">334 Sisterdale Rd<br>Boerne, TX 78006<span class="sr-only"> (opens map in a new tab)</span></a>
+                            </address>
+                            <p>Serving San Antonio and the Hill Country.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#clock"/></svg>
+                        <div>
+                            <h4>Hours</h4>
+                            <p>Office: Mon-Fri 8AM-6PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contact-form"
+                      action="https://api.web3forms.com/submit" method="POST"
+                      aria-labelledby="contact-form-heading">
+                    <h3 id="contact-form-heading" class="accent serif">Send Us a Message</h3>
+
+                    <input type="hidden" name="access_key" value="b0aad343-a6e4-4dbb-ab08-cd2f04f58aaa">
+                    <input type="hidden" name="from_name" value="Sophia's Hope Ranch Website">
+                    <input type="hidden" name="redirect" value="https://sophiashoperanch.org/contact/">
+                    <!-- Honeypot: real users never see or check this -->
+                    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+
+                    <p class="form-description">Fields marked <span class="required" aria-hidden="true">*</span><span
+                            class="sr-only">with an asterisk</span> are required.</p>
+
+                    <div class="form-group">
+                        <label for="name">Full Name <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" id="name" name="name" required aria-required="true" placeholder="First Last"
+                               autocomplete="name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+                        <input type="email" id="email" name="email" required aria-required="true"
+                               placeholder="janedoe@example.com" autocomplete="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required" aria-hidden="true">*</span></label>
+                        <input type="tel" id="phone" name="phone"
+                               maxlength="14"
+                               placeholder="(210) 123-1234"
+                               pattern="\(\d{3}\) \d{3}-\d{4}"
+                               title="10-digit phone number, for example (210) 123-1234"
+                               inputmode="numeric"
+                               autocomplete="tel-national"
+                               aria-describedby="phone-hint"
+                               required aria-required="true">
+                        <p class="field-hint" id="phone-hint">10 digits, for example (210) 123-1234</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject <span class="required" aria-hidden="true">*</span></label>
+                        <select id="subject" name="subject" required aria-required="true">
+                            <option value="">Please select...</option>
+                            <option value="General Information">General Information</option>
+                            <option value="Admission Inquiry">Admission Inquiry</option>
+                            <option value="Crisis Support">Crisis Support</option>
+                            <option value="Insurance Question">Insurance Question</option>
+                            <option value="Sponsorship">Donations / Sponsorship / Partnership</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message <span class="required" aria-hidden="true">*</span></label>
+                        <textarea id="message" name="message" rows="5" required aria-required="true"
+                                  placeholder="Please tell us how we can help..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <p class="form-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>

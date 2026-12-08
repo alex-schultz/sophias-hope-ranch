@@ -1,0 +1,137 @@
+{% comment %}
+  Structured data (JSON-LD) for search engines and AI assistants.
+  Every page gets the organization, its founder and the page itself. Service pages add a Service,
+  inner pages add breadcrumbs, and any page with `faqs` in its front matter adds a FAQPage.
+{% endcomment %}
+{% assign page_url = site.url | append: page.url %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": ["LocalBusiness", "NGO"],
+                "@id": "{{ site.url }}/#organization",
+                "nonprofitStatus": "Nonprofit501c3",
+                "name": "Sophia's Hope Ranch",
+                "url": "{{ site.url }}/",
+                "logo": "{{ site.url }}/assets/horse.webp",
+                "image": "{{ site.url }}/assets/og-image.webp",
+                "slogan": "Healing Hearts, Restoring Hope",
+                "description": "Sophia's Hope Ranch is a faith-centered nonprofit counseling ranch in Boerne, Texas, serving San Antonio and the Texas Hill Country. Services include Christian counseling, equine therapy, trauma and attachment therapy using Trust-Based Relational Intervention (TBRI), family therapy, couples counseling, play therapy, individual therapy, expressive arts therapy, and parenting workshops.",
+                "founder": {"@id": "{{ site.url }}/about/#theresa-schultz"},
+                "telephone": "{{ site.phone_e164 }}",
+                "email": "{{ site.email }}",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "{{ site.street }}",
+                    "addressLocality": "{{ site.city }}",
+                    "addressRegion": "{{ site.region }}",
+                    "postalCode": "{{ site.postal_code }}",
+                    "addressCountry": "US"
+                },
+                "hasMap": {{ site.maps_url | jsonify }},
+                "openingHoursSpecification": {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                    "opens": "08:00",
+                    "closes": "18:00"
+                },
+                "areaServed": [
+                    {"@type": "City", "name": "Boerne, TX"},
+                    {"@type": "City", "name": "San Antonio, TX"},
+                    {"@type": "AdministrativeArea", "name": "Kendall County, TX"},
+                    {"@type": "AdministrativeArea", "name": "Bexar County, TX"},
+                    {"@type": "AdministrativeArea", "name": "Texas Hill Country"}
+                ],
+                "knowsAbout": [
+                    "Christian counseling",
+                    "Equine therapy",
+                    "Trauma therapy",
+                    "Attachment therapy",
+                    "Trust-Based Relational Intervention (TBRI)",
+                    "Family therapy",
+                    "Couples counseling",
+                    "Play therapy",
+                    "Expressive arts therapy",
+                    "Adoption and foster care support"
+                ],
+                "sameAs": [
+                    "https://www.facebook.com/profile.php?id=61565293413895",
+                    "https://www.instagram.com/sophiashoperanch",
+                    "https://www.linkedin.com/company/sophiashoperanch"
+                ],
+                "hasOfferCatalog": {
+                    "@type": "OfferCatalog",
+                    "name": "Counseling and therapy services",
+                    "itemListElement": [
+                        {% assign schema_services = site.services | sort: "order" %}{% for service in schema_services %}{"@type": "Offer", "itemOffered": {"@type": "Service", "name": {{ service.title | jsonify }}, "url": "{{ site.url }}{{ service.url }}"}}{% unless forloop.last %},
+                        {% endunless %}{% endfor %}
+                    ]
+                }
+            },
+            {
+                "@type": "Person",
+                "@id": "{{ site.url }}/about/#theresa-schultz",
+                "name": "Theresa Schultz",
+                "honorificSuffix": "LCSW",
+                "jobTitle": "Founder and President, Licensed Clinical Social Worker",
+                "description": "Theresa Schultz, LCSW, is a clinical therapist and trauma and attachment specialist who founded Sophia's Hope Ranch in Boerne, Texas. She has served children and families for more than 30 years as a foster mom, CASA volunteer, board member, and therapist.",
+                "image": "{{ site.url }}/assets/images/theresa-schultz.webp",
+                "url": "{{ site.url }}/about/",
+                "worksFor": {"@id": "{{ site.url }}/#organization"},
+                "knowsAbout": ["Trauma therapy", "Attachment therapy", "Trust-Based Relational Intervention (TBRI)", "Christian counseling", "Adoption", "Foster care"]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "{{ site.url }}/#website",
+                "url": "{{ site.url }}/",
+                "name": "Sophia's Hope Ranch",
+                "publisher": {"@id": "{{ site.url }}/#organization"}
+            },
+            {
+                "@type": "{{ page.schema_type | default: 'WebPage' }}",
+                "@id": "{{ page_url }}#webpage",
+                "url": "{{ page_url }}",
+                "name": {{ page.seo_title | default: page.title | jsonify }},
+                "description": {{ page.description | jsonify }},
+                "isPartOf": {"@id": "{{ site.url }}/#website"},
+                "about": {"@id": "{{ site.url }}/#organization"},
+                "inLanguage": "en-US"
+            }{% if page.collection == "services" %},
+            {
+                "@type": "Service",
+                "@id": "{{ page_url }}#service",
+                "name": {{ page.title | jsonify }},
+                "serviceType": {{ page.service_type | default: page.title | jsonify }},
+                "description": {{ page.description | jsonify }},
+                "url": "{{ page_url }}",
+                "provider": {"@id": "{{ site.url }}/#organization"},
+                "areaServed": [
+                    {"@type": "City", "name": "Boerne, TX"},
+                    {"@type": "City", "name": "San Antonio, TX"},
+                    {"@type": "AdministrativeArea", "name": "Texas Hill Country"}
+                ]
+            }{% endif %}{% if page.url != "/" %},
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/"},{% if page.collection == "services" %}
+                    {"@type": "ListItem", "position": 2, "name": "Services", "item": "{{ site.url }}/services/"},
+                    {"@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": "{{ page_url }}"}{% else %}
+                    {"@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": "{{ page_url }}"}{% endif %}
+                ]
+            }{% endif %}{% if page.faqs %},
+            {
+                "@type": "FAQPage",
+                "@id": "{{ page_url }}#faq",
+                "mainEntity": [{% for item in page.faqs %}
+                    {
+                        "@type": "Question",
+                        "name": {{ item.q | jsonify }},
+                        "acceptedAnswer": {"@type": "Answer", "text": {{ item.a | strip_html | strip_newlines | jsonify }}}
+                    }{% unless forloop.last %},{% endunless %}{% endfor %}
+                ]
+            }{% endif %}
+        ]
+    }
+    </script>

@@ -1,4 +1,5 @@
 # robots.txt for Sophia’s Hope Ranch
+# All crawlers are welcome, including AI assistants (GPTBot, ClaudeBot, PerplexityBot, Google-Extended).
 
 User-agent: *
 Disallow:

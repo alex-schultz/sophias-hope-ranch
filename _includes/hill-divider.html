@@ -1,0 +1,9 @@
+{% comment %}
+  Rolling-hills edge that rises from this section into the one above it.
+  Put it first inside a section. tone = warm | tint | dark (must match the section's background).
+{% endcomment %}
+<svg class="hill-divider hill-{{ include.tone | default: 'dark' }}" viewBox="0 0 1440 80" preserveAspectRatio="none"
+     aria-hidden="true" focusable="false">
+    <path class="hill-back" d="M0 50 C 200 15, 420 45, 640 40 S 1050 5, 1440 38 L1440 80 L0 80 Z" fill="currentColor"/>
+    <path d="M0 58 C 260 22, 520 56, 760 54 S 1180 26, 1440 50 L1440 80 L0 80 Z" fill="currentColor"/>
+</svg>

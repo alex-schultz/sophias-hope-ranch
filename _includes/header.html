@@ -1,0 +1,68 @@
+<!-- Header: shared by every page. Edit the menu here once. -->
+<header class="header" role="banner">
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="/" class="logo-link">
+                    <img src="/assets/horse.webp"
+                         srcset="/assets/horse-160.webp 160w, /assets/horse-240.webp 240w, /assets/horse.webp 500w"
+                         sizes="80px"
+                         alt="Sophia’s Hope Ranch home"
+                         class="site-logo loaded no-border"
+                         height="80"
+                         width="80"/>
+                </a>
+                <span class="nav-text accent serif">Sophia's Hope Ranch</span>
+            </div>
+
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false"
+                    aria-controls="nav-menu">
+                <svg class="menu-icon" width="25" height="25" viewBox="0 0 25 25" fill="currentColor"
+                  aria-hidden="true" focusable="false">
+                  <rect class="top-bar" y="11" width="25" height="3" />
+                  <rect class="middle-bar" y="11" width="25" height="3" />
+                  <rect class="bottom-bar" y="11" width="25" height="3" />
+                </svg>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
+                <li><a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a></li>
+                <!-- Services: the link goes to the overview page; the arrow button opens the list.
+                     Desktop also opens it on hover. The list is built from the files in _services/. -->
+                <li class="has-submenu">
+                    <a href="/services/"{% if page.url contains "/services/" %} aria-current="{% if page.url == "/services/" %}page{% else %}true{% endif %}"{% endif %}>Services</a>
+                    <button type="button" class="submenu-toggle" aria-expanded="false"
+                            aria-controls="services-submenu" aria-label="Show all services">
+                        <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true" focusable="false">
+                            <path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"
+                                  stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <ul class="submenu" id="services-submenu">
+                        {% assign nav_services = site.services | sort: "order" %}
+                        {% for service in nav_services %}
+                        <li><a href="{{ service.url }}"{% if page.url == service.url %} aria-current="page"{% endif %}>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#{{ service.icon }}"/></svg>
+                            {{ service.title | escape }}</a></li>
+                        {% endfor %}
+                        <li class="submenu-all"><a href="/services/">View all services &rarr;</a></li>
+                    </ul>
+                </li>
+                <li><a href="/programs/"{% if page.url == "/programs/" %} aria-current="page"{% endif %}>Programs</a></li>
+                <li><a href="/adopt-a-horse/"{% if page.url == "/adopt-a-horse/" %} aria-current="page"{% endif %}>Adopt a Horse</a></li>
+                <li><a href="/contact/"{% if page.url == "/contact/" %} aria-current="page"{% endif %}>Contact</a></li>
+                <li>
+                    <a href="/donate/"
+                       class="btn btn-primary donate-mobile">
+                        Donate
+                    </a>
+                </li>
+            </ul>
+            <a href="/donate/"
+               class="btn btn-primary donate-desktop">
+                Donate
+            </a>
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,7 @@
+    <script>
+        const isProd = window.location.href.startsWith('https://sophiashoperanch.org');
+        const metaTag = document.createElement('meta');
+        metaTag.name = 'robots';
+        metaTag.content = isProd ? 'index, follow' : 'noindex, nofollow';
+        document.head.appendChild(metaTag);
+    </script>

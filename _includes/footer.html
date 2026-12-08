@@ -1,0 +1,72 @@
+<!-- Footer: shared by every page -->
+<footer class="footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <img src="/assets/horse.webp"
+                         srcset="/assets/horse-160.webp 160w, /assets/horse-240.webp 240w, /assets/horse.webp 500w"
+                         sizes="75px"
+                         alt="Sophia’s Hope Ranch Logo"
+                         class="site-logo loaded no-border"
+                         loading="lazy"
+                         height="75"
+                         width="75"/>
+                    <span>Sophia's Hope Ranch</span>
+                </div>
+                <p>Christian counseling and equine therapy in Boerne, Texas. Healing hearts and restoring hope
+                    through faith-centered care and evidence-based treatment.</p>
+                <address class="footer-address">
+                    {{ site.street }}<br>{{ site.city }}, {{ site.region }} {{ site.postal_code }}<br>
+                    <a href="tel:{{ site.phone_e164 }}">{{ site.phone_display }}</a><br>
+                    <a href="{{ site.maps_url | escape }}"
+                       target="_blank" rel="noopener noreferrer">Open in Google Maps<span class="sr-only"> (opens in a new tab)</span></a>
+                </address>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=61565293413895" aria-label="Follow us on Facebook"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#facebook"/></svg></a>
+                    <a href="https://www.instagram.com/sophiashoperanch" aria-label="Follow us on Instagram"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#instagram"/></svg></a>
+                    <a href="https://www.linkedin.com/company/sophiashoperanch" target="_blank"
+                       rel="noopener noreferrer" aria-label="Follow us on LinkedIn (opens in a new tab)"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#linkedin"/></svg></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h2>Quick Links</h2>
+                <ul>
+                    <li><a href="/about/">About Us</a></li>
+                    <li><a href="/about/#theresa-schultz">Meet Theresa Schultz, LCSW</a></li>
+                    <li><a href="/services/">All Services</a></li>
+                    <li><a href="/programs/">Programs</a></li>
+                    <li><a href="/adopt-a-horse/">Adopt a Horse</a></li>
+                    <li><a href="/donate/">Donate</a></li>
+                    <li><a href="/contact/">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h2>Services</h2>
+                <ul>
+                    {% assign footer_services = site.services | sort: "order" %}
+                    {% for service in footer_services %}
+                    <li><a href="{{ service.url }}">{{ service.title | escape }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h2>Emergency Support</h2>
+                <p>
+                    If you're experiencing a mental health crisis, call or text:
+                    <strong>
+                        <a class="national-hotline-link" href="tel:988" aria-label="Call 988 for crisis support">988</a>
+                    </strong>
+                </p>
+                <p>988 Suicide &amp; Crisis Lifeline</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="copyright-year">2026</span> Sophia's Hope Ranch, a 501(c)(3) nonprofit. All rights reserved.</p>
+        </div>
+    </div>
+</footer>

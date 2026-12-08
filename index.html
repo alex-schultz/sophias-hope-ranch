@@ -1,217 +1,175 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Faith-Centered Family Therapy in Boerne, TX | Sophia's Hope Ranch</title>
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-          content="Faith-centered therapeutic ranch in Boerne, TX, serving San Antonio and the Hill Country. Family, couples, play and equine therapy for trauma and attachment.">
-    <meta name="keywords"
-          content="Sophias, hope, ranch, sophia, sofia, therapy, counsel, counseling, residential care, equine therapy, trauma treatment, crisis intervention, attachment therapy, healing, family counseling, ranch, recovery, therapy, Christian counseling, couples">
-    <meta name="author" content="Sophia's Hope Ranch">
-
-    <!-- Content Security Policy -->
-    <meta http-equiv="Content-Security-Policy" content="
-      default-src 'self';
-      script-src 'self' https://www.youtube.com 'sha256-qXGvj/7ZRFMipjrYS6egadN7kOqeqCwWP8giBm9clUM=';
-      style-src 'self' 'sha256-GlxMfbDl73kN2FaXl+u9fQBtHyzLwC2evwinuyKmgXM=' 'sha256-lqaUTp4AFIo+P2WUs81N56QrKUfr0hkCPnj7cX5YE1I=';
-      font-src 'self';
-      img-src 'self' data: https://i.ytimg.com;
-      connect-src 'self' https://venmo.com https://cash.app https://api.web3forms.com https://assets.mailerlite.com;
-      frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com;
-      object-src 'self';
-      base-uri 'self';
-      form-action 'self' https://api.web3forms.com;
-    ">
-
-    <!-- Schema -->
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": ["LocalBusiness", "NGO"],
-            "@id": "https://sophiashoperanch.org/#organization",
-            "nonprofitStatus": "Nonprofit501c3",
-            "name": "Sophia's Hope Ranch",
-            "url": "https://sophiashoperanch.org",
-            "logo": "https://sophiashoperanch.org/assets/horse.webp",
-            "image": "https://sophiashoperanch.org/assets/og-image.webp",
-            "description": "Sophia's Hope Ranch is a faith-centered therapeutic ranch in Boerne, Texas, helping families affected by attachment disruption and trauma. Services include Trust Based Relational Intervention, individual therapy, family therapy, couples therapy, play therapy, equine therapy, expressive arts therapy, and personalized workshops designed for lasting transformation.",
-            "founder": {
-                "@type": "Person",
-                "name": "Theresa Schultz"
-            },
-            "telephone": "+1-503-381-5391",
-            "email": "theresa@sophiashoperanch.org",
-            "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "334 Sisterdale Rd",
-                "addressLocality": "Boerne",
-                "addressRegion": "TX",
-                "postalCode": "78006",
-                "addressCountry": "US"
-            },
-            "hasMap": "https://www.google.com/maps/search/?api=1&query=Sophia%27s+Hope+Ranch%2C+334+Sisterdale+Rd%2C+Boerne%2C+TX+78006&query_place_id=ChIJGTeX51d3XIYRA3FAkRBkBps",
-            "openingHoursSpecification": {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                "opens": "08:00",
-                "closes": "18:00"
-            },
-            "areaServed": [
-                {"@type": "City", "name": "Boerne, TX"},
-                {"@type": "City", "name": "San Antonio, TX"},
-                {"@type": "AdministrativeArea", "name": "Kendall County, TX"},
-                {"@type": "AdministrativeArea", "name": "Bexar County, TX"},
-                {"@type": "AdministrativeArea", "name": "Texas Hill Country"}
-            ],
-            "knowsAbout": [
-                "Family therapy",
-                "Couples therapy",
-                "Play therapy",
-                "Equine therapy",
-                "Trauma recovery",
-                "Attachment therapy",
-                "Trust Based Relational Intervention (TBRI)",
-                "Christian counseling"
-            ]
-        }
-    </script>
-
-    <!-- Robots -->
-    <script>
-        const isProd = window.location.href.startsWith('https://sophiashoperanch.org');
-        const metaTag = document.createElement('meta');
-        metaTag.name = 'robots';
-        metaTag.content = isProd ? 'index, follow' : 'noindex, nofollow';
-        document.head.appendChild(metaTag);
-    </script>
-
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Faith-Centered Family Therapy in Boerne, TX | Sophia's Hope Ranch">
-    <meta property="og:description"
-          content="Faith-centered therapeutic ranch in Boerne, TX, serving San Antonio and the Hill Country. Family, couples, play and equine therapy for trauma and attachment.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://sophiashoperanch.org">
-    <meta property="og:image" content="https://sophiashoperanch.org/assets/og-image.webp">
-
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Faith-Centered Family Therapy in Boerne, TX | Sophia's Hope Ranch">
-    <meta name="twitter:description"
-          content="Faith-centered therapeutic ranch in Boerne, TX, serving San Antonio and the Hill Country. Family, couples, play and equine therapy for trauma and attachment.">
-    <meta name="twitter:image" content="https://sophiashoperanch.org/assets/og-image.webp">
-
-    <!-- Canonical -->
-    <link rel="canonical" href="https://sophiashoperanch.org/"/>
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
-    <link rel="shortcut icon" href="/assets/favicon/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
-
-    <!-- Fonts: self-hosted, declared in styles.css. Preload the two used above the fold. -->
-    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-
-    <!-- Bump ?v= on styles.css/script.js whenever they change, so cached copies can't pair stale assets with new HTML -->
-    <link rel="stylesheet" href="styles.css?v=20">
-</head>
-<body>
-<!-- Skip to main content for accessibility -->
-<a href="#main-content" class="skip-link">Skip to main content</a>
-
-<!-- Header -->
-<header class="header" role="banner">
-    <nav class="nav" role="navigation" aria-label="Main navigation">
-        <div class="nav-container">
-            <div class="logo">
-                <a href="#home" class="logo-link">
-                    <img src="/assets/horse.webp"
-                         srcset="/assets/horse-160.webp 160w, /assets/horse-240.webp 240w, /assets/horse.webp 500w"
-                         sizes="80px"
-                         alt="Sophia’s Hope Ranch Logo"
-                         class="site-logo loaded no-border"
-                         height="80px"
-                         width="80px"/>
-                </a>
-                <span class="nav-text accent serif">Sophia's Hope Ranch</span>
-            </div>
-
-            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false"
-                    aria-controls="nav-menu">
-                <svg class="menu-icon" width="25" height="25" viewBox="0 0 25 25" fill="currentColor"
-                  aria-hidden="true" focusable="false">
-                  <rect class="top-bar" y="11" width="25" height="3" />
-                  <rect class="middle-bar" y="11" width="25" height="3" />
-                  <rect class="bottom-bar" y="11" width="25" height="3" />
-                </svg>
-            </button>
-
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#programs">Programs</a></li>
-                <li><a href="#adopt-a-horse">Adopt a Horse</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li>
-                    <a href="#donate"
-                       class="btn btn-primary donate-mobile">
-                        Donate
-                    </a>
-                </li>
-            </ul>
-            <a href="#donate"
-               class="btn btn-primary donate-desktop">
-                Donate
-            </a>
-        </div>
-    </nav>
-</header>
-
-<!-- Main Content -->
-<!-- tabindex="-1" lets the skip link move keyboard focus here -->
-<main id="main-content" role="main" tabindex="-1">
+---
+title: Home
+seo_title: "Christian Counseling & Equine Therapy in Boerne, TX | Sophia's Hope Ranch"
+description: "Faith-centered Christian counseling and equine therapy in Boerne, TX, near San Antonio. Trauma, family, couples and play therapy led by Theresa Schultz, LCSW."
+last_modified: 2026-12-08
+faq_heading: "Questions Families Ask Us"
+faqs:
+  - q: "What is Sophia's Hope Ranch?"
+    a: "Sophia's Hope Ranch is a faith-centered, 501(c)(3) nonprofit counseling ranch in Boerne, Texas. We offer Christian counseling, equine therapy, trauma and attachment therapy, family therapy, couples counseling and play therapy for children, adults and families."
+  - q: "Where is Sophia's Hope Ranch, and do you serve San Antonio?"
+    a: "The ranch is at 334 Sisterdale Rd, Boerne, TX 78006, in Kendall County. Boerne is about 30 miles northwest of downtown San Antonio along I-10, and many of the families we serve come from San Antonio and across the Texas Hill Country."
+  - q: "Who provides the counseling?"
+    a: "Counseling is led by our founder, Theresa Schultz, LCSW, a Licensed Clinical Social Worker who specializes in trauma and attachment. She has worked with children and families for more than 30 years as a foster mom, CASA volunteer and therapist."
+  - q: "Who do you help?"
+    a: "We work with children as young as 2, teens, adults, couples and whole families. We are honored to serve veterans, first responders, and adoptive and foster families, along with anyone seeking healing from trauma, grief, anxiety, depression or broken relationships."
+  - q: "What is the difference between Christian counseling and regular therapy?"
+    a: "The clinical care is the same: a state-licensed therapist using evidence-based methods. Christian counseling also makes room for your faith, including prayer and Scripture when you want them, so that emotional and spiritual healing can happen together."
+  - q: "What is equine therapy?"
+    a: "Equine therapy, also called equine-assisted therapy or horse therapy, brings horses into the counseling process. Horses respond honestly to human emotion, which helps children and adults build trust, regulate big feelings and practice healthy connection."
+  - q: "Do you accept insurance?"
+    a: "Sessions with Theresa Schultz, LCSW, are booked through Headway, where you can enter your insurance plan and see your coverage and estimated cost before you schedule. If you have questions about fees or coverage, call us or send a message."
+  - q: "How do I get started?"
+    a: "You can book a session online through Headway, call (503) 381-5391, or send a message from our contact page. Our office is open Monday to Friday, 8 AM to 6 PM. If you are in crisis, call or text 988."
+---
     <!-- Hero Section -->
     <section id="home" class="hero" aria-labelledby="hero-heading">
         <div class="hero-content">
             <!-- Campaign banner: delete this link when the Adopt a Horse campaign is not running -->
-            <a href="#adopt-a-horse" class="campaign-banner">
+            <a href="/adopt-a-horse/" class="campaign-banner">
                 <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#horse"/></svg>
                 <span><strong>New:</strong> Adopt a Horse<span class="campaign-banner-extra"> and meet the herd</span></span>
                 <span class="campaign-banner-arrow" aria-hidden="true">&rarr;</span>
             </a>
             <h1 id="hero-heading" class="hero-title">
-                Healing Hearts, <span class="highlight">Restoring Hope</span>
+                Christian Counseling &amp; <span class="highlight">Equine Therapy</span> in Boerne, TX
             </h1>
+            <p class="hero-tagline serif">Healing Hearts, Restoring Hope</p>
             <p class="hero-subtitle hero-subtitle-2">
-                A faith-centered therapeutic ranch in Boerne, Texas, helping families affected by attachment
-                disruption and trauma find healing and hope.
+                A faith-centered nonprofit ranch helping children, couples and families heal from trauma.
+                Serving Boerne, San Antonio and the Texas Hill Country.
             </p>
             <div class="hero-buttons">
-                <a href="#contact" class="btn btn-primary">Get Help Today</a>
-                <a href="#about" class="btn btn-secondary" aria-label="Learn more about Sophia's Hope Ranch">
-                    Learn More
-                </a>
+                <a href="/contact/" class="btn btn-primary">Get Help Today</a>
+                <a href="#services" class="btn btn-secondary">Explore Our Services</a>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about" aria-labelledby="about-heading">
+    <!-- At a glance: who, what, where, when, why, how -->
+    <section id="about" class="glance section-warm" aria-labelledby="glance-heading">
+        {% include hill-divider.html tone="warm" %}
         <div class="container">
             <div class="section-header">
-                <h2 id="about-heading" class="accent serif">About Sophia's Hope Ranch</h2>
-                <p class="section-subtitle">Sophia’s Hope Ranch is a faith-centered nonprofit therapeutic ranch
-                    dedicated to restoring hope, healing, and emotional wellness for individuals and families impacted
-                    by trauma, mental health challenges, relational disruption, grief, and adverse life
-                    experiences.</p>
+                <h2 id="glance-heading" class="accent serif">Faith-Centered Counseling on a Hill Country Ranch</h2>
+                <p class="section-subtitle">Sophia's Hope Ranch is a nonprofit therapeutic ranch in Boerne, Texas,
+                    where licensed counseling, Christian faith and time with horses come together.</p>
             </div>
 
-            <!-- Introduction -->
+            <div class="glance-grid">
+                <div class="glance-card">
+                    <h3 class="accent serif">Who do we help?</h3>
+                    <p>Children as young as 2, teens, adults, couples and whole families. We are honored to serve
+                        veterans, first responders, and adoptive and foster families. Care is led by
+                        <a href="/about/#theresa-schultz">Theresa Schultz, LCSW</a>, a trauma and attachment
+                        specialist.</p>
+                </div>
+                <div class="glance-card">
+                    <h3 class="accent serif">What do we offer?</h3>
+                    <p><a href="/services/christian-counseling/">Christian counseling</a>,
+                        <a href="/services/equine-therapy/">equine therapy</a>,
+                        <a href="/services/trauma-therapy/">trauma and attachment therapy</a>,
+                        <a href="/services/family-therapy/">family therapy</a>,
+                        <a href="/services/couples-counseling/">couples counseling</a> and
+                        <a href="/services/play-therapy/">play therapy</a>, plus parenting workshops.</p>
+                </div>
+                <div class="glance-card">
+                    <h3 class="accent serif">Where are we?</h3>
+                    <p>{{ site.street }}, {{ site.city }}, {{ site.region }} {{ site.postal_code }}. Boerne is
+                        about 30 miles northwest of downtown San Antonio along I-10, in the heart of the Texas
+                        Hill Country.
+                        <a href="{{ site.maps_url | escape }}" target="_blank" rel="noopener noreferrer">Get
+                            directions<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+                </div>
+                <div class="glance-card">
+                    <h3 class="accent serif">When can we come?</h3>
+                    <p>Our office is open {{ site.hours_display }}. Outpatient sessions are scheduled around your
+                        family, and our <a href="/programs/">Extended Stay Program</a> offers immersive care
+                        when weekly sessions are not enough.</p>
+                </div>
+                <div class="glance-card">
+                    <h3 class="accent serif">Why do we do this?</h3>
+                    <p>Because our founder has lived it. The ranch was born from
+                        <a href="/about/#theresa-schultz">Theresa's own journey</a> as a mom to a daughter who
+                        experienced attachment disruption, and from a lifelong calling to help families heal.
+                        Our faith reminds us that no one is beyond hope.</p>
+                </div>
+                <div class="glance-card">
+                    <h3 class="accent serif">How do we start?</h3>
+                    <p><a href="{{ site.headway_url | escape }}" target="_blank" rel="noopener noreferrer">Book
+                        online through Headway<span class="sr-only"> (opens in a new tab)</span></a>, call
+                        <a href="tel:{{ site.phone_e164 }}">{{ site.phone_display }}</a>, or
+                        <a href="/contact/">send us a message</a>. We will listen first, then build a plan
+                        for your family.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-home" aria-labelledby="services-heading">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="services-heading" class="accent serif">Counseling &amp; Therapy Services in Boerne, TX</h2>
+                <p class="section-subtitle">
+                    Families are our clients, not just individuals. Every plan is built around the people in
+                    it, and most families use more than one of these services.
+                </p>
+            </div>
+
+            {% include service-cards.html %}
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section id="theresa" class="founder section-alt" aria-labelledby="founder-heading">
+        <div class="container">
+            <div class="founder-grid">
+                <div class="founder-photo">
+                    <img src="/assets/images/theresa-schultz.webp"
+                         alt="Theresa Schultz, LCSW, founder of Sophia's Hope Ranch"
+                         loading="lazy"
+                         class="loaded">
+                </div>
+                <div class="founder-text">
+                    <p class="eyebrow">Meet our founder</p>
+                    <h2 id="founder-heading" class="accent serif">Theresa Schultz, LCSW</h2>
+                    <p class="founder-role">Licensed Clinical Social Worker &middot; Trauma &amp; Attachment Specialist</p>
+                    <p>Theresa is a Christ-follower, mother and clinical therapist. For more than 30 years she
+                        has served children and families as a foster mom, CASA volunteer, board member and
+                        therapist. She is a mom of five, two adopted and three biological, and a grandmother
+                        of five.</p>
+                    <ul class="check-list">
+                        <li>Licensed Clinical Social Worker (LCSW)</li>
+                        <li>Specialist in trauma and attachment</li>
+                        <li>30+ years serving children and families</li>
+                        <li>Foster and adoptive mom who has lived this journey</li>
+                    </ul>
+                    <blockquote class="founder-quote">
+                        <p>"As a mom to a daughter who experienced attachment disruption, I've witnessed the
+                            heartbreaking struggle to build safe, connected relationships. Sophia's Hope Ranch
+                            was born from both the pain and the hope of that journey."</p>
+                    </blockquote>
+                    <div class="founder-actions">
+                        <a href="/about/#theresa-schultz" class="btn btn-outline">Read Theresa's Story</a>
+                        <a href="{{ site.headway_url | escape }}" class="btn btn-primary"
+                           target="_blank" rel="noopener noreferrer">Book with Theresa<span class="sr-only"> on Headway (opens in a new tab)</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission and results -->
+    <section id="mission" class="mission" aria-labelledby="mission-heading">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="mission-heading" class="accent serif">Our Mission</h2>
+                <p class="section-subtitle">We help children, adults, and families heal from trauma. Through
+                    faith-centered counseling, time with horses, and a caring community, we walk with people
+                    from hurt to hope.</p>
+            </div>
+
             <div class="section-header">
                 <div class="container embedded-video">
                     <button type="button" class="video-facade" data-video-id="vbiPtlPfs3Y"
@@ -223,932 +181,67 @@
                 </div>
             </div>
 
-            <!-- About Sophia's Hope Ranch -->
-            <h3 class="accent serif mission-heading">Our Mission</h3>
-            <p class="mission-statement">
-                We help children, adults, and families heal from trauma. Through faith-centered counseling,
-                time with horses, and a caring community, we walk with people from hurt to hope.
-            </p>
-            <div class="about-grid">
-                <div class="about-text">
-                    <p class="accent serif stats-label">In just the past 12 months...</p>
-                    <div class="stats">
-                        <div class="stat-item">
-                            <span class="stat-number" data-target="15">15</span>
-                            <span class="stat-label">Children Served</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number" data-target="63">63</span>
-                            <span class="stat-label">Adults Helped</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number" data-target="8">8</span>
-                            <span class="stat-label">Couples Aided</span>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-percentage">
-                                <span class="stat-number" data-target="92">92</span><span>%</span>
-                            </div>
-                            <span class="stat-label">Reduction in Anxiety and Depression <sup>1</sup></span>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-percentage">
-                                <span class="stat-number" data-target="100">100</span><span>%</span>
-                            </div>
-                            <span class="stat-label">Improvement on Suicidal Thoughts <sup>2</sup></span>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-percentage">
-                                <span class="stat-number" data-target="92">92</span><span>%</span>
-                            </div>
-                            <span class="stat-label">of Children Improved Behavior <sup>3</sup></span>
-                        </div>
-                    </div>
-                    <div class="index">
-                        <span class="super-script-explanation"><sup>1</sup> 92% of adults reported a <strong>significant reduction in symptoms</strong> of anxiety and depression.</span>
-                        <span class="super-script-explanation"><sup>2</sup> 100% of those struggling with suicidal thoughts no longer experience them after 6 months of care.</span>
-                        <span class="super-script-explanation"><sup>3</sup> 92% of children showed increased emotional regulation, secure attachment, and engagement in school.</span>
-                    </div>
-                </div>
-
-                <div class="about-image">
-                    <img src="/assets/images/woman-and-child.webp"
-                         srcset="/assets/images/woman-and-child-720.webp 720w, /assets/images/woman-and-child.webp 1365w"
-                         sizes="(max-width: 768px) calc(100vw - 30px), 548px"
-                         class="loaded"
-                         loading="lazy"
-                         alt="Woman and her child walking in the grass with a sunset in the background"
-                         draggable="false">
-                </div>
-            </div>
         </div>
     </section>
 
-    <section id="adoption-story" aria-labelledby="adoption-heading">
-        <div class="container">
-            <div class="section-header">
-                <h2 id="adoption-heading" class="accent serif">Adoption Story</h2>
-                <p class="section-subtitle">Learn about a local family's adoption story.</p>
-            </div>
-            <div class="container embedded-video">
-                <button type="button" class="video-facade" data-video-id="cyucGXUa17Q"
-                        aria-label="Play video: A local family's adoption story">
-                    <img src="https://i.ytimg.com/vi/cyucGXUa17Q/hqdefault.jpg" alt="" loading="lazy"
-                         class="loaded no-border">
-                    <span class="play-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#play"/></svg></span>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services" class="services" aria-labelledby="services-heading">
-        <div class="container">
-            <div class="section-header">
-                <h2 id="services-heading" class="accent serif">Our Services</h2>
-                <p class="section-subtitle">
-                    We are honored to serve veterans, first responders, adoptive and foster families, and others who are
-                    seeking healing from trauma and attachment-related challenges. From our home in Boerne, we serve
-                    families across San Antonio and the Texas Hill Country.
-                </p>
-            </div>
-
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#brain"/></svg>
-                    </div>
-                    <h3 class="accent serif">Trauma Recovery</h3>
-                    <p>Trust-Based Relational Intervention (TBRI) for vulnerable children who have experienced
-                        adversity, toxic stress, or trauma. Employs evidence-based strategies to
-                        build trust and foster healthy relationships.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#person"/></svg>
-                    </div>
-                    <h3 class="accent serif">Individual Therapy</h3>
-                    <p>Tailored sessions for personal healing and growth; available for children, adults, and
-                        siblings.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#people-group"/></svg>
-                    </div>
-                    <h3 class="accent serif">Family Therapy</h3>
-                    <p>Strengthening family bonds and addressing collective challenges through personalized therapy
-                        sessions.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#heart"/></svg>
-                    </div>
-                    <h3 class="accent serif">Couples Therapy</h3>
-                    <p>Reviving intimacy, building teamwork, and realizing your family's vision. Strong focus on
-                        communication and recognizing and understanding each other's perspective.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#horse"/></svg>
-                    </div>
-                    <h3 class="accent serif">Equine Therapy</h3>
-                    <p>Leverage unique sensitivity of horses to facilitate emotional, mental, and physical
-                        well-being. Strengthens trust and emotional resilience via human-horse
-                        interactions.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#cube"/></svg>
-                    </div>
-                    <h3 class="accent serif">Play Therapy</h3>
-                    <p>Use children's natural medium of expression to help them communicate and resolve emotional or
-                        behavioral issues. Facilitates emotional expression and healing through guided play
-                        activities.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#palette"/></svg>
-                    </div>
-                    <h3 class="accent serif">Expressive Arts Therapy</h3>
-                    <p>Integrates multiple artistic modalities, including visual arts, music, dance, drama, poetry, and
-                        storytelling to promote growth, development, and healing.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#dna"/></svg>
-                    </div>
-                    <h3 class="accent serif">Workshop: Breaking Generational Curses</h3>
-                    <p>Addressing and overcoming patterns crossed through generations. We evaluate environmental and
-                        spiritual influences to break free of generational strongholds.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#hands-holding-child"/></svg>
-                    </div>
-                    <h3 class="accent serif">Workshop: Parenting</h3>
-                    <p>Learn and develop new strategies for parenting. Connecting, empowering, and correcting are the
-                        main pillars for this workshop.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+{% include stats-band.html %}
 
     <!-- Programs Section -->
-    <section id="programs" class="programs" aria-labelledby="programs-heading">
+    <section id="programs-overview" class="programs section-warm" aria-labelledby="programs-heading">
         <div class="container">
             <div class="section-header">
-                <h2 id="programs-heading" class="accent serif">Treatment Programs</h2>
-                <p class="section-subtitle">Families are our clients, not just individuals. Our structured programs
-                    are designed for lasting transformation, so individualized treatment plans are developed for all
-                    members of the family.</p>
+                <h2 id="programs-heading" class="accent serif">Outpatient &amp; Extended Stay Programs</h2>
+                <p class="section-subtitle">Two ways to receive care at the ranch, both built on individualized
+                    treatment plans for every member of the family.</p>
             </div>
 
-            <div class="programs-grid">
-                <div class="program-card">
-                    <img src="/assets/images/girl-hugging-horse.webp"
-                         alt="Girl hugging a horse"
-                         class="loaded"
-                         loading="lazy"
-                         draggable="false">
-                    <div class="program-content">
-                        <h3 class="accent serif">Extensive Outpatient Program</h3>
-                        <p>
-                            For children ages 2 and up and adults, offering comprehensive support to address attachment
-                            and trauma.
-                        </p>
-                        <ul>
-                            <li>Individual and family therapy sessions</li>
-                            <li>Parenting skills training</li>
-                            <li>Trauma-informed care</li>
-                            <li>Spiritual guidance and support</li>
-                        </ul>
-                    </div>
-                </div>
+{% include program-cards.html %}
 
-                <div class="program-card">
-                    <img src="/assets/images/boy-hugging-horse.webp"
-                         alt="Boy hugging a horse"
-                         class="loaded"
-                         loading="lazy"
-                         draggable="false">
-                    <div class="program-content">
-                        <h3 class="accent serif">
-                            Extended Stay Program
-                        </h3>
-                        <p>
-                            For individuals (ages 5+) or families. Providing immersive, 24/7 care in a supportive,
-                            therapeutic environment. Focuses on deep healing and personal growth, helping to navigate
-                            challenges while engaging in a structured, faith-centered recovery process.
-                        </p>
-                        <ul>
-                            <li>Daily therapy sessions</li>
-                            <li>Group therapy programs</li>
-                            <li>Crisis intervention support</li>
-                            <li>Equine Therapy</li>
-                        </ul>
-
-                    </div>
-                </div>
-            </div>
+            <p class="section-more"><a href="/programs/" class="btn btn-outline">Compare Our Programs</a></p>
         </div>
     </section>
 
-    <!-- Testimonials Section -->
-    <section class="testimonials" aria-labelledby="testimonials-heading">
+    <!-- Stories -->
+    <section id="stories" class="testimonials" aria-labelledby="testimonials-heading">
         <div class="container">
             <div class="section-header">
                 <h2 id="testimonials-heading" class="accent serif">Stories of Hope</h2>
-                <p class="section-subtitle">Real families, real transformation.</p>
+                <p class="section-subtitle">Real families, real transformation. Watch a local family share their
+                    adoption story.</p>
             </div>
 
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-content">
-                        <p class="italic">Sophia's Hope Ranch has transformed our family in ways we never thought
-                            possible. The combination of
-                            therapies and spiritual guidance has given us new hope and healing.</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <div>
-                            <p class="accent">The Johnson Family</p>
-                            <span>Family of four</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-content">
-                        <p class="italic">The workshops were eye-opening and helped us break free from old patterns. We
-                            are more
-                            connected as a family and closer to God.</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <div>
-                            <p>Sarah M.</p>
-                            <span>Mother of 2</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-content">
-                        <p class="italic">I have been able to process a lot of my childhood trauma and gained so much
-                            self-awareness through our sessions together, and I want to thank you so much for
-                            that.</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <div>
-                            <p>Anonymous</p>
-                            <span>Therapy client</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Board Section -->
-    <section id="board" class="board" aria-labelledby="board-heading">
-        <div class="container">
             <div class="section-header">
-                <h2 id="board-heading" class="accent serif">Board of Directors</h2>
-                <p class="section-subtitle">Meet the people guiding our mission of healing and hope.</p>
-            </div>
-            <div class="board-grid">
-                <div class="board-card">
-                    <img src="/assets/images/theresa-schultz.webp"
-                         alt="Image of Theresa Schultz, founder of Sophia's Hope Ranch"
-                         loading="lazy"
-                         class="board-img loaded">
-                    <h3>Theresa Schultz, LCSW</h3>
-                    <span class="accent serif">President and Founder</span>
-                    <button type="button" class="bio-hint" aria-haspopup="dialog">Read Bio<span class="sr-only">: Theresa Schultz, LCSW</span></button>
-                    <div class="board-bio">
-                        <p>
-                            Theresa is a Christ-follower, mother, and clinical therapist. With five grown children
-                            (two adopted, three biological) and five amazing grandchildren, she has always been
-                            drawn to caring for children and families in need.
-                        </p>
-                        <p class="italic">
-                            "For over 30 years, I've served in many roles - foster mom, CASA volunteer, board
-                            member, and therapist, each one deepening my passion for helping children heal. As a
-                            trauma and attachment specialist, and as a mom to a daughter who experienced attachment
-                            disruption, I’ve witnessed the heartbreaking struggle to build safe, connected
-                            relationships. Sophia’s Hope Ranch was born from both the pain and the hope of that
-                            journey, a reflection of my lifelong calling to help families heal."
-                        </p>
-                    </div>
-                </div>
-                <div class="board-card">
-                    <img src="/assets/images/amber-griffin.webp"
-                         alt="Image of board member Amber Griffin-Colvin"
-                         loading="lazy"
-                         class="board-img loaded">
-                    <h3>Amber Griffin-Colvin</h3>
-                    <span class="accent serif">Vice President</span>
-                    <button type="button" class="bio-hint" aria-haspopup="dialog">Read Bio<span class="sr-only">: Amber Griffin-Colvin</span></button>
-                    <div class="board-bio">
-                        <p>
-                            Amber is a devoted wife, mother, and proud grandmother whose deep love for people shines
-                            through in everything she does. As a successful and hard-working realtor, she is known
-                            for serving her clients with integrity, compassion, and excellence. Beyond her
-                            professional life, Amber is a generous and active member of the community with a heart
-                            for philanthropy.
-                        </p>
-                        <p>
-                            Her passion for children and her faith in Jesus makes her a natural fit for the mission
-                            of Sophia’s Hope Ranch. Amber brings a spirit of encouragement, service, and wisdom to
-                            the board, helping to ensure the vision of creating a healing and hope-filled
-                            environment for families becomes a reality.
-                        </p>
-                    </div>
-                </div>
-                <div class="board-card">
-                    <img src="/assets/images/chet-marko.webp"
-                         alt="Image of board member Chet Marko"
-                         loading="lazy"
-                         class="board-img loaded">
-                    <h3>Chet Marko</h3>
-                    <span class="accent serif">Treasurer</span>
-                    <button type="button" class="bio-hint" aria-haspopup="dialog">Read Bio<span class="sr-only">: Chet Marko</span></button>
-                    <div class="board-bio">
-                        <p>
-                            Chet is a 35-year resident of Boerne, husband to an awesome wife named Paige, father to
-                            seven kids, and grandfather to 17 grandkids. Found the Lord at Texas Tech through
-                            College Young life and served in leadership with College Young life. After graduating
-                            college, he served as a youth director and later committed several years to Missions in
-                            Japan and Mexico. After returning, he settled into Health Insurance and soon launched
-                            his own Health Insurance Brokerage called Smart Choice Benefits. He and Paige have had
-                            an interesting path as lay ministers. We have worked with youth ministry, singles
-                            ministry, divorce ministry, sexual abuse recovery, and helping those who struggle with
-                            mental health. We believe God loves us where we are and has a beautiful plan to lead us
-                            to understand the power of his love, and healing.
-                        </p>
-                    </div>
-                </div>
-                <div class="board-card">
-                    <img src="/assets/images/alex-schultz.webp"
-                         alt="Image of board member Alex Schultz"
-                         loading="lazy"
-                         class="board-img loaded">
-                    <h3>Alex Schultz</h3>
-                    <span class="accent serif">Secretary</span>
-                    <button type="button" class="bio-hint" aria-haspopup="dialog">Read Bio<span class="sr-only">: Alex Schultz</span></button>
-                    <div class="board-bio">
-                        <p>
-                            Alex is a software engineer and real estate investor who serves as Secretary of the
-                            board. As the ranch's technology lead, Alex built and maintains the very website you're
-                            reading now, working behind the scenes to make sure the ranch's story of healing and
-                            hope reaches the families who need it most.
-                        </p>
-                    </div>
-                </div>
-                <div class="board-card">
-                    <img src="/assets/images/joan-burton.webp"
-                         alt="Image of board member Joan Burton with a horse"
-                         loading="lazy"
-                         class="board-img loaded">
-                    <h3>Joan Burton</h3>
-                    <span class="accent serif">Director, Public Relations</span>
-                    <button type="button" class="bio-hint" aria-haspopup="dialog">Read Bio<span class="sr-only">: Joan Burton</span></button>
-                    <div class="board-bio">
-                        <p>
-                            Joan has spent much of her life immersed in the worlds of equestrian sports,
-                            yachting, and luxury publishing. A lifelong entrepreneur, her ventures have also
-                            included life as a restaurateur, custom furniture designer, and commercial interior
-                            design.
-                        </p>
-                        <p>
-                            Her equestrian journey began at just two years old. She spent decades competing in
-                            the hunter/jumper world before transitioning to polo 16 years ago. It was through her
-                            work with horses and children with special needs that she discovered a deeper
-                            calling—one that extended far beyond the polo field.
-                        </p>
-                        <p>
-                            What began as a passion for horses evolved into a heartfelt commitment to supporting
-                            families in need and reaching out to underserved members of the community. Through
-                            the unique connection between horses and people, Joan found a meaningful way to help
-                            others find confidence, connection, and healing.
-                        </p>
-                        <p>
-                            Her philosophy is simple, heartfelt, and always close to her heart:
-                        </p>
-                        <p class="italic">
-                            May the Horse Be with You.
-                        </p>
-                    </div>
-                </div>
-                <div class="board-card">
-                    <img src="/assets/images/diana-harris.webp"
-                         alt="Image of board member Diana Harris"
-                         loading="lazy"
-                         class="board-img loaded">
-                    <h3>Diana Harris</h3>
-                    <span class="accent serif">Director, Equine Programs</span>
-                    <button type="button" class="bio-hint" aria-haspopup="dialog">Read Bio<span class="sr-only">: Diana Harris</span></button>
-                    <div class="board-bio">
-                        <p>
-                            Diana holds an MBA in Healthcare management and a BS in Healthcare Administration. She
-                            currently oversees administration for Kresta Roofing, Kresta Investment properties, and
-                            Kresta Investments, and has consulted in healthcare using Baldrige principles.
-                            With over 20 years of equine experience in training, barrel racing, team roping, and
-                            horse care, Diana previously owned and managed a horse export facility, coordinating
-                            international sales to Europe, Qaisar, Dubai, and Kuwait. She brings a rare combination
-                            of business leadership, healthcare expertise, and hands-on equine knowledge to the
-                            Board, advancing the organization's mission of healing and growth through
-                            equine-assisted services.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <!-- Bio modal: populated from the clicked card by script.js -->
-            <dialog class="board-dialog" id="board-dialog" aria-labelledby="board-dialog-name">
-                <div class="dialog-content">
-                    <button type="button" class="dialog-close" aria-label="Close bio">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#xmark"/></svg>
+                <div class="container embedded-video">
+                    <button type="button" class="video-facade" data-video-id="cyucGXUa17Q"
+                            aria-label="Play video: A local family's adoption story">
+                        <img src="https://i.ytimg.com/vi/cyucGXUa17Q/hqdefault.jpg" alt="" loading="lazy"
+                             class="loaded no-border">
+                        <span class="play-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#play"/></svg></span>
                     </button>
-                    <div class="dialog-header">
-                        <img class="dialog-img no-border loaded" src="" alt="">
-                        <div>
-                            <h3 id="board-dialog-name"></h3>
-                            <span class="accent serif dialog-role"></span>
-                        </div>
-                    </div>
-                    <div class="dialog-bio"></div>
                 </div>
-            </dialog>
+            </div>
+
+{% include testimonial-cards.html %}
         </div>
     </section>
 
-    <!-- Newsletter Section -->
-    <section id="newsletter" class="newsletter" aria-labelledby="newsletter-heading">
+{% include faq.html %}
+
+    <!-- Support the ranch -->
+    <section id="support" class="support section-alt" aria-labelledby="support-heading">
         <div class="container">
             <div class="section-header">
-                <h2 id="newsletter-heading" class="accent serif">Join Our Mailing List</h2>
-                <p class="section-subtitle">Get updates on new programs, upcoming events, and stories of hope
-                    delivered to your inbox.</p>
+                <h2 id="support-heading" class="accent serif">Support the Ranch</h2>
+                <p class="section-subtitle">Sophia's Hope Ranch is a 501(c)(3) nonprofit. Your gift cares for our
+                    therapy animals and helps families get the counseling they need.</p>
             </div>
-            <!-- method="post" so a native (no-JS) submit never puts the email in the URL -->
-            <form class="newsletter-form" method="post" aria-labelledby="newsletter-heading">
-                <div class="form-group">
-                    <label for="newsletter-email">Email Address <span class="required" aria-hidden="true">*</span></label>
-                    <input type="email" id="newsletter-email" name="email" required aria-required="true"
-                           placeholder="janedoe@example.com" autocomplete="email">
-                </div>
-                <button type="submit" class="btn btn-primary">Subscribe</button>
-                <p class="form-status" role="status" aria-live="polite"></p>
-            </form>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact" aria-labelledby="contact-heading">
-        <div class="container">
-            <div class="section-header">
-                <h2 id="contact-heading" class="accent serif">Get Help Today</h2>
-                <p class="section-subtitle">Take the first step toward healing and hope.</p>
-            </div>
-
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <h3 class="accent serif">Contact Information</h3>
-                    <div class="contact-item">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-check"/></svg>
-                        <div>
-                            <h4>Schedule an Appointment</h4>
-                            <p>Book a session with Theresa Schultz online through Headway.</p>
-                            <a href="https://care.headway.co/providers/theresa-schultz?utm_source=pem&utm_medium=direct_link&utm_campaign=223941"
-                               class="btn btn-primary schedule-btn"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                Book on Headway<span class="sr-only"> (opens in a new tab)</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#phone"/></svg>
-                        <div>
-                            <h4>Phone</h4>
-                            <a href="tel:+15033815391">(503) 381-5391</a>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#envelope"/></svg>
-                        <div>
-                            <h4>Email</h4>
-                            <a href="mailto:theresa@sophiashoperanch.org">theresa@sophiashoperanch.org</a>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#location-dot"/></svg>
-                        <div>
-                            <h4>Location</h4>
-                            <address>
-                                <a href="https://www.google.com/maps/search/?api=1&amp;query=Sophia%27s+Hope+Ranch%2C+334+Sisterdale+Rd%2C+Boerne%2C+TX+78006&amp;query_place_id=ChIJGTeX51d3XIYRA3FAkRBkBps"
-                                   target="_blank" rel="noopener noreferrer">334 Sisterdale Rd<br>Boerne, TX 78006<span class="sr-only"> (opens map in a new tab)</span></a>
-                            </address>
-                            <p>Serving San Antonio and the Hill Country.</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#clock"/></svg>
-                        <div>
-                            <h4>Hours</h4>
-                            <p>Office: Mon-Fri 8AM-6PM</p>
-                        </div>
-                    </div>
-                </div>
-
-                <form class="contact-form" id="contact-form"
-                      action="https://api.web3forms.com/submit" method="POST"
-                      aria-labelledby="contact-form-heading">
-                    <h3 id="contact-form-heading" class="accent serif">Send Us a Message</h3>
-
-                    <input type="hidden" name="access_key" value="b0aad343-a6e4-4dbb-ab08-cd2f04f58aaa">
-                    <input type="hidden" name="from_name" value="Sophia's Hope Ranch Website">
-                    <input type="hidden" name="redirect" value="https://sophiashoperanch.org/#contact">
-                    <!-- Honeypot: real users never see or check this -->
-                    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-
-                    <p class="form-description">Fields marked <span class="required" aria-hidden="true">*</span><span
-                            class="sr-only">with an asterisk</span> are required.</p>
-
-                    <div class="form-group">
-                        <label for="name">Full Name <span class="required" aria-hidden="true">*</span></label>
-                        <input type="text" id="name" name="name" required aria-required="true" placeholder="First Last"
-                               autocomplete="name">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
-                        <input type="email" id="email" name="email" required aria-required="true"
-                               placeholder="janedoe@example.com" autocomplete="email">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="phone">Phone Number <span class="required" aria-hidden="true">*</span></label>
-                        <input type="tel" id="phone" name="phone"
-                               maxlength="14"
-                               placeholder="(210) 123-1234"
-                               pattern="\(\d{3}\) \d{3}-\d{4}"
-                               title="10-digit phone number, for example (210) 123-1234"
-                               inputmode="numeric"
-                               autocomplete="tel-national"
-                               aria-describedby="phone-hint"
-                               required aria-required="true">
-                        <p class="field-hint" id="phone-hint">10 digits, for example (210) 123-1234</p>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="subject">Subject <span class="required" aria-hidden="true">*</span></label>
-                        <select id="subject" name="subject" required aria-required="true">
-                            <option value="">Please select...</option>
-                            <option value="General Information">General Information</option>
-                            <option value="Admission Inquiry">Admission Inquiry</option>
-                            <option value="Crisis Support">Crisis Support</option>
-                            <option value="Insurance Question">Insurance Question</option>
-                            <option value="Sponsorship">Donations / Sponsorship / Partnership</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="message">Message <span class="required" aria-hidden="true">*</span></label>
-                        <textarea id="message" name="message" rows="5" required aria-required="true"
-                                  placeholder="Please tell us how we can help..."></textarea>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary">Send Message</button>
-                    <p class="form-status" role="status" aria-live="polite"></p>
-                </form>
+            <div class="hero-buttons">
+                <a href="/adopt-a-horse/" class="btn btn-outline">Adopt a Horse</a>
+                <a href="/donate/" class="btn btn-primary">Donate</a>
             </div>
         </div>
     </section>
 
-    <!-- Adopt a Horse Section (symbolic adoption campaign).
-         Animals and giving levels are plain HTML below: add, remove or edit a card and the
-         checkout dialog picks the change up automatically. Stripe links live at the top of the
-         "Adopt a Horse" block in script.js. -->
-    <section id="adopt-a-horse" class="adopt" aria-labelledby="adopt-heading">
-        <div class="container">
-            <div class="section-header">
-                <h2 id="adopt-heading" class="accent serif">Adopt a Horse</h2>
-                <p class="section-subtitle">Symbolically adopt one of our therapy animals. Your gift helps care
-                    for the herd, and you&rsquo;ll receive a personalized certificate with your animal&rsquo;s
-                    name and photo. It makes a wonderful gift, too.</p>
-            </div>
+{% include newsletter.html %}
 
-            <h3 class="accent serif adopt-subheading">Meet the Herd</h3>
-            <div class="animal-grid">
-                <article class="animal-card" data-animal="mimosa">
-                    <img src="/assets/images/herd-mimosa.webp"
-                         srcset="/assets/images/herd-mimosa-400.webp 400w, /assets/images/herd-mimosa.webp 800w"
-                         sizes="(max-width: 1100px) 46vw, 270px"
-                         width="800" height="1000"
-                         alt="Mimosa the pony sticking her tongue out at the camera in front of a red barn"
-                         loading="lazy"
-                         class="animal-img no-border loaded"
-                         draggable="false">
-                    <div class="animal-body">
-                        <h4>Mimosa</h4>
-                        <span class="accent serif animal-tagline">Silly and playful pony</span>
-                        <p class="animal-bio">Mimosa is the comedian of the herd: a silly, playful pony with a great sense of humor. If there is a camera nearby, expect a funny face.</p>
-                        <button type="button" class="btn btn-primary adopt-btn" aria-haspopup="dialog">Adopt Mimosa</button>
-                    </div>
-                </article>
-                <article class="animal-card" data-animal="milo">
-                    <img src="/assets/images/herd-milo.webp"
-                         srcset="/assets/images/herd-milo-400.webp 400w, /assets/images/herd-milo.webp 800w"
-                         sizes="(max-width: 1100px) 46vw, 270px"
-                         width="800" height="1000"
-                         alt="Milo, a white horse in a purple blanket, leaning over a fence rail"
-                         loading="lazy"
-                         class="animal-img no-border loaded"
-                         draggable="false">
-                    <div class="animal-body">
-                        <h4>Milo</h4>
-                        <span class="accent serif animal-tagline">Our newest gentle giant</span>
-                        <p class="animal-bio">Milo is the newest member of the herd. He is a gentle giant and a super love bug who is always ready to lean in and say hello.</p>
-                        <button type="button" class="btn btn-primary adopt-btn" aria-haspopup="dialog">Adopt Milo</button>
-                    </div>
-                </article>
-                <article class="animal-card" data-animal="zeus">
-                    <img src="/assets/images/herd-zeus.webp"
-                         srcset="/assets/images/herd-zeus-400.webp 400w, /assets/images/herd-zeus.webp 800w"
-                         sizes="(max-width: 1100px) 46vw, 270px"
-                         width="800" height="1000"
-                         alt="Zeus, a chestnut horse with a white blaze, looking over a white fence"
-                         loading="lazy"
-                         class="animal-img no-border loaded"
-                         draggable="false">
-                    <div class="animal-body">
-                        <h4>Zeus</h4>
-                        <span class="accent serif animal-tagline">Regal ex-racehorse</span>
-                        <p class="animal-bio">Zeus is a regal former racehorse who traded the track for a quieter life. He is kind and loving, and a giant cuddler at heart.</p>
-                        <button type="button" class="btn btn-primary adopt-btn" aria-haspopup="dialog">Adopt Zeus</button>
-                    </div>
-                </article>
-                <article class="animal-card" data-animal="peter">
-                    <img src="/assets/images/herd-peter.webp"
-                         srcset="/assets/images/herd-peter-400.webp 400w, /assets/images/herd-peter.webp 800w"
-                         sizes="(max-width: 1100px) 46vw, 270px"
-                         width="800" height="1000"
-                         alt="Peter, a young donkey, standing in dappled shade beside his mother"
-                         loading="lazy"
-                         class="animal-img no-border loaded"
-                         draggable="false">
-                    <div class="animal-body">
-                        <h4>Peter</h4>
-                        <span class="accent serif animal-tagline">Sweet baby donkey</span>
-                        <p class="animal-bio">Peter is our baby donkey, just a few months old. He is very sweet and loving, and he is still growing into his ears.</p>
-                        <button type="button" class="btn btn-primary adopt-btn" aria-haspopup="dialog">Adopt Peter</button>
-                    </div>
-                </article>
-            </div>
-
-            <h3 class="accent serif adopt-subheading">Choose Your Level</h3>
-            <div class="tier-grid">
-                <div class="tier-card" data-tier="carrot-club"
-                     data-summary="Digital certificate">
-                    <h4 class="accent serif">Carrot Club</h4>
-                    <p class="tier-price"><span class="tier-amount">$25</span> <span class="tier-cadence">once</span></p>
-                    <ul>
-                        <li>Personalized digital certificate by email</li>
-                    </ul>
-                    <button type="button" class="btn btn-outline tier-btn" aria-haspopup="dialog">Choose<span class="sr-only"> Carrot Club</span></button>
-                </div>
-                <div class="tier-card" data-tier="barn-buddy"
-                     data-summary="Certificate, photo and bio card">
-                    <h4 class="accent serif">Barn Buddy</h4>
-                    <p class="tier-price"><span class="tier-amount">$50</span> <span class="tier-cadence">once</span></p>
-                    <ul>
-                        <li>Personalized digital certificate</li>
-                        <li>Your animal&rsquo;s photo</li>
-                        <li>Bio card with fun facts</li>
-                    </ul>
-                    <button type="button" class="btn btn-outline tier-btn" aria-haspopup="dialog">Choose<span class="sr-only"> Barn Buddy</span></button>
-                </div>
-                <div class="tier-card tier-card-featured" data-tier="trail-partner" data-recommended
-                     data-summary="Everything in Barn Buddy, plus quarterly letters">
-                    <span class="tier-badge">Most helpful</span>
-                    <h4 class="accent serif">Trail Partner</h4>
-                    <p class="tier-price"><span class="tier-amount">$25</span> <span class="tier-cadence">per month</span></p>
-                    <ul>
-                        <li>Everything in Barn Buddy</li>
-                        <li>Quarterly &ldquo;letters from your horse&rdquo; by email</li>
-                        <li>Steady support for feed, farrier and vet care</li>
-                    </ul>
-                    <button type="button" class="btn btn-outline tier-btn" aria-haspopup="dialog">Choose<span class="sr-only"> Trail Partner</span></button>
-                </div>
-                <div class="tier-card" data-tier="herd-hero"
-                     data-summary="Everything in Trail Partner, plus donor wall and stall plaque">
-                    <h4 class="accent serif">Herd Hero</h4>
-                    <p class="tier-price"><span class="tier-amount">$500</span> <span class="tier-cadence">per year</span></p>
-                    <ul>
-                        <li>Everything in Trail Partner</li>
-                        <li>Your name on our Herd Heroes donor wall, with your permission</li>
-                        <li>A stall plaque in your name</li>
-                    </ul>
-                    <button type="button" class="btn btn-outline tier-btn" aria-haspopup="dialog">Choose<span class="sr-only"> Herd Hero</span></button>
-                </div>
-            </div>
-
-            <div class="donate-info adopt-disclosure">
-                <p>Adoptions are symbolic. Your gift supports the care of our therapy animals and the programs
-                    they make possible.</p>
-            </div>
-
-            <!-- Adoption dialog: animal and level choices are built from the cards above by script.js -->
-            <dialog class="board-dialog adopt-dialog" id="adopt-dialog" aria-labelledby="adopt-dialog-title">
-                <div class="dialog-content">
-                    <button type="button" class="dialog-close" aria-label="Close">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#xmark"/></svg>
-                    </button>
-                    <div class="dialog-header">
-                        <img class="dialog-img no-border loaded" src="/assets/horse-160.webp" alt="">
-                        <div>
-                            <h3 id="adopt-dialog-title">Adopt a Horse</h3>
-                            <span class="accent serif dialog-role"></span>
-                        </div>
-                    </div>
-                    <form class="adopt-form">
-                        <fieldset class="adopt-choices adopt-animal-choices">
-                            <legend>Who would you like to adopt?</legend>
-                            <div class="adopt-options"></div>
-                        </fieldset>
-                        <fieldset class="adopt-choices adopt-tier-choices">
-                            <legend>Choose your giving level</legend>
-                            <div class="adopt-options"></div>
-                        </fieldset>
-                    </form>
-                    <p class="adopt-note">
-                        Giving this as a gift? Put the recipient&rsquo;s name on the certificate and add a gift
-                        message at checkout. Adoptions are symbolic. Your gift supports the care of our therapy animals and the
-                        programs they make possible.
-                    </p>
-                    <div class="adopt-footer">
-                        <a class="btn btn-primary adopt-checkout" target="_blank" rel="noopener noreferrer" hidden>
-                            <span class="adopt-checkout-label">Continue to secure checkout</span><span class="sr-only"> (opens in a new tab)</span>
-                        </a>
-                        <p class="adopt-hint" role="status">Choose an animal to continue.</p>
-                    </div>
-                </div>
-            </dialog>
-        </div>
-    </section>
-
-    <!-- Donate Section -->
-    <section id="donate" class="donate-section" aria-labelledby="donate-heading">
-        <div class="container">
-            <div class="section-header">
-                <h2 id="donate-heading" class="accent serif">Support Our Mission</h2>
-                <p class="section-subtitle">Your generous donations help us provide healing and hope to families in
-                    need. Choose your preferred payment method below.</p>
-            </div>
-
-            <div class="donate-grid">
-                <div class="donate-card">
-                    <div class="donate-icon">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#credit-card"/></svg>
-                    </div>
-                    <h3 class="accent serif">Card or Bank</h3>
-                    <p>Give securely by credit card, debit card, or bank transfer</p>
-                    <!-- Stripe Payment Link (donor chooses amount; hosted page handles cards, ACH, Apple/Google Pay) -->
-                    <a href="https://donate.stripe.com/5kQfZg120eFe8KDg5M0Ny00"
-                       class="btn btn-primary donate-btn" data-payment="stripe"
-                       target="_blank" rel="noopener noreferrer">
-                        Donate Now<span class="sr-only"> by card or bank transfer (opens in a new tab)</span>
-                    </a>
-                </div>
-                <div class="donate-card">
-                    <div class="donate-icon">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#cc-paypal"/></svg>
-                    </div>
-                    <h3 class="accent serif">Venmo</h3>
-                    <p>Send your donation securely through Venmo</p>
-                    <a href="https://www.venmo.com/u/sophiashoperanch"
-                       class="btn btn-primary donate-btn" data-payment="venmo"
-                       target="_blank" rel="noopener noreferrer">
-                        Donate with Venmo<span class="sr-only"> (opens in a new tab)</span>
-                    </a>
-                </div>
-
-                <div class="donate-card">
-                    <div class="donate-icon">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#dollar-sign"/></svg>
-                    </div>
-                    <h3 class="accent serif">Cash App</h3>
-                    <p>Send your donation securely through Cash App</p>
-                    <a href="https://cash.app/$sophiashoperanch"
-                       class="btn btn-primary donate-btn" data-payment="cashapp"
-                       target="_blank" rel="noopener noreferrer">
-                        Donate with Cash App<span class="sr-only"> (opens in a new tab)</span>
-                    </a>
-                </div>
-
-                <div class="donate-card">
-                    <div class="donate-icon">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#money-check"/></svg>
-                    </div>
-                    <h3 class="accent serif">Check</h3>
-                    <p>Send your donation via check</p>
-                    <div class="address">
-                        <p>Sophia's Hope Ranch</p>
-                        <p>C/O Das Greenhaus</p>
-                        <p>7 Upper Balcones Rd.</p>
-                        <p>Boerne, TX 78006</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="donate-info">
-                <p><strong>Sophia's Hope Ranch</strong> is a 501(c)(3) nonprofit organization. Your donation may be
-                    tax-deductible.</p>
-            </div>
-        </div>
-    </section>
-</main>
-
-<!-- Footer -->
-<footer class="footer" role="contentinfo">
-    <div class="container">
-        <div class="footer-content">
-            <div class="footer-section">
-                <div class="footer-logo">
-                    <img src="assets/horse.webp"
-                         srcset="/assets/horse-160.webp 160w, /assets/horse-240.webp 240w, /assets/horse.webp 500w"
-                         sizes="75px"
-                         alt="Sophia’s Hope Ranch Logo"
-                         class="site-logo loaded no-border"
-                         loading="lazy"
-                         height="75px"
-                         width="75px"/>
-                    <span>Sophia's Hope Ranch</span>
-                </div>
-                <p>Healing hearts and restoring hope through faith-centered care and evidence-based treatment.</p>
-                <address class="footer-address">
-                    334 Sisterdale Rd<br>Boerne, TX 78006<br>
-                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Sophia%27s+Hope+Ranch%2C+334+Sisterdale+Rd%2C+Boerne%2C+TX+78006&amp;query_place_id=ChIJGTeX51d3XIYRA3FAkRBkBps"
-                       target="_blank" rel="noopener noreferrer">Open in Google Maps<span class="sr-only"> (opens in a new tab)</span></a>
-                </address>
-                <div class="social-links">
-                    <a href="https://www.facebook.com/profile.php?id=61565293413895" aria-label="Follow us on Facebook"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#facebook"/></svg></a>
-                    <a href="https://www.instagram.com/sophiashoperanch" aria-label="Follow us on Instagram"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#instagram"/></svg></a>
-                    <a href="https://www.linkedin.com/company/sophiashoperanch" target="_blank"
-                       rel="noopener noreferrer" aria-label="Follow us on LinkedIn (opens in a new tab)"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#linkedin"/></svg></a>
-                </div>
-            </div>
-
-            <div class="footer-section">
-                <h2>Quick Links</h2>
-                <ul>
-                    <li><a href="#about">About Us</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#programs">Programs</a></li>
-                    <li><a href="#adopt-a-horse">Adopt a Horse</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-section">
-                <h2>Services</h2>
-                <ul>
-                    <li><a href="#services">Family Therapy</a></li>
-                    <li><a href="#services">Attachment Therapy</a></li>
-                    <li><a href="#services">Trauma Recovery</a></li>
-                    <li><a href="#services">Residential Care</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-section">
-                <h2>Emergency Support</h2>
-                <p>
-                    If you're experiencing a mental health crisis, call:
-                    <strong>
-                        <a class="national-hotline-link" href="tel:988" aria-label="Call 988 for crisis support">988</a>
-                    </strong>
-                </p>
-                <p>National Suicide Prevention Lifeline</p>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>&copy; <span id="copyright-year">2026</span> Sophia's Hope Ranch. All rights reserved.</p>
-        </div>
-    </div>
-</footer>
-
-<script src="script.js?v=13"></script>
-</body>
-</html>
+{% include cta.html %}

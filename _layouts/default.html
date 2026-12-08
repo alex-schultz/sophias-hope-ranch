@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html %}
+</head>
+<body>
+<!-- Skip to main content for accessibility -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+{% include header.html %}
+
+<!-- Main Content -->
+<!-- tabindex="-1" lets the skip link move keyboard focus here -->
+<main id="main-content" role="main" tabindex="-1">
+{{ content }}
+</main>
+
+{% include footer.html %}
+
+<script src="/script.js?v={{ site.js_version }}"></script>
+</body>
+</html>
