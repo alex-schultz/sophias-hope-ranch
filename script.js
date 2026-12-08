@@ -150,6 +150,236 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+// Adopt a Horse: symbolic adoptions.
+// The animal cards and giving-level cards in index.html are the single source
+// of truth; this builds the dialog's choices from them and sends the donor to
+// Stripe with the chosen animal and level attached.
+//
+// ADOPT_TIER_LINKS: Stripe Payment Links per giving level (see README). Each
+// entry is either
+//   - an object with one link per animal: { mimosa: 'https://…', milo: 'https://…' }
+//     (preferred: the link itself tells Stripe who was adopted), or
+//   - a single link shared by every animal: 'https://…'
+// Until a level has a link:
+//   - one-time levels fall back to the general donation link with the amount
+//     prefilled (the donor can still change it);
+//   - recurring levels are shown as "Coming soon", because the general link
+//     can only charge once and must never stand in for a monthly/yearly gift.
+const ADOPT_TIER_LINKS = {
+    'carrot-club': {
+        mimosa: 'https://donate.stripe.com/fZu4gyh0Y1Ss2mfcTA0Ny03',
+        milo: 'https://donate.stripe.com/5kQ28q5igdBa4un5r80Ny04',
+        zeus: 'https://donate.stripe.com/9B68wO7qogNm1ib8Dk0Ny05',
+        peter: 'https://donate.stripe.com/4gM9ASbGEgNmaSLg5M0Ny06'
+    },
+    'barn-buddy': {
+        mimosa: 'https://donate.stripe.com/7sY00i5igdBaf914n40Ny07',
+        milo: 'https://donate.stripe.com/fZuaEW4eceFe3qjdXE0Ny08',
+        zeus: 'https://donate.stripe.com/cNi5kCdOM54E6Cv4n40Ny09',
+        peter: 'https://donate.stripe.com/3cI8wO4ec9kUbWP3j00Ny0a'
+    },
+    'trail-partner': {
+        mimosa: 'https://buy.stripe.com/fZu14m6mk40Ad0T4n40Ny0b',
+        milo: 'https://buy.stripe.com/14A00ibGE68IbWP5r80Ny0c',
+        zeus: 'https://buy.stripe.com/dRm9AS3a8eFe5yr4n40Ny0d',
+        peter: 'https://buy.stripe.com/28E00ibGE0Oo9OH4n40Ny0e'
+    },
+    'herd-hero': {
+        mimosa: 'https://buy.stripe.com/28E6oGdOMfJi0e7g5M0Ny0f',
+        milo: 'https://buy.stripe.com/6oU7sKaCA54E9OH7zg0Ny0g',
+        zeus: 'https://buy.stripe.com/00w4gyfWUgNm8KDg5M0Ny0h',
+        peter: 'https://buy.stripe.com/dRm28qcKIgNmgd58Dk0Ny0i'
+    }
+};
+const ADOPT_FALLBACK_LINK = 'https://donate.stripe.com/5kQfZg120eFe8KDg5M0Ny00';
+
+document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('adopt-dialog');
+    if (!dialog) return;
+
+    const animals = [...document.querySelectorAll('.animal-card')].map(card => {
+        const img = card.querySelector('.animal-img');
+        return {
+            id: card.dataset.animal,
+            name: card.querySelector('h4').textContent.trim(),
+            tagline: card.querySelector('.animal-tagline').textContent.trim(),
+            // currentSrc is whichever srcset candidate the browser already downloaded
+            imgSrc: () => img.currentSrc || img.src,
+            card
+        };
+    });
+
+    const tiers = [...document.querySelectorAll('.tier-card')].map(card => {
+        const id = card.dataset.tier;
+        const recurring = card.dataset.recurring === 'true';
+        const links = ADOPT_TIER_LINKS[id] || '';
+        return {
+            id,
+            name: card.querySelector('h4').textContent.trim(),
+            price: card.querySelector('.tier-price').textContent.replace(/\s+/g, ' ').trim(),
+            amount: Number(card.dataset.amount),
+            summary: card.dataset.summary || '',
+            recommended: card.hasAttribute('data-recommended'),
+            recurring,
+            // The level's own Stripe link for this animal, or '' if there is none
+            linkFor: (animalId) => (typeof links === 'string' ? links : links[animalId] || ''),
+            available: !recurring || (typeof links === 'string' ? Boolean(links) : Object.keys(links).length > 0),
+            card
+        };
+    });
+
+    const dialogImg = dialog.querySelector('.dialog-img');
+    const dialogTitle = dialog.querySelector('#adopt-dialog-title');
+    const dialogTagline = dialog.querySelector('.dialog-role');
+    const checkout = dialog.querySelector('.adopt-checkout');
+    const checkoutLabel = dialog.querySelector('.adopt-checkout-label');
+    const hint = dialog.querySelector('.adopt-hint');
+    const giftNote = dialog.querySelector('.adopt-gift-note');
+    const placeholderSrc = dialogImg.getAttribute('src');
+
+    // One radio + label pair per choice
+    const buildOption = (group, value, labelNodes, disabled) => {
+        const option = document.createElement('div');
+        option.className = 'adopt-option';
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = group;
+        input.value = value;
+        input.id = `adopt-${group}-${value}`;
+        input.disabled = disabled;
+        const label = document.createElement('label');
+        label.htmlFor = input.id;
+        label.append(...labelNodes);
+        option.append(input, label);
+        return option;
+    };
+
+    const span = (className, text) => {
+        const el = document.createElement('span');
+        el.className = className;
+        el.textContent = text;
+        return el;
+    };
+
+    const animalOptions = dialog.querySelector('.adopt-animal-choices .adopt-options');
+    animals.forEach(animal => {
+        const thumb = document.createElement('img');
+        thumb.alt = '';
+        thumb.className = 'loaded';
+        thumb.dataset.animal = animal.id;
+        animalOptions.append(buildOption('animal', animal.id, [thumb, span('', animal.name)], false));
+    });
+
+    const tierOptions = dialog.querySelector('.adopt-tier-choices .adopt-options');
+    tiers.forEach(tier => {
+        const text = span('adopt-tier-text', '');
+        text.append(
+            span('adopt-tier-name', tier.name),
+            span('adopt-tier-summary', tier.available ? tier.summary : 'Coming soon')
+        );
+        tierOptions.append(buildOption('tier', tier.id, [text, span('adopt-tier-price', tier.price)], !tier.available));
+
+        if (!tier.available) {
+            const btn = tier.card.querySelector('.tier-btn');
+            btn.disabled = true;
+            btn.textContent = 'Coming soon';
+        }
+    });
+
+    const form = dialog.querySelector('.adopt-form');
+    const selected = (group) => {
+        const input = form.querySelector(`input[name="${group}"]:checked`);
+        return input ? input.value : '';
+    };
+
+    const checkoutUrl = (animal, tier) => {
+        const ownLink = tier.linkFor(animal.id);
+        // A recurring level must never fall back to the one-time donation link
+        if (!ownLink && tier.recurring) return '';
+        const url = new URL(ownLink || ADOPT_FALLBACK_LINK);
+        if (!ownLink) {
+            url.searchParams.set('prefilled_amount', String(tier.amount * 100)); // cents
+        }
+        // Backup record of who was adopted (letters, digits, dashes and underscores
+        // only). Stripe keeps it on the Checkout Session, which the Dashboard's
+        // payment page does not show, so per-animal links are the primary record.
+        url.searchParams.set('client_reference_id', `adopt_${animal.id}_${tier.id}`);
+        return url.toString();
+    };
+
+    const render = () => {
+        const animal = animals.find(a => a.id === selected('animal'));
+        const tier = tiers.find(t => t.id === selected('tier'));
+
+        dialogImg.src = animal ? animal.imgSrc() : placeholderSrc;
+        dialogImg.classList.toggle('is-placeholder', !animal);
+        dialogTitle.textContent = animal ? `Adopt ${animal.name}` : 'Adopt a Horse';
+        dialogTagline.textContent = animal ? animal.tagline : 'Pick a friend from the herd';
+
+        const url = animal && tier ? checkoutUrl(animal, tier) : '';
+        const ready = Boolean(url);
+        checkout.hidden = !ready;
+        hint.hidden = ready;
+        if (ready) {
+            checkout.href = url;
+            checkoutLabel.textContent = `Adopt ${animal.name} for ${tier.price}`;
+        } else {
+            checkout.removeAttribute('href');
+            hint.textContent = !animal ? 'Choose an animal to continue.'
+                : !tier ? 'Choose a giving level to continue.'
+                : `${tier.name} is not available for ${animal.name} yet. Please choose another level.`;
+        }
+
+        // Dedicated links ask for the certificate name at checkout; the fallback link cannot
+        if (tier && animal && tier.linkFor(animal.id)) {
+            giftNote.textContent = 'Giving this as a gift? Put the recipient\u2019s name on the certificate and add a gift message at checkout. ';
+        } else {
+            const mail = document.createElement('a');
+            mail.href = 'mailto:theresa@sophiashoperanch.org?subject=' + encodeURIComponent('Adopt a Horse certificate name');
+            mail.textContent = 'email us the recipient\u2019s name';
+            giftNote.replaceChildren('Giving this as a gift? After checkout, ', mail, ' for the certificate. ');
+        }
+    };
+
+    form.addEventListener('change', render);
+    form.addEventListener('submit', (e) => e.preventDefault());
+
+    const openDialog = (animalId, tierId) => {
+        const defaultTier = tiers.find(t => t.recommended && t.available) || tiers.find(t => t.available);
+        const tierToCheck = tierId || (defaultTier && defaultTier.id);
+
+        form.querySelectorAll('input').forEach(input => {
+            input.checked = input.value === (input.name === 'animal' ? animalId : tierToCheck);
+        });
+        // Thumbnails are only fetched once the dialog is actually opened
+        animalOptions.querySelectorAll('img').forEach(thumb => {
+            if (!thumb.src) thumb.src = `/assets/images/herd-${thumb.dataset.animal}-400.webp`;
+        });
+
+        render();
+        dialog.showModal();
+        dialog.scrollTop = 0;
+        // Start keyboard users on the choice that is still open
+        const focusTarget = form.querySelector(`input[name="${animalId ? 'tier' : 'animal'}"]:checked`)
+            || form.querySelector('input[name="animal"]');
+        if (focusTarget) focusTarget.focus();
+    };
+
+    // Mouse users can click anywhere on an animal card; keyboard and
+    // screen-reader users use its "Adopt" button, whose click bubbles up here
+    animals.forEach(animal => {
+        animal.card.addEventListener('click', () => openDialog(animal.id, ''));
+    });
+    tiers.forEach(tier => {
+        tier.card.querySelector('.tier-btn').addEventListener('click', () => openDialog('', tier.id));
+    });
+
+    dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+    });
+});
+
 // Fade in animation for elements (starts before entering the viewport so
 // fast scrollers never see blank sections; skipped under reduced motion)
 const prefersReducedMotion = reduceMotion;
@@ -168,7 +398,7 @@ const fadeObserver = new IntersectionObserver((entries) => {
 
 // Apply fade animation to cards and sections
 if (!prefersReducedMotion) {
-    const fadeElements = document.querySelectorAll('.service-card, .program-card, .testimonial-card, .about-text, .about-image, .board-card');
+    const fadeElements = document.querySelectorAll('.service-card, .program-card, .testimonial-card, .about-text, .about-image, .board-card, .animal-card, .tier-card');
     fadeElements.forEach(element => {
         element.style.opacity = '0';
         element.style.transform = 'translateY(16px)';

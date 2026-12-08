@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adoption Certificate - Sophia's Hope Ranch</title>
+
+    <!-- Volunteer tool for filling in and printing Adopt a Horse certificates.
+         Not in sitemap.xml, not linked from the site, kept out of search engines.
+         Nothing typed here is saved or sent anywhere: it only fills in the page for printing. -->
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta name="referrer" content="no-referrer">
+
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      script-src 'self';
+      style-src 'self';
+      font-src 'self';
+      img-src 'self' data:;
+      connect-src 'self';
+      object-src 'none';
+      base-uri 'self';
+      form-action 'none';
+    ">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="shortcut icon" href="assets/favicon/favicon.ico">
+
+    <link rel="stylesheet" href="styles.css?v=19">
+    <link rel="stylesheet" href="certificate.css?v=1">
+</head>
+<body class="certificate-page">
+<main id="main-content" role="main">
+    <form class="cert-controls" aria-labelledby="cert-controls-heading">
+        <h1 id="cert-controls-heading" class="accent serif">Adoption Certificate</h1>
+        <p class="cert-help">Fill in the details, then print or save as PDF. Choose landscape orientation and
+            turn on &ldquo;background graphics&rdquo; in the print dialog. Nothing you type here is saved.</p>
+
+        <div class="cert-fields">
+            <div class="form-group">
+                <label for="cert-name">Name on certificate</label>
+                <input type="text" id="cert-name" autocomplete="off" placeholder="Adopter or gift recipient">
+            </div>
+            <div class="form-group">
+                <label for="cert-animal">Animal</label>
+                <select id="cert-animal">
+                    <option value="mimosa" data-kind="pony">Mimosa</option>
+                    <option value="milo" data-kind="horse">Milo</option>
+                    <option value="zeus" data-kind="horse">Zeus</option>
+                    <option value="peter" data-kind="donkey">Peter</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="cert-tier">Giving level</label>
+                <select id="cert-tier">
+                    <option>Carrot Club</option>
+                    <option>Barn Buddy</option>
+                    <option>Trail Partner</option>
+                    <option>Herd Hero</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="cert-date">Date</label>
+                <input type="date" id="cert-date">
+            </div>
+            <div class="form-group">
+                <label for="cert-from">A gift from (optional)</label>
+                <input type="text" id="cert-from" autocomplete="off">
+            </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="cert-print">Print or Save as PDF</button>
+    </form>
+
+    <div class="cert-stage">
+        <article class="cert" aria-label="Certificate preview">
+            <div class="cert-inner">
+                <div class="cert-text">
+                    <img src="assets/horse-240.webp" alt="" class="cert-logo no-border" width="84" height="84">
+                    <p class="cert-org">Sophia&rsquo;s Hope Ranch</p>
+                    <h2 class="serif">Certificate of Adoption</h2>
+                    <p class="cert-line">This certifies that</p>
+                    <p class="cert-name serif" id="cert-out-name">Your Name Here</p>
+                    <p class="cert-line">has symbolically adopted</p>
+                    <p class="cert-animal serif"><span id="cert-out-animal">Mimosa</span></p>
+                    <p class="cert-line">
+                        <span id="cert-out-kind">a pony</span> at Sophia&rsquo;s Hope Ranch, as a
+                        <strong id="cert-out-tier">Carrot Club</strong> member.
+                    </p>
+                    <p class="cert-from" id="cert-out-from" hidden></p>
+                    <div class="cert-footer">
+                        <div>
+                            <p class="cert-sign serif">Theresa Schultz</p>
+                            <p class="cert-small">Founder, Sophia&rsquo;s Hope Ranch</p>
+                        </div>
+                        <div>
+                            <p class="cert-sign cert-date" id="cert-out-date"></p>
+                            <p class="cert-small">Date</p>
+                        </div>
+                    </div>
+                </div>
+                <img src="assets/images/herd-mimosa.webp" alt="" class="cert-photo no-border" id="cert-out-photo">
+            </div>
+            <p class="cert-disclosure">Adoptions are symbolic. Your gift supports the care of our therapy animals
+                and the programs they make possible.</p>
+        </article>
+    </div>
+</main>
+<script src="certificate.js?v=1"></script>
+</body>
+</html>
