@@ -20,14 +20,16 @@
     --brand: #2c5530;          /* deep forest green: headings, accents, decorative icons */
     --brand-bright: #27ae60;   /* lively green: highlights, icons, stats, success */
     --brand-gradient: linear-gradient(135deg, #2c5530, #27ae60);
-    --brand-bright-text: #239f56; /* brand-bright nudged darker for LARGE text only (3.2:1 on #f8f9fa; large text needs 3:1) */
+    --brand-bright-text: #239f56; /* brand-bright nudged darker for LARGE text only (3.1:1 on --surface-alt; large text needs 3:1) */
     --brand-on-dark: #c4f7da;  /* pale green for large text over the hero wash (3.2:1+ worst case) */
     --cta: linear-gradient(135deg, #2a9fcb, deepskyblue); /* bright logo-blue gradient: filled CTAs (buttons, play badge) */
     --cta-text: #06202a; /* dark navy label on --cta: 5.5:1 at the darker end, 7.9:1 at the lighter. White text fails on this blue */
     --cta-solid: #1f7790; /* solid logo blue for clickable text + underlines (5.1:1 on white); blue = interactive throughout */
     --text: #333;
     --text-muted: #666;
-    --surface-alt: #f8f9fa;
+    --surface-alt: #f2f7f3;    /* pale brand green: alternating sections */
+    --surface-warm: #fdf8ee;   /* warm cream, from the thank-you page sunrise */
+    --sun: #ffd27a;            /* sunrise gold: accents, and text on dark green only (fails on light backgrounds) */
     --error: #c0392b;          /* error text + invalid field borders (5.4:1 on white) */
     --field-border: #808080;   /* form field borders need 3:1 against white */
 }
@@ -576,7 +578,7 @@ section {
 
 /* About Section */
 .about {
-    background: #f8f9fa;
+    background: var(--surface-alt);
 }
 
 .about-grid {
@@ -819,7 +821,7 @@ section {
 
 /* Services Section */
 .services {
-    background: #f8f9fa;
+    background: var(--surface-alt);
 }
 .services-grid {
     display: flex;
@@ -939,7 +941,7 @@ section {
 
 /* Testimonials Section */
 .testimonials {
-    background: #f8f9fa;
+    background: var(--surface-alt);
 }
 
 .testimonials-grid {
@@ -1151,7 +1153,7 @@ section {
 
 /* Newsletter Section */
 .newsletter {
-    background: #f8f9fa;
+    background: var(--surface-alt);
 }
 
 .newsletter-form {
@@ -1161,7 +1163,7 @@ section {
 
 /* Donate Section */
 .donate-section {
-    background: #f8f9fa;
+    background: var(--surface-alt);
 }
 
 .donate-grid {
@@ -2612,5 +2614,179 @@ section {
 
     .nav-menu .donate-mobile {
         margin-top: 0.5rem;
+    }
+}
+
+/* ==========================================================================
+   Color and shape pass: sunrise accents, tinted sections, rolling-hill edges,
+   and full-width feature bands. Gold (--sun) is decoration on light backgrounds
+   and text only on dark green.
+   ========================================================================== */
+
+.section-warm {
+    background: linear-gradient(180deg, var(--surface-warm), #fff);
+}
+
+/* Short gold rule under every centred section heading */
+.section-header h2::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin: 1rem auto 0;
+    border-radius: 3px;
+    background: var(--sun);
+}
+
+/* Rolling hills: sits on top edge of a section and rises into the one above */
+.glance,
+.stats-band,
+.cta-band {
+    position: relative;
+}
+
+.hill-divider {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% - 1px); /* 1px overlap hides the seam */
+    width: 100%;
+    height: 70px;
+    display: block;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.hill-back {
+    opacity: 0.45;
+}
+
+.hill-warm {
+    color: var(--surface-warm);
+}
+
+.hill-tint {
+    color: var(--surface-alt);
+}
+
+.hill-dark {
+    color: #1e3d22;
+}
+
+/* Results band */
+.stats-band {
+    background: linear-gradient(180deg, #1e3d22, #2c5530);
+    color: #fff;
+    padding: 80px 0 90px;
+}
+
+.stats-band :focus-visible {
+    outline-color: #fff;
+}
+
+.stats-band .section-header {
+    margin-bottom: 3rem;
+}
+
+.stats-band .stats {
+    max-width: 900px;
+    margin: 0 auto;
+    gap: 3rem 2rem;
+}
+
+.stats-band .stat-number,
+.stats-band .stat-percentage {
+    color: var(--sun);
+    font-size: 3.75rem;
+    line-height: 1.1;
+}
+
+.stats-band .stat-percentage {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+.stats-band .stat-label {
+    display: block;
+    margin-top: 0.5rem;
+    color: #e3efe4;
+}
+
+.stats-band .index {
+    max-width: 900px;
+    margin: 3.5rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.9rem;
+    color: #d5e6d7;
+}
+
+/* The closing band picks up a low sunrise glow */
+.cta-band {
+    background:
+        radial-gradient(ellipse 70% 90% at 50% 130%, rgba(255, 210, 122, 0.28), transparent 70%),
+        linear-gradient(180deg, #1e3d22, #2c5530);
+}
+
+/* One large testimonial instead of three identical cards */
+.feature-quote {
+    position: relative;
+    max-width: 860px;
+    margin: 0 auto 3.5rem;
+    padding-top: 4.5rem;
+    text-align: center;
+}
+
+.feature-quote::before {
+    content: '\201C';
+    position: absolute;
+    top: -1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    line-height: 1;
+    color: var(--sun);
+}
+
+.feature-quote p {
+    font-size: 1.75rem;
+    line-height: 1.5;
+    color: var(--brand);
+}
+
+.feature-quote figcaption {
+    margin-top: 1.25rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+}
+
+.founder-quote {
+    border-left-color: var(--sun);
+}
+
+@media (max-width: 768px) {
+    .hill-divider {
+        height: 36px;
+    }
+
+    .stats-band {
+        padding: 56px 0 64px;
+    }
+
+    .stats-band .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.25rem 1rem;
+    }
+
+    .stats-band .stat-number,
+    .stats-band .stat-percentage {
+        font-size: 2.75rem;
+    }
+
+    .feature-quote p {
+        font-size: 1.3rem;
     }
 }
