@@ -1,0 +1,199 @@
+/* Printable Adopt a Horse certificate (certificate.html). US Letter, landscape. */
+@font-face {
+    font-family: 'Playfair Display';
+    font-style: italic;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("assets/fonts/playfair-display-italic-latin.woff2") format("woff2");
+}
+
+.certificate-page {
+    background: var(--surface-alt);
+}
+
+.cert-controls {
+    max-width: 1056px;
+    margin: 0 auto;
+    padding: 2rem 20px 1rem;
+}
+
+.cert-controls h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.cert-help {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.cert-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0 1rem;
+}
+
+/* The certificate is laid out at a fixed 11in x 8.5in so the preview matches
+   the printed page exactly; small screens scroll it sideways */
+.cert-stage {
+    overflow-x: auto;
+    padding: 1rem 20px 3rem;
+}
+
+.cert {
+    box-sizing: border-box;
+    width: 11in;
+    height: 8.5in;
+    margin: 0 auto;
+    padding: 0.45in;
+    background: #fff;
+    border: 0.12in solid var(--brand);
+    outline: 2px solid var(--brand-bright);
+    outline-offset: -0.24in;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    color: var(--text);
+}
+
+.cert-inner {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5in;
+    padding: 0.2in 0.3in 0;
+    min-height: 0;
+}
+
+.cert-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.cert-photo {
+    width: 3.3in;
+    height: 4.6in;
+    object-fit: cover;
+    border-radius: 0.15in;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.cert-logo {
+    width: 84px;
+    height: 84px;
+    margin-bottom: -0.1in;
+}
+
+.cert-org {
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--brand);
+}
+
+.cert h2 {
+    font-size: 2.6rem;
+    color: var(--brand);
+    margin: 0.05in 0 0.2in;
+}
+
+.cert-line {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+.cert-name,
+.cert-animal {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--brand);
+    overflow-wrap: anywhere;
+}
+
+.cert-name {
+    font-size: 2.4rem;
+    line-height: 1.25;
+    margin: 0.05in 0.2in 0.1in;
+    padding-bottom: 0.05in;
+    border-bottom: 1px solid #b9c7ba;
+}
+
+.cert-animal {
+    font-size: 2.8rem;
+    line-height: 1.3;
+}
+
+.cert-from {
+    margin-top: 0.15in;
+    font-style: italic;
+    color: var(--text-muted);
+}
+
+.cert-footer {
+    display: flex;
+    justify-content: space-around;
+    gap: 0.4in;
+    margin-top: 0.4in;
+}
+
+.cert-sign {
+    min-width: 2in;
+    min-height: 2.2rem;
+    padding: 0 0.1in 0.03in;
+    border-bottom: 1px solid var(--text);
+    font-size: 1.5rem;
+    font-style: italic;
+}
+
+.cert-date {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-style: normal;
+    line-height: 2.2rem;
+}
+
+.cert-small,
+.cert-disclosure {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.cert-small {
+    margin-top: 0.05in;
+}
+
+.cert-disclosure {
+    padding-top: 0.1in;
+}
+
+@page {
+    size: letter landscape;
+    margin: 0;
+}
+
+@media print {
+    .certificate-page {
+        background: #fff;
+    }
+
+    .cert-controls {
+        display: none;
+    }
+
+    .cert-stage {
+        padding: 0;
+        overflow: visible;
+    }
+
+    .cert {
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        break-inside: avoid;
+    }
+
+    .cert-photo {
+        box-shadow: none;
+    }
+}

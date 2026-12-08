@@ -117,7 +117,7 @@
     <link rel="preload" href="/assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Bump ?v= on styles.css/script.js whenever they change, so cached copies can't pair stale assets with new HTML -->
-    <link rel="stylesheet" href="styles.css?v=18">
+    <link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
 <!-- Skip to main content for accessibility -->
@@ -155,6 +155,7 @@
                 <li><a href="#about">About</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#programs">Programs</a></li>
+                <li><a href="#adopt-a-horse">Adopt a Horse</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li>
                     <a href="#donate"
@@ -177,6 +178,12 @@
     <!-- Hero Section -->
     <section id="home" class="hero" aria-labelledby="hero-heading">
         <div class="hero-content">
+            <!-- Campaign banner: delete this link when the Adopt a Horse campaign is not running -->
+            <a href="#adopt-a-horse" class="campaign-banner">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#horse"/></svg>
+                <span><strong>New:</strong> Adopt a Horse<span class="campaign-banner-extra"> and meet the herd</span></span>
+                <span class="campaign-banner-arrow" aria-hidden="true">&rarr;</span>
+            </a>
             <h1 id="hero-heading" class="hero-title">
                 Healing Hearts, <span class="highlight">Restoring Hope</span>
             </h1>
@@ -829,6 +836,178 @@
         </div>
     </section>
 
+    <!-- Adopt a Horse Section (symbolic adoption campaign).
+         Animals and giving levels are plain HTML below: add, remove or edit a card and the
+         checkout dialog picks the change up automatically. Stripe links live at the top of the
+         "Adopt a Horse" block in script.js. -->
+    <section id="adopt-a-horse" class="adopt" aria-labelledby="adopt-heading">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="adopt-heading" class="accent serif">Adopt a Horse</h2>
+                <p class="section-subtitle">Symbolically adopt one of our therapy animals. Your gift helps care
+                    for the herd, and you&rsquo;ll receive a personalized certificate with your animal&rsquo;s
+                    name and photo. It makes a wonderful gift, too.</p>
+            </div>
+
+            <h3 class="accent serif adopt-subheading">Meet the Herd</h3>
+            <div class="animal-grid">
+                <article class="animal-card" data-animal="mimosa">
+                    <img src="/assets/images/herd-mimosa.webp"
+                         srcset="/assets/images/herd-mimosa-400.webp 400w, /assets/images/herd-mimosa.webp 800w"
+                         sizes="(max-width: 1100px) 46vw, 270px"
+                         width="800" height="1000"
+                         alt="Mimosa the pony sticking her tongue out at the camera in front of a red barn"
+                         loading="lazy"
+                         class="animal-img no-border loaded"
+                         draggable="false">
+                    <div class="animal-body">
+                        <h4>Mimosa</h4>
+                        <span class="accent serif animal-tagline">Silly and playful pony</span>
+                        <p class="animal-bio">Mimosa is the comedian of the herd: a silly, playful pony with a great sense of humor. If there is a camera nearby, expect a funny face.</p>
+                        <button type="button" class="btn btn-primary adopt-btn" aria-haspopup="dialog">Adopt Mimosa</button>
+                    </div>
+                </article>
+                <article class="animal-card" data-animal="milo">
+                    <img src="/assets/images/herd-milo.webp"
+                         srcset="/assets/images/herd-milo-400.webp 400w, /assets/images/herd-milo.webp 800w"
+                         sizes="(max-width: 1100px) 46vw, 270px"
+                         width="800" height="1000"
+                         alt="Milo, a white horse in a purple blanket, leaning over a fence rail"
+                         loading="lazy"
+                         class="animal-img no-border loaded"
+                         draggable="false">
+                    <div class="animal-body">
+                        <h4>Milo</h4>
+                        <span class="accent serif animal-tagline">Our newest gentle giant</span>
+                        <p class="animal-bio">Milo is the newest member of the herd. He is a gentle giant and a super love bug who is always ready to lean in and say hello.</p>
+                        <button type="button" class="btn btn-primary adopt-btn" aria-haspopup="dialog">Adopt Milo</button>
+                    </div>
+                </article>
+                <article class="animal-card" data-animal="zeus">
+                    <img src="/assets/images/herd-zeus.webp"
+                         srcset="/assets/images/herd-zeus-400.webp 400w, /assets/images/herd-zeus.webp 800w"
+                         sizes="(max-width: 1100px) 46vw, 270px"
+                         width="800" height="1000"
+                         alt="Zeus, a chestnut horse with a white blaze, looking over a white fence"
+                         loading="lazy"
+                         class="animal-img no-border loaded"
+                         draggable="false">
+                    <div class="animal-body">
+                        <h4>Zeus</h4>
+                        <span class="accent serif animal-tagline">Regal ex-racehorse</span>
+                        <p class="animal-bio">Zeus is a regal former racehorse who traded the track for a quieter life. He is kind and loving, and a giant cuddler at heart.</p>
+                        <button type="button" class="btn btn-primary adopt-btn" aria-haspopup="dialog">Adopt Zeus</button>
+                    </div>
+                </article>
+                <article class="animal-card" data-animal="peter">
+                    <img src="/assets/images/herd-peter.webp"
+                         srcset="/assets/images/herd-peter-400.webp 400w, /assets/images/herd-peter.webp 800w"
+                         sizes="(max-width: 1100px) 46vw, 270px"
+                         width="800" height="1000"
+                         alt="Peter, a young donkey, standing in dappled shade beside his mother"
+                         loading="lazy"
+                         class="animal-img no-border loaded"
+                         draggable="false">
+                    <div class="animal-body">
+                        <h4>Peter</h4>
+                        <span class="accent serif animal-tagline">Sweet baby donkey</span>
+                        <p class="animal-bio">Peter is our baby donkey, just a few months old. He is very sweet and loving, and he is still growing into his ears.</p>
+                        <button type="button" class="btn btn-primary adopt-btn" aria-haspopup="dialog">Adopt Peter</button>
+                    </div>
+                </article>
+            </div>
+
+            <h3 class="accent serif adopt-subheading">Choose Your Level</h3>
+            <div class="tier-grid">
+                <div class="tier-card" data-tier="carrot-club" data-amount="25" data-recurring="false"
+                     data-summary="Digital certificate">
+                    <h4 class="accent serif">Carrot Club</h4>
+                    <p class="tier-price"><span class="tier-amount">$25</span> <span class="tier-cadence">once</span></p>
+                    <ul>
+                        <li>Personalized digital certificate by email</li>
+                    </ul>
+                    <button type="button" class="btn btn-outline tier-btn" aria-haspopup="dialog">Choose<span class="sr-only"> Carrot Club</span></button>
+                </div>
+                <div class="tier-card" data-tier="barn-buddy" data-amount="50" data-recurring="false"
+                     data-summary="Certificate, photo and bio card">
+                    <h4 class="accent serif">Barn Buddy</h4>
+                    <p class="tier-price"><span class="tier-amount">$50</span> <span class="tier-cadence">once</span></p>
+                    <ul>
+                        <li>Personalized digital certificate</li>
+                        <li>Your animal&rsquo;s photo</li>
+                        <li>Bio card with fun facts</li>
+                    </ul>
+                    <button type="button" class="btn btn-outline tier-btn" aria-haspopup="dialog">Choose<span class="sr-only"> Barn Buddy</span></button>
+                </div>
+                <div class="tier-card tier-card-featured" data-tier="trail-partner" data-amount="25" data-recurring="true" data-recommended
+                     data-summary="Everything in Barn Buddy, plus quarterly letters">
+                    <span class="tier-badge">Most helpful</span>
+                    <h4 class="accent serif">Trail Partner</h4>
+                    <p class="tier-price"><span class="tier-amount">$25</span> <span class="tier-cadence">per month</span></p>
+                    <ul>
+                        <li>Everything in Barn Buddy</li>
+                        <li>Quarterly &ldquo;letters from your horse&rdquo; by email</li>
+                        <li>Steady support for feed, farrier and vet care</li>
+                    </ul>
+                    <button type="button" class="btn btn-outline tier-btn" aria-haspopup="dialog">Choose<span class="sr-only"> Trail Partner</span></button>
+                </div>
+                <div class="tier-card" data-tier="herd-hero" data-amount="500" data-recurring="true"
+                     data-summary="Everything in Trail Partner, plus donor wall and stall plaque">
+                    <h4 class="accent serif">Herd Hero</h4>
+                    <p class="tier-price"><span class="tier-amount">$500</span> <span class="tier-cadence">per year</span></p>
+                    <ul>
+                        <li>Everything in Trail Partner</li>
+                        <li>Your name on our Herd Heroes donor wall, with your permission</li>
+                        <li>A stall plaque in your name</li>
+                    </ul>
+                    <button type="button" class="btn btn-outline tier-btn" aria-haspopup="dialog">Choose<span class="sr-only"> Herd Hero</span></button>
+                </div>
+            </div>
+
+            <div class="donate-info adopt-disclosure">
+                <p>Adoptions are symbolic. Your gift supports the care of our therapy animals and the programs
+                    they make possible.</p>
+            </div>
+
+            <!-- Adoption dialog: animal and level choices are built from the cards above by script.js -->
+            <dialog class="board-dialog adopt-dialog" id="adopt-dialog" aria-labelledby="adopt-dialog-title">
+                <div class="dialog-content">
+                    <button type="button" class="dialog-close" aria-label="Close">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#xmark"/></svg>
+                    </button>
+                    <div class="dialog-header">
+                        <img class="dialog-img no-border loaded" src="/assets/horse-160.webp" alt="">
+                        <div>
+                            <h3 id="adopt-dialog-title">Adopt a Horse</h3>
+                            <span class="accent serif dialog-role"></span>
+                        </div>
+                    </div>
+                    <form class="adopt-form">
+                        <fieldset class="adopt-choices adopt-animal-choices">
+                            <legend>Who would you like to adopt?</legend>
+                            <div class="adopt-options"></div>
+                        </fieldset>
+                        <fieldset class="adopt-choices adopt-tier-choices">
+                            <legend>Choose your giving level</legend>
+                            <div class="adopt-options"></div>
+                        </fieldset>
+                    </form>
+                    <p class="adopt-note">
+                        <span class="adopt-gift-note"></span>
+                        Adoptions are symbolic. Your gift supports the care of our therapy animals and the
+                        programs they make possible.
+                    </p>
+                    <div class="adopt-footer">
+                        <a class="btn btn-primary adopt-checkout" target="_blank" rel="noopener noreferrer" hidden>
+                            <span class="adopt-checkout-label">Continue to secure checkout</span><span class="sr-only"> (opens in a new tab)</span>
+                        </a>
+                        <p class="adopt-hint" role="status">Choose an animal to continue.</p>
+                    </div>
+                </div>
+            </dialog>
+        </div>
+    </section>
+
     <!-- Donate Section -->
     <section id="donate" class="donate-section" aria-labelledby="donate-heading">
         <div class="container">
@@ -937,6 +1116,7 @@
                     <li><a href="#about">About Us</a></li>
                     <li><a href="#services">Services</a></li>
                     <li><a href="#programs">Programs</a></li>
+                    <li><a href="#adopt-a-horse">Adopt a Horse</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </div>
@@ -969,6 +1149,6 @@
     </div>
 </footer>
 
-<script src="script.js?v=11"></script>
+<script src="script.js?v=12"></script>
 </body>
 </html>

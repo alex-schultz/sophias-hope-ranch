@@ -302,6 +302,17 @@ img {
     color: var(--cta-solid);
 }
 
+/* Seven items only fit on one line at tablet widths with a tighter gap */
+.nav-menu a {
+    white-space: nowrap;
+}
+
+@media screen and (min-width: 769px) and (max-width: 1100px) {
+    .nav-menu {
+        gap: 1.1rem;
+    }
+}
+
 .nav-menu a::after {
     content: '';
     position: absolute;
@@ -1232,6 +1243,461 @@ section {
     color: #666;
     font-size: 1rem;
     margin: 0;
+}
+
+/* Campaign banner: a pill above the hero headline with its own solid backing,
+   so its text contrast never depends on the photo behind it */
+.campaign-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    margin-bottom: 1.5rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 50px;
+    background: #fff;
+    color: var(--brand);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    animation: fadeInUp 1s ease-out;
+    transition: transform 0.3s ease;
+}
+
+.campaign-banner:hover,
+.campaign-banner:focus {
+    transform: translateY(-2px);
+}
+
+.campaign-banner .icon {
+    color: var(--brand-bright-text);
+}
+
+.campaign-banner-arrow {
+    color: var(--cta-solid);
+    font-weight: 700;
+}
+
+/* Adopt a Horse Section */
+.adopt {
+    background: #eef5ef; /* pale brand green: sets the campaign apart from the white/grey sections */
+}
+
+.adopt-subheading {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.animal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 4.5rem;
+}
+
+.animal-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.animal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.animal-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.animal-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.25rem 1.25rem 1.5rem;
+    text-align: center;
+}
+
+.animal-body h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--brand);
+}
+
+.animal-tagline {
+    font-style: italic;
+    margin-bottom: 0.75rem;
+}
+
+.animal-bio {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+}
+
+/* Buttons sit on one line across the row however long each bio runs */
+.adopt-btn {
+    margin-top: auto;
+    padding: 12px 20px;
+}
+
+.tier-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.tier-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    padding: 2rem 1.5rem 1.5rem;
+    border-radius: 15px;
+    border: 2px solid transparent;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.tier-card-featured {
+    border-color: var(--brand);
+}
+
+.tier-badge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0.2rem 0.9rem;
+    border-radius: 50px;
+    background: var(--brand);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tier-card h4 {
+    font-size: 1.4rem;
+    margin-bottom: 0.25rem;
+}
+
+.tier-price {
+    margin-bottom: 1.25rem;
+    color: var(--text-muted);
+}
+
+.tier-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--brand-bright-text);
+}
+
+.tier-card ul {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.tier-card li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.tier-card li::before {
+    content: '\2713';
+    position: absolute;
+    left: 0;
+    color: var(--brand-bright);
+    font-weight: bold;
+}
+
+.tier-btn {
+    margin-top: auto;
+    padding: 10px 20px;
+    font-family: inherit;
+}
+
+.tier-btn:disabled {
+    border-color: var(--field-border);
+    color: var(--text-muted);
+    background: transparent;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.adopt-disclosure {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* Adoption dialog: builds on .board-dialog */
+.adopt-dialog {
+    width: min(600px, calc(100vw - 1.5rem));
+    max-height: calc(100vh - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+}
+
+.adopt-dialog .dialog-content {
+    padding-bottom: 0; /* the sticky footer supplies the bottom padding */
+}
+
+.adopt-dialog .dialog-header {
+    margin-bottom: 1.25rem;
+}
+
+.adopt-dialog .dialog-img {
+    width: 80px;
+    height: 100px;
+}
+
+/* The placeholder (ranch logo) shown before an animal is picked is not a photo */
+.adopt-dialog .dialog-img.is-placeholder {
+    height: 80px;
+    object-fit: contain;
+}
+
+.adopt-choices {
+    border: none;
+    margin-bottom: 1.25rem;
+}
+
+.adopt-choices legend {
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.adopt-animal-choices .adopt-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)); /* minmax(0) lets the chips shrink on 320px screens */
+    gap: 0.5rem;
+}
+
+.adopt-tier-choices .adopt-options {
+    display: grid;
+    gap: 0.5rem;
+}
+
+/* Real radio inputs, visually replaced by their labels. Kept in the layout
+   (not display:none) so they stay keyboard- and screen-reader-operable. */
+.adopt-option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.adopt-option label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 2px solid #d5d9d6;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.adopt-option label:hover {
+    border-color: var(--field-border);
+}
+
+.adopt-option input:checked + label {
+    border-color: var(--brand);
+    background: #eef5ef;
+    box-shadow: inset 0 0 0 1px var(--brand);
+}
+
+.adopt-option input:focus-visible + label {
+    outline: 3px solid var(--cta-solid);
+    outline-offset: 2px;
+}
+
+.adopt-option input:disabled + label {
+    cursor: not-allowed;
+    color: var(--text-muted);
+    background: var(--surface-alt);
+}
+
+.adopt-animal-choices .adopt-option label {
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.5rem 0.25rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.adopt-animal-choices .adopt-option img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 30%;
+    border: none;
+}
+
+.adopt-tier-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.adopt-tier-name {
+    display: block;
+    font-weight: 600;
+}
+
+.adopt-tier-summary {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.adopt-tier-price {
+    font-weight: 700;
+    color: var(--brand);
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Checkout button stays in view while the choices scroll on short screens */
+.adopt-footer {
+    position: sticky;
+    bottom: 0;
+    margin: 0 -2rem;
+    padding: 1rem 2rem 1.25rem;
+    background: white;
+    border-top: 1px solid #e3e6e4;
+    text-align: center;
+}
+
+.adopt-checkout {
+    display: block;
+    width: 100%;
+}
+
+.adopt-checkout[hidden] {
+    display: none;
+}
+
+.adopt-hint {
+    padding: 15px 0;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.adopt-note a {
+    color: var(--cta-solid);
+    font-weight: 600;
+}
+
+.adopt-note {
+    margin-bottom: 1.25rem;
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+@media screen and (max-width: 1100px) {
+    .animal-grid,
+    .tier-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tier-grid {
+        row-gap: 2rem;
+    }
+}
+
+/* With the extra "Adopt a Horse" link, the site name no longer fits beside
+   the menu on narrow tablets; the logo alone carries the brand there */
+@media screen and (min-width: 769px) and (max-width: 900px) {
+    .nav-container .nav-text {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    /* Phones keep the herd two-up so all four faces fit in about one screen;
+       the bio line is dropped here to keep the cards short */
+    .animal-grid {
+        gap: 0.75rem;
+        margin-bottom: 3.5rem;
+    }
+
+    .animal-body {
+        padding: 0.9rem 0.6rem 1rem;
+    }
+
+    .animal-body h4 {
+        font-size: 1.3rem;
+    }
+
+    .animal-tagline {
+        font-size: 0.9rem;
+        line-height: 1.35;
+    }
+
+    .animal-bio {
+        display: none;
+    }
+
+    .adopt-btn {
+        padding: 11px 8px;
+    }
+
+    .tier-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .adopt-subheading {
+        font-size: 1.75rem;
+    }
+
+    .campaign-banner-extra {
+        display: none;
+    }
+
+    .adopt-dialog .dialog-content {
+        padding: 1.25rem 1.25rem 0;
+    }
+
+    .adopt-footer {
+        margin: 0 -1.25rem;
+        padding: 0.85rem 1.25rem 1.1rem;
+    }
+
+    .adopt-animal-choices .adopt-option img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .adopt-animal-choices .adopt-option label {
+        font-size: 0.85rem;
+    }
 }
 
 /* Footer */
