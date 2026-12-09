@@ -2810,3 +2810,25 @@ section {
     color: var(--cta-solid);
     font-weight: 700;
 }
+
+/* Footer: a deeper green than the closing band, rising into the section above
+   as a dark hill so the band's sunrise glow sets behind it */
+.footer {
+    position: relative;
+    background: #17301b;
+}
+
+.hill-footer {
+    color: #17301b;
+}
+
+/* Room for the footer's hill so it never touches the crisis line */
+.cta-band {
+    padding-bottom: 120px;
+}
+
+@media (max-width: 768px) {
+    .cta-band {
+        padding-bottom: 90px;
+    }
+}
