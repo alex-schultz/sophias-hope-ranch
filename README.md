@@ -70,7 +70,7 @@ change is plain HTML in `_includes/adopt-body.html`:
 
 ## Stripe links
 
-Every animal has its own Stripe product and Payment Link at every level (for example "Adopt Milo: Trail Partner"),
+Every animal has its own Stripe product and Payment Link at every level (for example "Adopt Milo: Stable Sponsor"),
 so the payment in the Stripe Dashboard and the donor's receipt both name the animal. The links are listed in
 `ADOPT_TIER_LINKS` at the top of the "Adopt a Horse" block in `script.js`, as `level -> animal -> link`.
 
@@ -80,7 +80,7 @@ Each link:
   payment's page in the Dashboard;
 - carries `campaign`, `animal` and `tier` metadata (copied to the payment for one-time levels and to the
   subscription for recurring ones);
-- redirects to `https://sophiashoperanch.org/thank-you` (`?gift=monthly` on Trail Partner).
+- redirects to `https://sophiashoperanch.org/thank-you` (`?gift=monthly` on Stable Sponsor).
 
 To add an animal, create four products and Payment Links the same way (one per level) and add them to
 `ADOPT_TIER_LINKS`. To change a price, add a new price to each of that level's products and update its links.
