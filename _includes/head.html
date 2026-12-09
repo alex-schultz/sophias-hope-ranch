@@ -9,8 +9,8 @@
     <!-- Content Security Policy -->
     <meta http-equiv="Content-Security-Policy" content="
       default-src 'self';
-      script-src 'self' https://www.youtube.com 'sha256-qXGvj/7ZRFMipjrYS6egadN7kOqeqCwWP8giBm9clUM=';
-      style-src 'self' 'sha256-GlxMfbDl73kN2FaXl+u9fQBtHyzLwC2evwinuyKmgXM=' 'sha256-lqaUTp4AFIo+P2WUs81N56QrKUfr0hkCPnj7cX5YE1I=';
+      script-src 'self' https://www.youtube.com;
+      style-src 'self' 'sha256-lqaUTp4AFIo+P2WUs81N56QrKUfr0hkCPnj7cX5YE1I=';
       font-src 'self';
       img-src 'self' data: https://i.ytimg.com;
       connect-src 'self' https://venmo.com https://cash.app https://api.web3forms.com https://assets.mailerlite.com;
@@ -23,10 +23,9 @@
     <!-- Schema -->
 {% include schema.html %}
 
-    <!-- Robots: this inline script is allowed by its hash in the Content Security Policy above.
-         Changing a single character (even whitespace) in _includes/robots-script.html breaks it. -->
-{% include robots-script.html %}
-    <!-- Open Graph Meta Tags -->
+{% if page.noindex %}    <!-- Robots: utility pages opt out with `noindex: true` in their front matter. Everything else is indexable by default. -->
+    <meta name="robots" content="noindex">
+{% endif %}    <!-- Open Graph Meta Tags -->
     <meta property="og:site_name" content="Sophia's Hope Ranch">
     <meta property="og:title" content="{{ page.seo_title | default: page.title | escape }}">
     <meta property="og:description" content="{{ page.description | escape }}">

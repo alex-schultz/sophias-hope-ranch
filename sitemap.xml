@@ -1,15 +1,21 @@
 ---
 layout: null
-sitemap: false
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- comment -%}
+  A page is listed when `sitemap` is true. That is the default for everything in pages/ and
+  _services/ (see _config.yml) and is set by hand on the home page. `last_modified` is optional:
+  set it to the date the page's content really changed.
+{%- endcomment -%}
 {%- assign docs = site.pages | concat: site.services | sort: "url" -%}
 {%- for doc in docs -%}
-{%- if doc.last_modified and doc.sitemap != false %}
+{%- if doc.sitemap == true and doc.noindex != true %}
     <url>
-        <loc>{{ site.url }}{{ doc.url }}</loc>
+        <loc>{{ site.url }}{{ doc.url | xml_escape }}</loc>
+{%- if doc.last_modified %}
         <lastmod>{{ doc.last_modified | date: "%Y-%m-%d" }}</lastmod>
+{%- endif %}
     </url>
 {%- endif -%}
 {%- endfor %}

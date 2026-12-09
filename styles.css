@@ -222,6 +222,12 @@ img {
     transition: all 0.3s ease;
 }
 
+/* Set by script.js once the page has scrolled past 100px */
+.header.is-scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+}
+
 .donate-mobile {
     display: none !important;
     @media screen and (max-width: 768px) {
@@ -2533,16 +2539,13 @@ section {
         height: 28px;
     }
 
-    .has-submenu:hover .submenu,
+    /* Hover opens it through script.js (which sets .open), so the visual state
+       and aria-expanded can never disagree */
     .has-submenu.open .submenu {
         opacity: 1;
         visibility: visible;
         transform: translateY(0);
         transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .has-submenu:hover .submenu-toggle svg {
-        transform: rotate(180deg);
     }
 
     .submenu a {
@@ -2789,4 +2792,21 @@ section {
     .feature-quote p {
         font-size: 1.3rem;
     }
+}
+
+/* Notice above the contact form: general inquiries only */
+.form-notice {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--sun);
+    border-radius: 8px;
+    background: var(--surface-warm);
+    color: #444;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.form-notice a {
+    color: var(--cta-solid);
+    font-weight: 700;
 }

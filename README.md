@@ -25,8 +25,8 @@ to run by hand and nothing generated is committed.
 - **SEO fields** live at the top of each page: `seo_title` (browser/search title), `description`, `h1`, and `faqs`.
   The `faqs` list renders on the page and also produces the FAQ structured data, so edit it in one place.
 - **After editing `styles.css` or `script.js`**, bump `css_version` / `js_version` in `_config.yml`.
-- **Do not edit `_includes/robots-script.html`**: its exact bytes are allow-listed by hash in the Content Security
-  Policy in `_includes/head.html`.
+- **Sitemap**: pages in `pages/` and `_services/` are listed automatically. Add `sitemap: false` to leave one out,
+  or `noindex: true` to also tell search engines not to index it. `last_modified` is optional.
 - **Old links** such as `/#donate` are redirected to the new pages by `LEGACY_ANCHORS` at the top of `script.js`.
 
 To preview locally: `gem install jekyll -v 3.10.0 && jekyll serve`, then open http://localhost:4000.

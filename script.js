@@ -17,52 +17,74 @@ if (window.location.pathname === '/' && LEGACY_ANCHORS[window.location.hash]) {
 const navToggle = document.querySelector('.nav-toggle');
 const navMenu = document.querySelector('.nav-menu');
 
+let navInertTimer = null;
+
 const closeNavMenu = () => {
     if (navMenu.classList.contains('active')) {
         // The menu stays visible for its 0.3s slide-out; inert keeps its links
         // unfocusable during that window. CSS visibility takes over afterwards.
         navMenu.inert = true;
-        setTimeout(() => {
+        clearTimeout(navInertTimer);
+        navInertTimer = setTimeout(() => {
             navMenu.inert = false;
         }, 350);
     }
     navMenu.classList.remove('active');
     navToggle.setAttribute('aria-expanded', 'false');
-    document.querySelectorAll('.has-submenu.open .submenu-toggle').forEach(btn => btn.click());
+    closeSubmenus();
 };
 
 navToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-
-    // Update ARIA attribute
-    const isExpanded = navMenu.classList.contains('active');
-    navToggle.setAttribute('aria-expanded', isExpanded.toString());
+    if (navMenu.classList.contains('active')) {
+        closeNavMenu();
+        return;
+    }
+    // Reopened before the slide-out finished: the menu must not stay inert
+    clearTimeout(navInertTimer);
+    navMenu.inert = false;
+    navMenu.classList.add('active');
+    navToggle.setAttribute('aria-expanded', 'true');
 });
 
-// Services submenu. Desktop opens it on hover (CSS); the arrow button opens it
-// for keyboard, touch and the mobile menu, where it works as an accordion.
+// Services submenu. One state for every way of opening it: the .open class and
+// aria-expanded always change together, whether it was opened by hover
+// (desktop), the arrow button (keyboard, touch) or as an accordion on mobile.
+const isDesktopNav = () => window.matchMedia('(min-width: 769px)').matches;
+const canHover = () => window.matchMedia('(hover: hover)').matches;
+
+const setSubmenuOpen = (item, open) => {
+    item.classList.toggle('open', open);
+    item.querySelector('.submenu-toggle').setAttribute('aria-expanded', open.toString());
+};
+
+// Function declaration (hoisted): closeNavMenu above calls it
+function closeSubmenus() {
+    document.querySelectorAll('.has-submenu.open').forEach(item => setSubmenuOpen(item, false));
+}
+
 document.querySelectorAll('.has-submenu').forEach(item => {
     const toggle = item.querySelector('.submenu-toggle');
-    const setOpen = (open) => {
-        item.classList.toggle('open', open);
-        toggle.setAttribute('aria-expanded', open.toString());
-    };
 
-    toggle.addEventListener('click', () => setOpen(!item.classList.contains('open')));
+    toggle.addEventListener('click', () => setSubmenuOpen(item, !item.classList.contains('open')));
 
-    // Close when focus moves elsewhere, or when the mouse leaves on desktop
-    item.addEventListener('focusout', (e) => {
-        if (e.relatedTarget && !item.contains(e.relatedTarget)) setOpen(false);
+    item.addEventListener('mouseenter', () => {
+        if (isDesktopNav() && canHover()) setSubmenuOpen(item, true);
     });
+    // Leaving with the mouse closes it, unless the keyboard is working inside it
     item.addEventListener('mouseleave', () => {
-        if (window.matchMedia('(min-width: 769px)').matches) setOpen(false);
+        if (isDesktopNav() && !item.contains(document.activeElement)) setSubmenuOpen(item, false);
     });
-    item.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && item.classList.contains('open')) {
-            e.stopPropagation(); // close just the submenu, not the whole mobile menu
-            setOpen(false);
-            toggle.focus();
-        }
+    // Close when focus moves elsewhere
+    item.addEventListener('focusout', (e) => {
+        if (e.relatedTarget && !item.contains(e.relatedTarget)) setSubmenuOpen(item, false);
+    });
+});
+
+// A click or tap anywhere outside closes an open desktop submenu
+document.addEventListener('click', (e) => {
+    if (!isDesktopNav()) return;
+    document.querySelectorAll('.has-submenu.open').forEach(item => {
+        if (!item.contains(e.target)) setSubmenuOpen(item, false);
     });
 });
 
@@ -85,23 +107,13 @@ document.querySelector('.header').addEventListener('focusout', (e) => {
 // and smooth scrolling comes from CSS scroll-behavior, which honours
 // prefers-reduced-motion. Do not preventDefault() them.
 
-// Header background on scroll
+// Header gets a slightly stronger background and shadow once the page has
+// scrolled (styles: .header.is-scrolled). One passive listener; the class only
+// changes when the 100px threshold is crossed.
 const header = document.querySelector('.header');
-let lastScrollY = window.scrollY;
-
-window.addEventListener('scroll', () => {
-    const currentScrollY = window.scrollY;
-
-    if (currentScrollY > 100) {
-        header.style.background = 'rgba(255, 255, 255, 0.98)';
-        header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.15)';
-    } else {
-        header.style.background = 'rgba(255, 255, 255, 0.95)';
-        header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
-    }
-
-    lastScrollY = currentScrollY;
-});
+const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 100);
+updateHeader();
+window.addEventListener('scroll', updateHeader, {passive: true});
 
 // Animated counters for statistics. The real value is in the HTML; when motion
 // is allowed, a screen-reader-only copy keeps that value available while the
@@ -388,8 +400,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Fade in animation for elements (starts before entering the viewport so
 // fast scrollers never see blank sections; skipped under reduced motion)
-const prefersReducedMotion = reduceMotion;
-const fadeObserver = new IntersectionObserver((entries) => {
+const prefersReducedMotion = reduceMotion || !('IntersectionObserver' in window);
+const fadeObserver = prefersReducedMotion ? null : new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.style.opacity = '1';
@@ -433,6 +445,8 @@ if (phoneInput) phoneInput.addEventListener("input", function (e) {
     let input = e.target;
     let numbers = input.value.replace(/\D/g, ""); // strip non-digits
 
+    // Pasted or autofilled US numbers often arrive as +1 (210) 123-1234
+    if (numbers.length === 11 && numbers.startsWith("1")) numbers = numbers.slice(1);
     if (numbers.length > 10) numbers = numbers.slice(0, 10); // limit to 10 digits
 
     let formatted = numbers;
@@ -522,6 +536,14 @@ const emailCheck = (value) => {
     return '';
 };
 
+// A stalled connection must not leave a submit button disabled forever:
+// give up after 15 seconds and let the visitor try again
+const fetchWithTimeout = (url, options) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    return fetch(url, {...options, signal: controller.signal}).finally(() => clearTimeout(timer));
+};
+
 // Form submission handling (Web3Forms)
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
@@ -568,7 +590,7 @@ if (contactForm) {
             statusEl.textContent = '';
 
             try {
-                const res = await fetch('https://api.web3forms.com/submit', {
+                const res = await fetchWithTimeout('https://api.web3forms.com/submit', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -605,7 +627,10 @@ if (contactForm) {
             } catch (err) {
                 submitBtn.disabled = false;
                 submitBtn.textContent = originalText;
-                statusEl.textContent = 'Sorry, something went wrong sending your message. ';
+                // After a timeout the message may still have arrived, so don't claim it failed
+                statusEl.textContent = err.name === 'AbortError'
+                    ? "This is taking longer than expected, and we can't confirm your message was sent. "
+                    : 'Sorry, something went wrong sending your message. ';
                 const fallback = document.createElement('a');
                 fallback.href = mailtoLink;
                 fallback.textContent = 'Click here to email us directly instead.';
@@ -649,12 +674,12 @@ if (newsletterForm) {
         body.set('anticsrf', 'true');
 
         try {
-            const res = await fetch(`https://assets.mailerlite.com/jsonp/${ML_ACCOUNT_ID}/forms/${ML_FORM_ID}/subscribe`, {
+            const res = await fetchWithTimeout(`https://assets.mailerlite.com/jsonp/${ML_ACCOUNT_ID}/forms/${ML_FORM_ID}/subscribe`, {
                 method: 'POST',
                 body: body
             });
             const data = await res.json();
-            if (!data.success) {
+            if (!res.ok || !data.success) {
                 throw new Error('Subscribe failed');
             }
 
@@ -676,87 +701,23 @@ if (newsletterForm) {
     });
 }
 
-// Keyboard navigation improvements
+// Escape closes an open Services submenu first (however it was opened), and
+// otherwise the mobile menu
 document.addEventListener('keydown', function (e) {
-    // Escape key closes mobile menu
-    if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+    if (e.key !== 'Escape') return;
+
+    const openSubmenu = document.querySelector('.has-submenu.open');
+    if (openSubmenu) {
+        const hadFocus = openSubmenu.contains(document.activeElement);
+        setSubmenuOpen(openSubmenu, false);
+        if (hadFocus) openSubmenu.querySelector('.submenu-toggle').focus();
+        return;
+    }
+    if (navMenu.classList.contains('active')) {
         closeNavMenu();
         navToggle.focus();
     }
 });
-
-// Focus management for mobile menu
-navToggle.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        this.click();
-    }
-});
-
-// Lazy loading for images
-const imageObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const img = entry.target;
-            if (img.dataset.src) {
-                img.src = img.dataset.src;
-                img.removeAttribute('data-src');
-            }
-            img.classList.add('loaded');
-            imageObserver.unobserve(img);
-        }
-    });
-}, {
-    rootMargin: '50px 0px'
-});
-
-// Observe all images for lazy loading
-document.querySelectorAll('img[data-src]').forEach(img => {
-    imageObserver.observe(img);
-});
-
-// Add loading animation
-const style = document.createElement('style');
-style.textContent = `
-  img {
-    transition: opacity 0.3s ease;
-  }
-  img:not(.loaded) {
-    opacity: 0.5;
-  }
-  img.loaded {
-    opacity: 1;
-  }
-`;
-document.head.appendChild(style);
-
-// Performance optimization: Debounce scroll events
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-    };
-}
-
-// Apply debouncing to scroll handler
-const debouncedScrollHandler = debounce(() => {
-    const currentScrollY = window.scrollY;
-
-    if (currentScrollY > 100) {
-        header.style.background = 'rgba(255, 255, 255, 0.98)';
-        header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.15)';
-    } else {
-        header.style.background = 'rgba(255, 255, 255, 0.95)';
-        header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
-    }
-}, 10);
-
-window.addEventListener('scroll', debouncedScrollHandler);
 
 // Consolidated DOMContentLoaded handler for donate buttons and flyer viewer
 document.addEventListener('DOMContentLoaded', () => {
