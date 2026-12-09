@@ -188,7 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
         dialogRole.textContent = role ? role.textContent : '';
         dialogBio.innerHTML = card.querySelector('.board-bio').innerHTML;
         dialog.showModal();
-        dialog.scrollTop = 0;
+        dialogBio.scrollTop = 0;
     };
 
     // Mouse users can click anywhere on the card; keyboard and screen-reader

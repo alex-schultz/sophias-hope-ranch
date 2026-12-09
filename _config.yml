@@ -17,8 +17,8 @@ maps_url: "https://www.google.com/maps/search/?api=1&query=Sophia%27s+Hope+Ranch
 headway_url: "https://care.headway.co/providers/theresa-schultz?utm_source=pem&utm_medium=direct_link&utm_campaign=223941"
 
 # Bump these whenever styles.css / script.js change, so cached copies can't pair stale assets with new HTML.
-css_version: 27
-js_version: 16
+css_version: 28
+js_version: 17
 
 # One file per service in _services/. Each becomes /services/FILE-NAME/.
 collections:

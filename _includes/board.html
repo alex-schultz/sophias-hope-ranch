@@ -153,7 +153,7 @@
                 </div>
             </div>
             <!-- Bio modal: populated from the clicked card by script.js -->
-            <dialog class="board-dialog" id="board-dialog" aria-labelledby="board-dialog-name">
+            <dialog class="board-dialog bio-dialog" id="board-dialog" aria-labelledby="board-dialog-name">
                 <div class="dialog-content">
                     <button type="button" class="dialog-close" aria-label="Close bio">
                         <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#xmark"/></svg>
@@ -165,7 +165,7 @@
                             <span class="accent serif dialog-role"></span>
                         </div>
                     </div>
-                    <div class="dialog-bio"></div>
+                    <div class="dialog-bio" tabindex="0" role="group" aria-label="Bio"></div>
                 </div>
             </dialog>
         </div>

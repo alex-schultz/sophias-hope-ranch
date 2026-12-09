@@ -825,6 +825,59 @@ section {
     margin-bottom: 0;
 }
 
+/* Bio modal only (the adoption dialog still scrolls as a whole): the header
+   and close button stay put and just the bio text scrolls */
+.bio-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.bio-dialog .dialog-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-bottom: 0;
+}
+
+.bio-dialog .dialog-header {
+    flex-shrink: 0;
+    margin-bottom: 0;
+}
+
+/* Stretched to the dialog's side edges so the scrollbar sits on the edge */
+.bio-dialog .dialog-bio {
+    min-height: 0;
+    margin: 0 -2rem;
+    padding: 0 2rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* Scroll hint: these two strips are the spacing above and below the bio, and
+   are sticky, so while there is more text in that direction they sit over it
+   and fade it out. At either end of the bio they rest in their own blank
+   space, white on white, and the fade disappears without any script. */
+.bio-dialog .dialog-bio::before,
+.bio-dialog .dialog-bio::after {
+    content: '';
+    display: block;
+    position: sticky;
+    pointer-events: none;
+}
+
+.bio-dialog .dialog-bio::before {
+    top: 0;
+    height: 1.5rem;
+    background: linear-gradient(to bottom, white 15%, rgb(255 255 255 / 0));
+}
+
+.bio-dialog .dialog-bio::after {
+    bottom: 0;
+    height: 3rem;
+    background: linear-gradient(to top, white 20%, rgb(255 255 255 / 0));
+}
+
 /* Services Section */
 .services {
     background: var(--surface-alt);
