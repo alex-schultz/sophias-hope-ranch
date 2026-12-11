@@ -682,8 +682,9 @@ section {
     flex-wrap: wrap;
     justify-content: center;
     gap: 1rem;
-    /* Wide enough for three 260px cards and two gaps, so the six members sit
-       in two rows of three; narrower screens still wrap to two and one */
+    /* Wide enough for three 260px cards and two gaps, so the five members sit
+       as a row of three above a centered row of two; narrower screens still
+       wrap to two and one */
     max-width: calc(3 * 260px + 2rem);
     margin: 2rem auto 0;
 }
