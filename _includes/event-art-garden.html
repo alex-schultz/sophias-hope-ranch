@@ -1,0 +1,72 @@
+{% comment %} Garden illustration for /events/. Flowers grow when the picture scrolls into view; the "Plant a flower" button (script.js) adds more to #garden-bed. {% endcomment %}
+<svg class="event-scene" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+        <linearGradient id="gd-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#bfe6f5"/>
+            <stop offset="70%" stop-color="#fdf1dc"/>
+            <stop offset="100%" stop-color="#fde2b8"/>
+        </linearGradient>
+        <radialGradient id="gd-sun" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="#fff6d8"/>
+            <stop offset="65%" stop-color="#ffd27a"/>
+            <stop offset="100%" stop-color="#ffb84d"/>
+        </radialGradient>
+        <!-- Flowers are drawn with their roots at 0,0; the bloom takes the CSS `color` -->
+        <g id="gd-daisy">
+            <path d="M0 0 C -6 -30, 8 -60, 0 -96" fill="none" stroke="#2f7d46" stroke-width="6" stroke-linecap="round"/>
+            <path d="M-1 -30 C -26 -34, -38 -52, -38 -60 C -18 -60, -4 -48, -1 -30 Z" fill="#3c9a57"/>
+            <path d="M2 -50 C 24 -52, 36 -68, 36 -76 C 18 -76, 5 -66, 2 -50 Z" fill="#3c9a57"/>
+            <g fill="currentColor">
+                <circle cx="0" cy="-122" r="15"/><circle cx="22" cy="-108" r="15"/><circle cx="16" cy="-84" r="15"/>
+                <circle cx="-16" cy="-84" r="15"/><circle cx="-22" cy="-108" r="15"/>
+            </g>
+            <circle cx="0" cy="-102" r="12" fill="#f4b63f"/>
+        </g>
+        <g id="gd-tulip">
+            <path d="M0 0 C 6 -28, -6 -54, 0 -84" fill="none" stroke="#2f7d46" stroke-width="6" stroke-linecap="round"/>
+            <path d="M0 -12 C -8 -40, -30 -56, -40 -58 C -36 -34, -20 -16, 0 -12 Z" fill="#3c9a57"/>
+            <path d="M0 -20 C 10 -44, 28 -56, 38 -58 C 34 -38, 20 -22, 0 -20 Z" fill="#3c9a57"/>
+            <path d="M-22 -116 C -22 -92, -12 -80, 0 -80 C 12 -80, 22 -92, 22 -116 L 11 -104 L 0 -122 L -11 -104 Z" fill="currentColor"/>
+        </g>
+        <g id="gd-cloud" fill="#fff">
+            <ellipse cx="0" cy="0" rx="34" ry="16"/><ellipse cx="-22" cy="6" rx="24" ry="12"/>
+            <ellipse cx="24" cy="6" rx="26" ry="12"/><ellipse cx="6" cy="-10" rx="20" ry="13"/>
+        </g>
+    </defs>
+
+    <rect width="600" height="450" fill="url(#gd-sky)"/>
+    <circle class="gd-sun-glow" cx="470" cy="110" r="90" fill="#ffe3a3" opacity="0.5"/>
+    <circle cx="470" cy="110" r="46" fill="url(#gd-sun)"/>
+    <use href="#gd-cloud" class="gd-cloud gd-cloud-1" x="150" y="80" opacity="0.9"/>
+    <use href="#gd-cloud" class="gd-cloud gd-cloud-2" x="330" y="140" opacity="0.75"/>
+
+    <path d="M0 290 C 120 235, 250 270, 380 255 S 540 225, 600 250 L600 450 L0 450 Z" fill="#8cc59a"/>
+    <path d="M0 330 C 140 285, 300 325, 430 305 S 560 290, 600 300 L600 450 L0 450 Z" fill="#5fa871"/>
+    <!-- Picket fence -->
+    <g fill="#fffaf0" stroke="#e6dcc6" stroke-width="1.5">
+        <rect x="0" y="322" width="600" height="8"/><rect x="0" y="350" width="600" height="8"/>
+        {% for i in (0..14) %}<path d="M{{ i | times: 42 | plus: 8 }} 376 v-66 l9 -11 l9 11 v66 Z"/>{% endfor %}
+    </g>
+    <!-- Soil -->
+    <path d="M0 384 C 80 372, 160 380, 240 376 S 420 372, 600 382 L600 450 L0 450 Z" fill="#6b4a2f"/>
+    <path d="M0 402 C 100 392, 200 400, 320 396 S 480 392, 600 400 L600 450 L0 450 Z" fill="#553920"/>
+    <g fill="#8a6542"><circle cx="60" cy="418" r="4"/><circle cx="170" cy="430" r="3"/><circle cx="290" cy="416" r="4"/>
+        <circle cx="400" cy="432" r="3"/><circle cx="520" cy="420" r="4"/><circle cx="236" cy="438" r="3"/></g>
+
+    <g id="garden-bed">
+        <g transform="translate(84 392) scale(0.95)" class="bloom-pink"><g class="gd-sway"><use href="#gd-daisy" class="gd-grow gd-delay-1"/></g></g>
+        <g transform="translate(190 388) scale(1.2)" class="bloom-gold"><g class="gd-sway"><use href="#gd-tulip" class="gd-grow gd-delay-3"/></g></g>
+        <g transform="translate(300 394) scale(1.05)" class="bloom-white"><g class="gd-sway"><use href="#gd-daisy" class="gd-grow gd-delay-2"/></g></g>
+        <g transform="translate(408 388) scale(1.25)" class="bloom-coral"><g class="gd-sway"><use href="#gd-tulip" class="gd-grow gd-delay-4"/></g></g>
+        <g transform="translate(516 392) scale(0.9)" class="bloom-violet"><g class="gd-sway"><use href="#gd-daisy" class="gd-grow gd-delay-5"/></g></g>
+    </g>
+
+    <!-- Butterfly -->
+    <g class="gd-butterfly">
+        <g transform="translate(250 210)">
+            <ellipse class="gd-wing gd-wing-l" cx="-9" cy="0" rx="10" ry="14" fill="#f0795b"/>
+            <ellipse class="gd-wing gd-wing-r" cx="9" cy="0" rx="10" ry="14" fill="#f4b63f"/>
+            <rect x="-1.5" y="-10" width="3" height="20" rx="1.5" fill="#553920"/>
+        </g>
+    </g>
+</svg>

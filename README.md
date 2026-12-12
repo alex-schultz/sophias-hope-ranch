@@ -14,7 +14,7 @@ to run by hand and nothing generated is committed.
 | What | Where |
 |---|---|
 | Home page | `index.html` |
-| About, Contact, Services, Programs, Adopt a Horse, Donate | `pages/` |
+| About, Contact, Services, Programs, Adopt a Horse, Events, Donate | `pages/` |
 | One page per service (`/services/NAME/`) | `_services/NAME.md` |
 | Header, footer, page head, FAQ, call to action, structured data | `_includes/` |
 | Page shells | `_layouts/` |
@@ -29,7 +29,25 @@ to run by hand and nothing generated is committed.
   or `noindex: true` to also tell search engines not to index it. `last_modified` is optional.
 - **Old links** such as `/#donate` are redirected to the new pages by `LEGACY_ANCHORS` at the top of `script.js`.
 
-To preview locally: `gem install jekyll -v 3.10.0 && jekyll serve`, then open http://localhost:4000.
+# Running locally
+
+One-time setup (macOS with Homebrew). The Ruby that ships with macOS is too old, so use Homebrew's:
+
+```sh
+brew install ruby
+echo 'export PATH="/opt/homebrew/opt/ruby/bin:$(/opt/homebrew/opt/ruby/bin/gem env gemdir)/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+gem install jekyll:3.10.0 kramdown-parser-gfm base64 bigdecimal logger
+```
+
+Then, from this folder:
+
+```sh
+jekyll serve
+```
+
+Open http://localhost:4000. Edits rebuild automatically; press Ctrl+C to stop. After changing `_config.yml`,
+stop and start the server again, because it is only read at startup.
 
 # Form & Mailing List Setup
 
@@ -87,6 +105,29 @@ To add an animal, create four products and Payment Links the same way (one per l
 
 The site also appends `?client_reference_id=adopt_ANIMAL_LEVEL` to every link as a backup record on the Checkout
 Session. If an animal has no link for a level, the dialog says that level is not available for that animal.
+
+## Events
+
+The Events page (`pages/events.html`, at `/events/`) is built from `_data/events.yml`: one block per event with
+its date, time, place, description and tickets. The comments at the top of that file explain each field.
+
+- **Tickets** are Stripe Payment Links. The price in the data file is text only; the amount charged comes from
+  the link. Each link carries `campaign` and `ticket` metadata, asks for a phone number and attendee (or player)
+  names, and redirects to `https://sophiashoperanch.org/thank-you?gift=EVENT-ID`, which adds that event's details
+  to the thank-you letter.
+- **Pictures** are hand-drawn SVGs in `_includes/event-art-NAME.html`; the `art` field picks one. The button on
+  each picture, the countdowns and the "Next up" tag are in the "Events page" block of `script.js`.
+- **Add to calendar**: every event needs a three-line stub `events/ID.ics` (copy an existing one and change
+  `event_id`). `_layouts/ics.html` fills in the rest from the data file.
+- **After an event**: the page greys it out and hides its tickets on its own once the date has passed. Delete
+  its block from `_data/events.yml` (and its `.ics` stub) when you want it gone, and turn its Payment Links off
+  in the Stripe Dashboard.
+- **Changing a date or place**: also update the description of the event's products in Stripe, which is what
+  buyers see at checkout.
+
+The mahjong flyer's QR code points at `/donate/`, so `_includes/mahjong-event.html` repeats that event's tickets
+at the top of the Donate page, reading the same data. Remove its `{% include %}` line from `pages/donate.html`
+after the event.
 
 ## Certificates
 

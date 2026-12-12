@@ -1,0 +1,83 @@
+{% comment %}
+  Pickleball illustration for /events/. At rest the ball bounces on two paddles (.pb-idle). The
+  "Play a game" button (script.js) swaps in the court below (.pb-game) for a rally against Zeus:
+  the visitor's paddle follows their finger or mouse, or the arrow keys. First to 5 wins.
+{% endcomment %}
+<svg class="event-scene" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+        <linearGradient id="pb-court" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2a9fcb"/>
+            <stop offset="100%" stop-color="#1f7790"/>
+        </linearGradient>
+        <!-- Paddle, drawn upright with the end of the handle at 0,0 -->
+        <g id="pb-paddle">
+            <rect x="-13" y="-92" width="26" height="92" rx="9" fill="#2b2b2b"/>
+            <g stroke="#555" stroke-width="3"><path d="M-13 -22 l26 -8"/><path d="M-13 -40 l26 -8"/><path d="M-13 -58 l26 -8"/></g>
+            <rect x="-62" y="-250" width="124" height="172" rx="46" fill="#fffdf5"/>
+            <rect x="-54" y="-242" width="108" height="156" rx="39" fill="currentColor"/>
+            <path d="M-34 -222 C -42 -200, -42 -170, -38 -150" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+        </g>
+    </defs>
+
+    <rect width="600" height="450" fill="#3c9a57"/>
+    <g class="pb-idle">
+    <!-- Court seen from above, tilted for fun -->
+    <g transform="rotate(-8 300 225)">
+        <rect x="-40" y="60" width="680" height="330" fill="url(#pb-court)"/>
+        <rect x="205" y="60" width="190" height="330" fill="#27ae60" opacity="0.55"/>
+        <g fill="none" stroke="#fff" stroke-width="5">
+            <rect x="-40" y="60" width="680" height="330"/>
+            <path d="M205 60 v330 M395 60 v330 M-40 225 h245 M395 225 h245"/>
+        </g>
+        <path d="M300 44 v362" stroke="#fff" stroke-width="7" stroke-dasharray="3 7" opacity="0.9"/>
+        <path d="M300 44 v362" stroke="#06202a" stroke-width="2" opacity="0.5"/>
+    </g>
+
+    <g transform="translate(402 452) rotate(-24)" class="pb-paddle-green"><use href="#pb-paddle" class="pb-paddle pb-paddle-l"/></g>
+    <g transform="translate(198 452) rotate(24)" class="pb-paddle-coral"><use href="#pb-paddle" class="pb-paddle pb-paddle-r"/></g>
+
+    <g class="pb-ball">
+        <g class="pb-ball-spin">
+            <circle cx="300" cy="150" r="27" fill="#e9f04c"/>
+            <circle cx="300" cy="150" r="27" fill="none" stroke="#b9c22a" stroke-width="2"/>
+            <g fill="#aab31f">
+                <circle cx="300" cy="150" r="4"/><circle cx="300" cy="133" r="3.5"/><circle cx="300" cy="167" r="3.5"/>
+                <circle cx="285" cy="141" r="3.5"/><circle cx="315" cy="141" r="3.5"/>
+                <circle cx="285" cy="159" r="3.5"/><circle cx="315" cy="159" r="3.5"/>
+            </g>
+            <path d="M283 136 C 287 128, 295 125, 301 125" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+        </g>
+    </g>
+    </g>
+
+    <!-- The game: court seen from straight above, visitor at the bottom, Zeus at the top -->
+    <g class="pb-game">
+        <rect x="50" y="18" width="500" height="414" fill="url(#pb-court)"/>
+        <rect x="50" y="165" width="500" height="120" fill="#27ae60" opacity="0.55"/>
+        <g fill="none" stroke="#fff" stroke-width="4">
+            <rect x="50" y="18" width="500" height="414"/>
+            <path d="M50 165 h500 M50 285 h500 M300 18 v147 M300 285 v147"/>
+        </g>
+        <path d="M30 225 h540" stroke="#fff" stroke-width="7" stroke-dasharray="3 7" opacity="0.9"/>
+        <path d="M30 225 h540" stroke="#06202a" stroke-width="2" opacity="0.5"/>
+        <g fill="#fff" text-anchor="middle" font-weight="700">
+            <text data-pb="cpu-score" x="112" y="122" font-size="76" opacity="0.45">0</text>
+            <text x="112" y="146" font-size="15" letter-spacing="3" opacity="0.7">ZEUS</text>
+            <text data-pb="you-score" x="112" y="366" font-size="76" opacity="0.45">0</text>
+            <text x="112" y="390" font-size="15" letter-spacing="3" opacity="0.7">YOU</text>
+        </g>
+        <g data-pb="cpu" transform="translate(300 34)">
+            <rect x="-50" y="-10" width="100" height="20" rx="10" fill="#fffdf5"/>
+            <rect x="-46" y="-6" width="92" height="12" rx="6" fill="#27ae60"/>
+        </g>
+        <g data-pb="you" transform="translate(300 416)">
+            <rect x="-50" y="-10" width="100" height="20" rx="10" fill="#fffdf5"/>
+            <rect x="-46" y="-6" width="92" height="12" rx="6" fill="#f0795b"/>
+        </g>
+        <g data-pb="ball" transform="translate(300 225)">
+            <circle r="11" fill="#e9f04c" stroke="#b9c22a" stroke-width="1.5"/>
+            <g fill="#aab31f"><circle r="1.8"/><circle cx="-5" cy="-3" r="1.6"/><circle cx="5" cy="-3" r="1.6"/>
+                <circle cx="-4" cy="5" r="1.6"/><circle cx="4" cy="5" r="1.6"/></g>
+        </g>
+    </g>
+</svg>

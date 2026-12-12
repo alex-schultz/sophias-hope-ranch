@@ -1307,6 +1307,40 @@ section {
     margin: 0;
 }
 
+/* Event tickets on the donate page (see _includes/mahjong-event.html) */
+.event-section {
+    background: white;
+}
+
+.event-section .donate-info {
+    background: var(--surface-alt);
+    box-shadow: none;
+}
+
+.event-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 0.75rem;
+}
+
+.event-extras {
+    margin-top: 0.75rem;
+}
+
+.donate-card .event-price {
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.event-price strong {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
 /* Campaign banner: a pill above the hero headline with its own solid backing,
    so its text contrast never depends on the photo behind it */
 .campaign-banner {
@@ -1672,11 +1706,18 @@ section {
     }
 }
 
-/* With the extra "Adopt a Horse" link, the site name no longer fits beside
-   the menu on narrow tablets; the logo alone carries the brand there */
-@media screen and (min-width: 769px) and (max-width: 900px) {
+/* With the "Adopt a Horse" and "Events" links, the site name no longer fits beside
+   the menu on tablets and small laptops; the logo alone carries the brand there */
+@media screen and (min-width: 769px) and (max-width: 1200px) {
     .nav-container .nav-text {
         display: none;
+    }
+}
+
+/* Eight items on the narrowest tablets: close the gap a little more */
+@media screen and (min-width: 769px) and (max-width: 880px) {
+    .nav-menu {
+        gap: 0.8rem;
     }
 }
 
@@ -2885,4 +2926,777 @@ section {
     .cta-band {
         padding-bottom: 90px;
     }
+}
+
+
+/* ==========================================================================
+   Events page (/events/): pages/events.html, data in _data/events.yml
+   ========================================================================== */
+
+/* Each event has its own accent, used for date badges, icons and countdowns */
+.glance-mahjong,
+.event-mahjong {
+    --event-accent: #b83227;
+}
+
+.glance-garden,
+.event-garden {
+    --event-accent: #2f7d46;
+}
+
+.glance-pickleball,
+.event-pickleball {
+    --event-accent: #1f7790;
+}
+
+/* Tear-off calendar page */
+.date-leaf {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    width: 58px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e2e2e2;
+    text-align: center;
+    line-height: 1;
+    color: var(--text);
+}
+
+.date-leaf-month {
+    background: var(--event-accent, var(--brand));
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0;
+}
+
+.date-leaf-day {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    padding: 0.35rem 0 0.4rem;
+}
+
+.date-leaf-weekday {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding-bottom: 0.5rem;
+}
+
+.date-leaf-lg {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    width: 84px;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    transform: rotate(-4deg);
+}
+
+.date-leaf-lg .date-leaf-month {
+    font-size: 0.9rem;
+    padding: 0.45rem 0;
+}
+
+.date-leaf-lg .date-leaf-day {
+    font-size: 2.5rem;
+    padding: 0.4rem 0 0.2rem;
+}
+
+/* At a glance: three cards that overlap the bottom of the page header */
+.events-glance {
+    position: relative;
+    z-index: 3;
+    margin-top: -38px;
+}
+
+.events-glance-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.glance-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    border-radius: 18px;
+    border-bottom: 4px solid var(--event-accent);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glance-card:hover,
+.glance-card:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+}
+
+.glance-text {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+    flex: 1;
+}
+
+.glance-tag {
+    justify-self: start;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--event-accent);
+}
+
+.glance-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--brand);
+}
+
+.glance-meta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.glance-arrow {
+    font-size: 1.25rem;
+    color: var(--event-accent);
+    transition: transform 0.25s ease;
+}
+
+.glance-card:hover .glance-arrow {
+    transform: translateY(4px);
+}
+
+.glance-card.is-past {
+    opacity: 0.65;
+}
+
+/* One event: picture on one side, details on the other */
+.event {
+    --section-bg: #fff;
+    background: var(--section-bg);
+    padding: 5.5rem 0;
+}
+
+.event-mahjong {
+    --section-bg: var(--surface-warm);
+    margin-top: -60px; /* the cream runs up behind the glance cards */
+    padding-top: calc(5.5rem + 60px);
+}
+
+.event-pickleball {
+    --section-bg: var(--surface-alt);
+    padding-bottom: 8rem; /* room for the hill of the closing band */
+}
+
+.event-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-areas:
+        "art head"
+        "art body";
+    column-gap: 4rem;
+}
+
+.event-flip .event-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-areas:
+        "head art"
+        "body art";
+}
+
+/* Title and details stay together, centred beside the picture */
+.event-head {
+    grid-area: head;
+    align-self: end;
+}
+
+.event-body {
+    grid-area: body;
+    align-self: start;
+}
+
+.event-art {
+    grid-area: art;
+    align-self: center;
+}
+
+.event-art {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 28px;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: 0 24px 50px rgba(30, 61, 34, 0.28);
+    transform: rotate(-1.5deg);
+    transition: transform 0.4s ease;
+}
+
+.event-flip .event-art {
+    transform: rotate(1.5deg);
+}
+
+.event-art:hover,
+.event-art:focus-within {
+    transform: rotate(0deg);
+}
+
+.event-scene {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.event-play {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    padding: 0.65rem 1.2rem;
+    border: none;
+    border-radius: 50px;
+    background: #fff;
+    color: var(--brand);
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    transition: transform 0.15s ease;
+    animation: event-play-nudge 2.4s ease-in-out 1.2s 3;
+}
+
+.event-play:hover {
+    transform: scale(1.06);
+}
+
+.event-play:active {
+    transform: scale(0.94);
+}
+
+.event-play-msg {
+    position: absolute;
+    top: 20px;
+    right: 16px;
+    max-width: calc(100% - 134px);
+    padding: 0.5rem 0.95rem;
+    border-radius: 14px;
+    background: rgba(6, 32, 42, 0.88);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.92rem;
+    line-height: 1.35;
+    text-align: right;
+}
+
+.event-play-msg.is-popping {
+    animation: event-msg-pop 0.35s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+@keyframes event-play-nudge {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+@keyframes event-msg-pop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.event-head h2 {
+    font-size: 2.75rem;
+    line-height: 1.15;
+    margin-bottom: 0.9rem;
+}
+
+.event-head .event-eyebrow {
+    color: var(--event-accent);
+    margin-bottom: 0.5rem;
+}
+
+.event-countdown {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 50px;
+    background: var(--event-accent);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.event-blurb {
+    font-size: 1.1rem;
+    color: #444;
+    margin-bottom: 1.5rem;
+}
+
+.event-facts {
+    list-style: none;
+    display: grid;
+    gap: 0.85rem;
+    margin-bottom: 1.75rem;
+}
+
+.event-facts li {
+    display: flex;
+    gap: 0.85rem;
+}
+
+.event-facts .icon {
+    margin-top: 0.3rem;
+    font-size: 1.1rem;
+    color: var(--event-accent);
+}
+
+.event-body a:not(.ticket) {
+    color: var(--cta-solid);
+    font-weight: 600;
+}
+
+/* Tickets: each one is a link to its Stripe checkout */
+.event-tickets {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.ticket {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ticket:hover,
+.ticket:focus-visible {
+    transform: translateY(-3px) rotate(-0.4deg);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.ticket-main {
+    flex: 1;
+    display: grid;
+    gap: 0.2rem;
+    padding: 1.1rem 1.25rem;
+}
+
+.ticket-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--brand);
+}
+
+.ticket-note {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+}
+
+.ticket-cta {
+    justify-self: start;
+    margin-top: 0.6rem;
+    padding: 0.55rem 1.2rem;
+    border-radius: 50px;
+    background: var(--cta);
+    color: var(--cta-text);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.ticket-stub {
+    position: relative;
+    flex: 0 0 128px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 1rem 0.5rem;
+    border-left: 2px dashed #c9c9c9;
+    background: var(--surface-alt);
+}
+
+/* Punched notches at both ends of the tear line */
+.ticket-stub::before,
+.ticket-stub::after {
+    content: '';
+    position: absolute;
+    left: -12px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--section-bg);
+}
+
+.ticket-stub::before {
+    top: -11px;
+}
+
+.ticket-stub::after {
+    bottom: -11px;
+}
+
+.ticket-price {
+    font-size: 2.3rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--brand);
+}
+
+.ticket-per {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.event-extras-line {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.event-extras-line .icon {
+    color: var(--event-accent);
+    margin-right: 0.35rem;
+}
+
+.event-passed {
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.event.is-past .event-art {
+    filter: grayscale(0.75);
+}
+
+.events-more h2 {
+    font-size: 2.25rem;
+    margin-bottom: 1rem;
+}
+
+.events-more p {
+    max-width: 640px;
+    margin: 0 auto 2rem;
+    font-size: 1.1rem;
+    color: #eaf4eb;
+}
+
+.events-more .hero-buttons {
+    animation: none;
+}
+
+@media screen and (max-width: 900px) {
+    .events-glance {
+        margin-top: -28px;
+    }
+
+    .events-glance-list {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .glance-card {
+        padding: 0.8rem 1rem;
+    }
+
+    .event {
+        padding: 3.5rem 0;
+        scroll-margin-top: -30px;
+    }
+
+    .event-mahjong {
+        margin-top: -120px;
+        padding-top: calc(3.5rem + 120px);
+    }
+
+    .event-pickleball {
+        padding-bottom: 6.5rem;
+    }
+
+    /* Phones and small tablets: title, then the picture, then the details */
+    .event-inner,
+    .event-flip .event-inner {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "head"
+            "art"
+            "body";
+        row-gap: 1.5rem;
+    }
+
+    .event-head .event-countdown {
+        margin-bottom: 0;
+    }
+
+    .event-art,
+    .event-flip .event-art {
+        transform: none;
+        border-radius: 22px;
+    }
+
+    .event-head h2 {
+        font-size: 2.1rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .ticket-stub {
+        flex-basis: 100px;
+    }
+
+    .ticket-price {
+        font-size: 1.9rem;
+    }
+
+    .date-leaf-lg {
+        top: 12px;
+        left: 12px;
+        width: 70px;
+    }
+
+    .date-leaf-lg .date-leaf-day {
+        font-size: 2rem;
+    }
+
+    .event-play-msg {
+        top: 12px;
+        right: 12px;
+        max-width: calc(100% - 106px);
+        font-size: 0.85rem;
+    }
+}
+
+/* --- Pictures: mahjong --- */
+.mj-tile {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mj-bob 3.2s ease-in-out infinite alternate;
+}
+
+.mj-tile-2 {
+    animation-delay: -1.1s;
+}
+
+.mj-tile-3 {
+    animation-delay: -2.2s;
+}
+
+.mj-tile.is-flipping {
+    animation: mj-flip 0.5s ease-in-out;
+}
+
+.mj-face {
+    display: none;
+}
+
+.mj-face.is-shown {
+    display: inline;
+}
+
+@keyframes mj-bob {
+    from { transform: translateY(3px); }
+    to { transform: translateY(-5px); }
+}
+
+@keyframes mj-flip {
+    0%, 100% { transform: none; }
+    50% { transform: translateY(-16px) scaleX(0.03); }
+}
+
+/* --- Pictures: garden --- */
+.bloom-pink { color: #e86a92; }
+.bloom-gold { color: #f4b63f; }
+.bloom-white { color: #fffdf5; }
+.bloom-coral { color: #f0795b; }
+.bloom-violet { color: #8e6bbf; }
+
+.gd-grow,
+.gd-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+}
+
+.gd-sway {
+    animation: gd-sway 3.6s ease-in-out infinite alternate;
+}
+
+#garden-bed > g:nth-child(even) .gd-sway {
+    animation-delay: -1.8s;
+}
+
+/* script.js adds .will-grow to hide the flowers, then .is-inview to grow them */
+.will-grow .gd-grow {
+    transform: scale(0);
+}
+
+.will-grow.is-inview .gd-grow,
+.gd-planted .gd-grow {
+    animation: gd-grow 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.gd-delay-2 { animation-delay: 0.15s !important; }
+.gd-delay-3 { animation-delay: 0.3s !important; }
+.gd-delay-4 { animation-delay: 0.45s !important; }
+.gd-delay-5 { animation-delay: 0.6s !important; }
+
+.gd-cloud-1 {
+    animation: gd-drift 38s linear infinite alternate;
+}
+
+.gd-cloud-2 {
+    animation: gd-drift 52s linear infinite alternate-reverse;
+}
+
+.gd-sun-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: gd-glow 5s ease-in-out infinite alternate;
+}
+
+.gd-butterfly {
+    animation: gd-flutter 16s ease-in-out infinite;
+}
+
+.gd-wing {
+    transform-box: fill-box;
+    animation: gd-flap 0.22s ease-in-out infinite alternate;
+}
+
+.gd-wing-l {
+    transform-origin: 100% 50%;
+}
+
+.gd-wing-r {
+    transform-origin: 0 50%;
+}
+
+@keyframes gd-grow {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+@keyframes gd-sway {
+    from { transform: rotate(-2.5deg); }
+    to { transform: rotate(2.5deg); }
+}
+
+@keyframes gd-drift {
+    from { transform: translateX(-40px); }
+    to { transform: translateX(70px); }
+}
+
+@keyframes gd-glow {
+    from { transform: scale(0.92); }
+    to { transform: scale(1.12); }
+}
+
+@keyframes gd-flutter {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(110px, -70px); }
+    45% { transform: translate(230px, 10px); }
+    70% { transform: translate(70px, 50px); }
+    85% { transform: translate(-90px, -20px); }
+}
+
+@keyframes gd-flap {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0.25); }
+}
+
+/* --- Pictures: pickleball --- */
+.pb-paddle-green { color: #27ae60; }
+.pb-paddle-coral { color: #f0795b; }
+
+.pb-ball {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pb-bounce 0.55s cubic-bezier(0.2, 0.6, 0.4, 1) infinite alternate;
+}
+
+.pb-ball-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pb-spin 2.5s linear infinite;
+}
+
+.pb-paddle {
+    animation: pb-dip 0.55s cubic-bezier(0.2, 0.6, 0.4, 1) infinite alternate;
+}
+
+@keyframes pb-bounce {
+    from { transform: translateY(42px); }
+    to { transform: translateY(-64px); }
+}
+
+@keyframes pb-spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pb-dip {
+    from { transform: translateY(6px); }
+    to { transform: translateY(0); }
+}
+
+/* The playable court replaces the resting picture while a game is on (script.js adds .is-playing) */
+.pb-game {
+    display: none;
+}
+
+.is-playing .pb-game {
+    display: inline;
+}
+
+.is-playing .pb-idle,
+.event-art.is-playing .date-leaf-lg {
+    display: none;
+}
+
+.event .event-art.is-playing {
+    transform: none;
+    cursor: ew-resize;
+    touch-action: pan-y; /* sideways drags move the paddle; up and down still scrolls the page */
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.event-art.is-playing .event-play {
+    top: 14px;
+    bottom: auto;
+    right: 14px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.85rem;
+    animation: none;
+}
+
+/* During a game the message is a short tip in the middle of the court */
+.event-art.is-playing .event-play-msg {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    width: max-content;
+    max-width: 80%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    animation: none;
+    pointer-events: none;
 }

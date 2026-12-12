@@ -1,0 +1,43 @@
+<!-- Mahj for Meaning fundraiser. The printed flyer's QR code points at /donate/, so this sits at the top
+     of that page. Date, place, prices and Stripe links come from the "mahjong" entry in _data/events.yml
+     (the same one /events/ uses). Delete this section's include from pages/donate.html after the event. -->
+{% assign ev = site.data.events | where: "id", "mahjong" | first %}
+{% if ev %}
+<section id="mahjong" class="donate-section event-section" aria-labelledby="mahjong-heading">
+    <div class="container">
+        <div class="section-header">
+            <p class="event-eyebrow">A Fundraiser for Sophia's Hope Ranch</p>
+            <h2 id="mahjong-heading" class="accent serif">{{ ev.title | escape }}: {{ ev.kind | escape }}</h2>
+            <p class="section-subtitle">
+                <strong>{{ ev.date | date: "%A, %B %-d, %Y" }}, {{ ev.time_display }}</strong><br>
+                {{ ev.venue | escape }}{% if ev.venue_note %} ({{ ev.venue_note | escape }}){% endif %}, {{ ev.street }}, {{ ev.city }}, {{ ev.region }}
+            </p>
+            <p class="section-subtitle event-extras">{{ ev.highlights | join: ". " | escape }}.</p>
+        </div>
+
+        <div class="donate-grid">
+            {% for ticket in ev.tickets %}
+            <div class="donate-card">
+                <div class="donate-icon">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#{% cycle 'cube', 'people-group' %}"/></svg>
+                </div>
+                <h3 class="accent serif">{{ ticket.name | escape }}</h3>
+                <p class="event-price"><strong>${{ ticket.price }}</strong> {{ ticket.per | escape }}</p>
+                <p>{{ ticket.note | escape }}.</p>
+                <a href="{{ ticket.url }}"
+                   class="btn btn-primary donate-btn" data-payment="mahjong"
+                   target="_blank" rel="noopener noreferrer">
+                    {{ ticket.cta | escape }}<span class="sr-only">: {{ ticket.name | escape }}, ${{ ticket.price }} {{ ticket.per | escape }} (opens in a new tab)</span>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="donate-info">
+            <p>Bringing friends? You can change the number of tickets at checkout.
+                Questions? Contact {{ ev.contact_name | escape }} at <a href="tel:{{ ev.contact_phone_e164 }}">{{ ev.contact_phone_display }}</a>.
+                <a href="/events/">See all upcoming events</a>.</p>
+        </div>
+    </div>
+</section>
+{% endif %}

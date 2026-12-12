@@ -1,0 +1,43 @@
+---
+layout: null
+---
+{%- comment -%}
+  Calendar file for one event ("Add to calendar" on /events/). Each events/ID.ics is a three-line
+  stub naming its event; everything else comes from _data/events.yml.
+{%- endcomment -%}
+{%- assign ev = site.data.events | where: "id", page.event_id | first -%}
+{%- assign day = ev.date | remove: "-" -%}
+{%- capture where -%}{{ ev.venue }}{% if ev.street %}, {{ ev.street }}{% endif %}, {{ ev.city }}, {{ ev.region }}{%- endcapture -%}
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sophia's Hope Ranch//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+BEGIN:STANDARD
+DTSTART:20071104T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:20070311T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:{{ ev.id }}-{{ day }}@sophiashoperanch.org
+DTSTAMP:{{ day }}T000000Z
+DTSTART;TZID=America/Chicago:{{ day }}T{{ ev.start | remove: ":" }}00
+DTEND;TZID=America/Chicago:{{ day }}T{{ ev.end | remove: ":" }}00
+SUMMARY:{{ ev.calendar_title | default: ev.title }} (Sophia's Hope Ranch)
+LOCATION:{{ where | replace: ",", "\," }}
+DESCRIPTION:{{ ev.blurb | replace: ",", "\," }} Details and tickets: {{ site.url }}/events/#{{ ev.id }}
+URL:{{ site.url }}/events/#{{ ev.id }}
+END:VEVENT
+END:VCALENDAR

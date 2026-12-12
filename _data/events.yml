@@ -1,0 +1,103 @@
+# Events shown on /events/ (and the mahjong block on /donate/). Listed in date order.
+# To add an event, copy a block and change it. To retire one, delete its block (the page also
+# greys out an event by itself once its date has passed).
+#
+#   id        short name used in links (/events/#id) and for the calendar file events/ID.ics
+#   art       which illustration to show: mahjong | garden | pickleball  (_includes/event-art-*.html)
+#   date      "YYYY-MM-DD", in quotes.  start / end: 24-hour "HH:MM", Central time, in quotes.
+#   tickets   each one is a Stripe Payment Link. The price here is text only; the amount charged
+#             comes from the link.
+
+- id: mahjong
+  art: mahjong
+  title: "Mahj for Meaning"
+  calendar_title: "Mahj for Meaning Mahjong Tournament"
+  kind: "Mahjong Tournament"
+  eyebrow: "Fundraiser"
+  date: "2027-02-27"
+  start: "19:00"
+  end: "22:00"
+  time_display: "7:00 to 10:00 PM"
+  venue: "Comfort Mansion"
+  venue_note: "also known as the Bildarth Mansion"
+  street: "45 Skyline Dr."
+  city: "Comfort"
+  region: "TX"
+  maps_query: "45 Skyline Dr, Comfort, TX"
+  blurb: >-
+    An evening of mahjong, good company, and giving at the historic Comfort Mansion. Play in the
+    tournament, or simply enjoy the food, the drinks, and the silent auction.
+  highlights:
+    - "Silent auction"
+    - "Food, wine, beer and nonalcoholic drinks"
+  tickets:
+    - name: "Mahjong Tournament"
+      note: "Play in the tournament, plus food and drinks"
+      price: 97
+      per: "per person"
+      cta: "Reserve a seat"
+      url: "https://buy.stripe.com/fZu6oGdOM54E4un3j00Ny0j"
+    - name: "Social Evening"
+      note: "Not playing? Come for the socializing, food and drinks"
+      price: 47
+      per: "per person"
+      cta: "Reserve a ticket"
+      url: "https://buy.stripe.com/eVq5kCdOM40Af91cTA0Ny0k"
+  contact_name: "Amber"
+  contact_phone_display: "281-352-5222"
+  contact_phone_e164: "+12813525222"
+
+- id: garden
+  art: garden
+  title: "Garden Class"
+  kind: "Hands-On Class"
+  eyebrow: "At the Ranch"
+  date: "2027-04-03"
+  start: "11:00"
+  end: "14:00"
+  time_display: "11:00 AM to 2:00 PM"
+  venue: "Sophia's Hope Ranch"
+  street: "334 Sisterdale Rd"
+  city: "Boerne"
+  region: "TX"
+  maps_query: "Sophia's Hope Ranch, 334 Sisterdale Rd, Boerne, TX 78006"
+  blurb: >-
+    Spend a spring Saturday at the ranch with your hands in the soil. Come learn, plant and
+    slow down in the Texas Hill Country, right where our families come to heal.
+  highlights:
+    - "Held outdoors at the ranch"
+    - "Your ticket supports the families we serve"
+  tickets:
+    - name: "Garden Class"
+      note: "One spot in the class"
+      price: 75
+      per: "per person"
+      cta: "Save my spot"
+      url: "https://buy.stripe.com/bJe00i9yw9kU1ibbPw0Ny0l"
+
+- id: pickleball
+  art: pickleball
+  title: "Pickleball Tournament"
+  kind: "Doubles Tournament"
+  eyebrow: "Fundraiser"
+  date: "2027-06-26"
+  start: "09:00"
+  end: "12:00"
+  time_display: "9:00 AM to 12:00 PM"
+  venue: "Boerne City Park"
+  city: "Boerne"
+  region: "TX"
+  maps_query: "Boerne City Park, Boerne, TX"
+  blurb: >-
+    Grab a partner and hit the courts for a morning of friendly competition at Boerne City Park.
+    Every serve, dink and rally helps a family find hope.
+  highlights:
+    - "Teams of two"
+    - "Your entry supports the families we serve"
+  tickets:
+    - name: "Team Entry"
+      note: "One team of two players"
+      price: 100
+      per: "per team"
+      cta: "Enter a team"
+      url: "https://buy.stripe.com/14AfZgbGE9kU5yraLs0Ny0m"

@@ -157,6 +157,13 @@ layout: null
                         where a parent and child reconnect, a family that leaves our gate with more hope than they
                         arrived with.
                     </p>
+                    {% for ev in site.data.events %}
+                    <p data-gift="{{ ev.id }}" hidden>
+                        <strong>You’re on the list for {{ ev.calendar_title | default: ev.title | escape }}.</strong> We can’t wait to see you on
+                        {{ ev.date | date: "%A, %B %-d, %Y" }}, from {{ ev.time_display }} at {{ ev.venue | escape }}{% if ev.street %}, {{ ev.street }}{% endif %},
+                        {{ ev.city }}, {{ ev.region }}. There is no ticket to print: your name will be on our list.
+                    </p>
+                    {% endfor %}
                     <p class="ty-once-only">
                         You didn’t have to give, and you chose to anyway. We don’t take that lightly. Please know
                         that your generosity is already at work, and that you are now part of every story of
@@ -241,6 +248,6 @@ layout: null
     <p>&copy; <span id="copyright-year">2026</span> Sophia's Hope Ranch. All rights reserved.</p>
 </footer>
 
-<script src="thank-you.js?v=1"></script>
+<script src="thank-you.js?v=3"></script>
 </body>
 </html>

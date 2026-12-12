@@ -771,3 +771,309 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+
+// Events page (/events/): countdowns, the "Next up" tag, greying out events whose date has
+// passed, and the playful button on each picture. Dates come from data-event-date="YYYY-MM-DD".
+(() => {
+    const eventSections = document.querySelectorAll('.event[data-event-date]');
+    if (!eventSections.length) return;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const daysUntil = (isoDate) => {
+        const [year, month, day] = isoDate.split('-').map(Number);
+        return Math.round((new Date(year, month - 1, day) - today) / 86400000);
+    };
+
+    const countdownText = (days) => {
+        if (days === 0) return 'Today!';
+        if (days === 1) return 'Tomorrow';
+        if (days < 60) return `In ${days} days`;
+        return `In ${Math.round(days / 7)} weeks`;
+    };
+
+    let nextUpFound = false;
+    eventSections.forEach(section => {
+        const days = daysUntil(section.dataset.eventDate);
+        const card = document.querySelector(`.glance-card[href="#${section.id}"]`);
+        const cardTag = card && card.querySelector('[data-event-tag]');
+        const countdown = section.querySelector('[data-event-countdown]');
+
+        if (days < 0) {
+            section.classList.add('is-past');
+            section.querySelectorAll('[data-event-tickets], [data-event-calendar]').forEach(el => {
+                el.hidden = true;
+            });
+            section.querySelector('[data-event-passed]').hidden = false;
+            if (card) card.classList.add('is-past');
+            if (cardTag) {
+                cardTag.textContent = 'Passed';
+                cardTag.hidden = false;
+            }
+            return;
+        }
+
+        const text = nextUpFound ? countdownText(days) : `Next up: ${countdownText(days).toLowerCase()}`;
+        nextUpFound = true;
+        countdown.textContent = text;
+        countdown.hidden = false;
+        if (cardTag) {
+            cardTag.textContent = text;
+            cardTag.hidden = false;
+        }
+    });
+
+    // --- The button on each picture ---
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+    const say = (art, text) => {
+        const msg = art.querySelector('[data-play-msg]');
+        msg.textContent = text;
+        msg.hidden = false;
+        msg.classList.remove('is-popping');
+        void msg.offsetWidth; // restart the pop animation
+        msg.classList.add('is-popping');
+    };
+
+    const toys = {
+        // Flip the three tiles to new faces. Every fourth shuffle deals three hearts.
+        mahjong(art, turn) {
+            const tiles = art.querySelectorAll('[data-tile]');
+            const faces = ['fa', 'zhong', 'flower', 'dots', 'bamboo', 'heart'];
+            const lucky = turn % 4 === 0;
+            const dealt = [];
+            tiles.forEach((tile, i) => {
+                const face = lucky ? 'heart' : pick(faces);
+                dealt.push(face);
+                const swap = () => tile.querySelectorAll('.mj-face').forEach(el => {
+                    el.classList.toggle('is-shown', el.dataset.face === face);
+                });
+                if (noMotion) {
+                    swap();
+                    return;
+                }
+                setTimeout(() => {
+                    tile.classList.add('is-flipping');
+                    setTimeout(swap, 250);
+                    setTimeout(() => tile.classList.remove('is-flipping'), 520);
+                }, i * 130);
+            });
+            const allSame = dealt.every(face => face === dealt[0]);
+            setTimeout(() => {
+                if (allSame && dealt[0] === 'heart') say(art, 'Three hearts! Now that’s a winning hand.');
+                else if (allSame) say(art, 'Three of a kind! You’re ready.');
+                else if (turn === 1) say(art, 'Can you find three hearts?');
+            }, noMotion ? 0 : 700);
+        },
+
+        // Plant another flower somewhere along the bed
+        garden(art, turn) {
+            const bed = art.querySelector('#garden-bed');
+            if (turn > 30) {
+                say(art, 'The bed is full! Come plant the real thing.');
+                return;
+            }
+            const spot = document.createElementNS(SVG_NS, 'g');
+            const x = 30 + Math.random() * 540;
+            const y = 386 + Math.random() * 14;
+            const size = 0.55 + Math.random() * 0.6;
+            spot.setAttribute('transform', `translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${size.toFixed(2)})`);
+            spot.setAttribute('class', `gd-planted bloom-${pick(['pink', 'gold', 'white', 'coral', 'violet'])}`);
+            const sway = document.createElementNS(SVG_NS, 'g');
+            sway.setAttribute('class', 'gd-sway');
+            const flower = document.createElementNS(SVG_NS, 'use');
+            flower.setAttribute('href', pick(['#gd-daisy', '#gd-tulip']));
+            flower.setAttribute('class', 'gd-grow');
+            sway.appendChild(flower);
+            spot.appendChild(sway);
+            bed.appendChild(spot);
+
+            if (turn === 1) say(art, 'Planted! Keep going.');
+            else if (turn === 5) say(art, 'You have a green thumb.');
+            else if (turn === 12) say(art, 'Now that’s a garden!');
+            else if (turn === 30) say(art, 'Thirty flowers. The bees thank you.');
+        },
+
+        // A rally against Zeus on the court in the picture: first to 5. The visitor's paddle
+        // follows their finger or mouse, or the arrow keys. Pressing the button again stops it.
+        // Everything is measured in the picture's own 600 x 450 units.
+        pickleball(art, turn, button) {
+            if (art.stopGame) {
+                art.stopGame();
+                return;
+            }
+
+            const WIDTH = 600, HEIGHT = 450, BALL = 11, HALF_PADDLE = 50, EDGE = 10;
+            const YOU_Y = 416, CPU_Y = 34, WIN = 5;
+            const svg = art.querySelector('.event-scene');
+            const msg = art.querySelector('[data-play-msg]');
+            const part = (name) => art.querySelector(`[data-pb="${name}"]`);
+            const parts = {you: part('you'), cpu: part('cpu'), ball: part('ball'), youScore: part('you-score'), cpuScore: part('cpu-score')};
+            const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+            const game = {you: 0, cpu: 0, youX: 300, cpuX: 300, x: 300, y: 225, vx: 0, vy: 0, speed: 0, wait: 0, key: 0, last: 0, frame: 0};
+
+            const serve = (towardYou) => {
+                const angle = Math.random() * 0.9 - 0.45;
+                game.x = 300;
+                game.y = 225;
+                game.speed = 250;
+                game.vx = Math.sin(angle) * game.speed;
+                game.vy = Math.cos(angle) * game.speed * (towardYou ? 1 : -1);
+                game.wait = 0.9; // a beat before the ball moves
+            };
+
+            // Bounce off a paddle: the further from its middle, the sharper the angle
+            const hit = (paddleX, direction) => {
+                const angle = clamp((game.x - paddleX) / (HALF_PADDLE + BALL), -1, 1);
+                game.speed = Math.min(game.speed * 1.06, 560);
+                game.vx = Math.sin(angle) * game.speed;
+                game.vy = Math.cos(angle) * game.speed * direction;
+            };
+
+            const draw = () => {
+                parts.you.setAttribute('transform', `translate(${game.youX.toFixed(1)} ${YOU_Y})`);
+                parts.cpu.setAttribute('transform', `translate(${game.cpuX.toFixed(1)} ${CPU_Y})`);
+                parts.ball.setAttribute('transform', `translate(${game.x.toFixed(1)} ${game.y.toFixed(1)})`);
+                parts.youScore.textContent = game.you;
+                parts.cpuScore.textContent = game.cpu;
+            };
+
+            const onPointer = (e) => {
+                const point = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+                game.youX = clamp(point.x, HALF_PADDLE, WIDTH - HALF_PADDLE);
+            };
+            const onKeyDown = (e) => {
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                    game.key = e.key === 'ArrowLeft' ? -1 : 1;
+                    e.preventDefault();
+                } else if (e.key === 'Escape') {
+                    stop();
+                }
+            };
+            const onKeyUp = (e) => {
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') game.key = 0;
+            };
+
+            const stop = (result) => {
+                cancelAnimationFrame(game.frame);
+                art.removeEventListener('pointermove', onPointer);
+                art.removeEventListener('pointerdown', onPointer);
+                art.removeEventListener('keydown', onKeyDown);
+                art.removeEventListener('keyup', onKeyUp);
+                leaveObserver.disconnect();
+                art.classList.remove('is-playing');
+                art.stopGame = null;
+                button.textContent = result ? 'Play again' : 'Play a game';
+                if (result) say(art, result);
+                else msg.hidden = true;
+            };
+
+            const step = (now) => {
+                const dt = Math.min((now - (game.last || now)) / 1000, 0.032);
+                game.last = now;
+                game.frame = requestAnimationFrame(step);
+
+                if (game.key) game.youX = clamp(game.youX + game.key * 460 * dt, HALF_PADDLE, WIDTH - HALF_PADDLE);
+
+                // Zeus chases the ball when it is coming his way, and gets quicker as you score
+                const zeusTarget = game.vy < 0 && !game.wait ? game.x : 300;
+                const zeusReach = (170 + game.you * 22) * dt;
+                game.cpuX = clamp(game.cpuX + clamp(zeusTarget - game.cpuX, -zeusReach, zeusReach), HALF_PADDLE, WIDTH - HALF_PADDLE);
+
+                if (game.wait > 0) {
+                    game.wait = Math.max(0, game.wait - dt);
+                    draw();
+                    return;
+                }
+
+                const before = game.y;
+                game.x += game.vx * dt;
+                game.y += game.vy * dt;
+
+                if (game.x < BALL || game.x > WIDTH - BALL) {
+                    game.x = clamp(game.x, BALL, WIDTH - BALL);
+                    game.vx = -game.vx;
+                }
+
+                const youFace = YOU_Y - EDGE - BALL;
+                const cpuFace = CPU_Y + EDGE + BALL;
+                if (game.vy > 0 && before <= youFace && game.y >= youFace && Math.abs(game.x - game.youX) <= HALF_PADDLE + BALL) {
+                    game.y = youFace;
+                    hit(game.youX, -1);
+                } else if (game.vy < 0 && before >= cpuFace && game.y <= cpuFace && Math.abs(game.x - game.cpuX) <= HALF_PADDLE + BALL) {
+                    game.y = cpuFace;
+                    hit(game.cpuX, 1);
+                }
+
+                if (game.y > HEIGHT + BALL * 2 || game.y < -BALL * 2) {
+                    const youScored = game.y < 0;
+                    if (youScored) game.you += 1;
+                    else game.cpu += 1;
+                    if (game.you === WIN || game.cpu === WIN) {
+                        draw();
+                        stop(game.you === WIN
+                            ? `You beat Zeus ${game.you} to ${game.cpu}! Bring that to the tournament.`
+                            : `Zeus wins ${game.cpu} to ${game.you}. Not bad for a horse.`);
+                        return;
+                    }
+                    serve(youScored); // the ball goes to whoever just won the point
+                }
+                draw();
+            };
+
+            // Scrolling the court off screen ends the game
+            const leaveObserver = new IntersectionObserver((entries) => {
+                if (entries.some(entry => !entry.isIntersecting)) stop();
+            });
+
+            art.stopGame = () => stop();
+            art.classList.add('is-playing');
+            button.textContent = 'Stop';
+            art.addEventListener('pointermove', onPointer);
+            art.addEventListener('pointerdown', onPointer);
+            art.addEventListener('keydown', onKeyDown);
+            art.addEventListener('keyup', onKeyUp);
+            leaveObserver.observe(art);
+
+            msg.classList.remove('is-popping');
+            msg.textContent = 'Slide your finger or mouse to move. First to 5 beats Zeus!';
+            msg.hidden = false;
+            setTimeout(() => {
+                if (art.stopGame) msg.hidden = true;
+            }, 2600);
+
+            serve(true);
+            game.wait = 2.2; // time to read the tip
+            draw();
+            game.frame = requestAnimationFrame(step);
+        }
+    };
+
+    document.querySelectorAll('.event-play[data-play]').forEach(button => {
+        const toy = toys[button.dataset.play];
+        if (!toy) return;
+        const art = button.closest('.event-art');
+        let turn = 0;
+        button.hidden = false;
+        button.addEventListener('click', () => {
+            turn += 1;
+            toy(art, turn, button);
+        });
+    });
+
+    // The garden grows when it scrolls into view
+    const garden = document.querySelector('.event-garden .event-art');
+    if (garden && !noMotion && 'IntersectionObserver' in window) {
+        garden.classList.add('will-grow');
+        const growObserver = new IntersectionObserver((entries) => {
+            if (entries.some(entry => entry.isIntersecting)) {
+                garden.classList.add('is-inview');
+                growObserver.disconnect();
+            }
+        }, {threshold: 0.4});
+        growObserver.observe(garden);
+    }
+})();

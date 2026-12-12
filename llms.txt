@@ -26,4 +26,5 @@ layout: null
 - [Programs]({{ site.url }}/programs/): Extensive Outpatient Program and Extended Stay Program
 - [Contact]({{ site.url }}/contact/): Booking, phone, email, address and hours
 - [Adopt a Horse]({{ site.url }}/adopt-a-horse/): Symbolic adoption of the ranch's therapy animals
+- [Events]({{ site.url }}/events/): Upcoming fundraisers and classes ({% for ev in site.data.events %}{{ ev.title }}, {{ ev.date | date: "%B %-d, %Y" }}{% unless forloop.last %}; {% endunless %}{% endfor %})
 - [Donate]({{ site.url }}/donate/): Ways to give
