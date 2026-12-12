@@ -898,13 +898,7 @@ section {
     border-radius: 15px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     text-align: center;
-    transition: all 0.3s ease;
     border: 1px solid #f0f0f0;
-}
-
-.service-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
 
 .service-icon {
@@ -916,11 +910,6 @@ section {
     align-items: center;
     justify-content: center;
     margin: 0 auto 1.5rem;
-    transition: transform 0.3s ease;
-}
-
-.service-card:hover .service-icon {
-    transform: scale(1.1);
 }
 
 .service-icon .icon {
@@ -1307,16 +1296,7 @@ section {
     margin: 0;
 }
 
-/* Event tickets on the donate page (see _includes/mahjong-event.html) */
-.event-section {
-    background: white;
-}
-
-.event-section .donate-info {
-    background: var(--surface-alt);
-    box-shadow: none;
-}
-
+/* Small uppercase label above an event title (see pages/events.html) */
 .event-eyebrow {
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -1324,21 +1304,6 @@ section {
     font-weight: 600;
     color: #666;
     margin-bottom: 0.75rem;
-}
-
-.event-extras {
-    margin-top: 0.75rem;
-}
-
-.donate-card .event-price {
-    font-size: 1.1rem;
-    color: #333;
-    margin-bottom: 1rem;
-}
-
-.event-price strong {
-    font-size: 2.5rem;
-    line-height: 1;
 }
 
 /* Campaign banner: a pill above the hero headline with its own solid backing,
@@ -1450,9 +1415,9 @@ section {
 
 .tier-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
-    margin-bottom: 3rem;
+    margin-bottom: 1.5rem;
 }
 
 .tier-card {
@@ -1502,6 +1467,13 @@ section {
     color: var(--brand-bright-text);
 }
 
+/* Repeating gifts: make "per month" / "per year" hard to miss next to the one-time prices */
+.tier-cadence-recurring {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--brand);
+}
+
 .tier-card ul {
     list-style: none;
     text-align: left;
@@ -1528,6 +1500,60 @@ section {
     margin-top: auto;
     padding: 10px 20px;
     font-family: inherit;
+}
+
+/* Herd Hero: a wide strip under the three main levels */
+.tier-card-more {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem 2rem;
+    padding: 1.5rem 2rem;
+    margin-bottom: 3rem;
+    text-align: left;
+}
+
+.tier-more-text {
+    flex: 1;
+}
+
+.tier-more-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+}
+
+.tier-more-note {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.tier-card-more .tier-price {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.tier-card-more .tier-btn {
+    margin-top: 0;
+    min-width: 150px;
+}
+
+@media (max-width: 768px) {
+    .tier-card-more {
+        flex-direction: column;
+        text-align: center;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 2rem 1.5rem 1.5rem;
+    }
+
+    .tier-card-more .tier-btn {
+        width: 100%;
+    }
 }
 
 .adopt-disclosure {
@@ -1696,13 +1722,8 @@ section {
 }
 
 @media screen and (max-width: 1100px) {
-    .animal-grid,
-    .tier-grid {
+    .animal-grid {
         grid-template-columns: repeat(2, 1fr);
-    }
-
-    .tier-grid {
-        row-gap: 2rem;
     }
 }
 
@@ -2934,17 +2955,17 @@ section {
    ========================================================================== */
 
 /* Each event has its own accent, used for date badges, icons and countdowns */
-.glance-mahjong,
+.events-glance-mahjong,
 .event-mahjong {
     --event-accent: #b83227;
 }
 
-.glance-garden,
+.events-glance-garden,
 .event-garden {
     --event-accent: #2f7d46;
 }
 
-.glance-pickleball,
+.events-glance-pickleball,
 .event-pickleball {
     --event-accent: #1f7790;
 }
@@ -3025,7 +3046,7 @@ section {
     gap: 1.25rem;
 }
 
-.glance-card {
+.events-glance-card {
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -3040,20 +3061,20 @@ section {
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.glance-card:hover,
-.glance-card:focus-visible {
+.events-glance-card:hover,
+.events-glance-card:focus-visible {
     transform: translateY(-4px);
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
 }
 
-.glance-text {
+.events-glance-text {
     display: grid;
     gap: 0.15rem;
     min-width: 0;
     flex: 1;
 }
 
-.glance-tag {
+.events-glance-tag {
     justify-self: start;
     font-size: 0.72rem;
     font-weight: 700;
@@ -3062,29 +3083,29 @@ section {
     color: var(--event-accent);
 }
 
-.glance-title {
+.events-glance-title {
     font-size: 1.2rem;
     font-weight: 700;
     line-height: 1.25;
     color: var(--brand);
 }
 
-.glance-meta {
+.events-glance-meta {
     font-size: 0.85rem;
     color: var(--text-muted);
 }
 
-.glance-arrow {
+.events-glance-arrow {
     font-size: 1.25rem;
     color: var(--event-accent);
     transition: transform 0.25s ease;
 }
 
-.glance-card:hover .glance-arrow {
+.events-glance-card:hover .events-glance-arrow {
     transform: translateY(4px);
 }
 
-.glance-card.is-past {
+.events-glance-card.is-past {
     opacity: 0.65;
 }
 
@@ -3145,17 +3166,6 @@ section {
     overflow: hidden;
     isolation: isolate;
     box-shadow: 0 24px 50px rgba(30, 61, 34, 0.28);
-    transform: rotate(-1.5deg);
-    transition: transform 0.4s ease;
-}
-
-.event-flip .event-art {
-    transform: rotate(1.5deg);
-}
-
-.event-art:hover,
-.event-art:focus-within {
-    transform: rotate(0deg);
 }
 
 .event-scene {
@@ -3203,6 +3213,59 @@ section {
     font-size: 0.92rem;
     line-height: 1.35;
     text-align: right;
+}
+
+/* Links inside the message once a toy reaches its end (script.js adds them) */
+.event-play-cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.4rem 0.7rem;
+    margin-top: 0.45rem;
+}
+
+.event-play-cta a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.event-play-cta .event-play-cta-main {
+    padding: 0.3rem 0.85rem;
+    border-radius: 50px;
+    background: #fff;
+    color: var(--brand);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.event-play-cta a:hover {
+    text-decoration: underline;
+}
+
+/* Small "Reset" on the flower bed, shown after the first planted flower */
+.event-reset {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50px;
+    background: rgba(6, 32, 42, 0.7);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.event-reset:hover {
+    background: rgba(6, 32, 42, 0.9);
+}
+
+.event-tickets {
+    scroll-margin-top: 1.5rem;
 }
 
 .event-play-msg.is-popping {
@@ -3415,7 +3478,7 @@ section {
         gap: 0.75rem;
     }
 
-    .glance-card {
+    .events-glance-card {
         padding: 0.8rem 1rem;
     }
 
@@ -3448,9 +3511,7 @@ section {
         margin-bottom: 0;
     }
 
-    .event-art,
-    .event-flip .event-art {
-        transform: none;
+    .event-art {
         border-radius: 22px;
     }
 
@@ -3672,7 +3733,6 @@ section {
 }
 
 .event .event-art.is-playing {
-    transform: none;
     cursor: ew-resize;
     touch-action: pan-y; /* sideways drags move the paddle; up and down still scrolls the page */
     user-select: none;

@@ -796,7 +796,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let nextUpFound = false;
     eventSections.forEach(section => {
         const days = daysUntil(section.dataset.eventDate);
-        const card = document.querySelector(`.glance-card[href="#${section.id}"]`);
+        const card = document.querySelector(`.events-glance-card[href="#${section.id}"]`);
         const cardTag = card && card.querySelector('[data-event-tag]');
         const countdown = section.querySelector('[data-event-countdown]');
 
@@ -829,9 +829,35 @@ document.addEventListener('DOMContentLoaded', () => {
     const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
-    const say = (art, text) => {
+    // The nudge shown when a toy reaches its end: a link down to this event's tickets and one to
+    // the Donate page. Once an event has passed, only the Donate link is offered.
+    const INVITES = {mahjong: 'Get tickets', garden: 'Save your spot', pickleball: 'Enter your team'};
+    const inviteLinks = (art) => {
+        const section = art.closest('.event');
+        const tickets = section.querySelector('[data-event-tickets]');
+        const open = tickets && tickets.id && !tickets.hidden;
+        const line = document.createElement('span');
+        line.className = 'event-play-cta';
+        const link = (href, text, primary) => {
+            const a = document.createElement('a');
+            a.href = href;
+            a.textContent = text;
+            if (primary) a.className = 'event-play-cta-main';
+            line.appendChild(a);
+        };
+        if (open) {
+            link(`#${tickets.id}`, INVITES[art.querySelector('[data-play]').dataset.play] || 'Get tickets', true);
+            link('/donate/', 'or donate');
+        } else {
+            link('/donate/', 'Donate to the ranch', true);
+        }
+        return line;
+    };
+
+    const say = (art, text, invite) => {
         const msg = art.querySelector('[data-play-msg]');
         msg.textContent = text;
+        if (invite) msg.appendChild(inviteLinks(art));
         msg.hidden = false;
         msg.classList.remove('is-popping');
         void msg.offsetWidth; // restart the pop animation
@@ -845,6 +871,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const faces = ['fa', 'zhong', 'flower', 'dots', 'bamboo', 'heart'];
             const lucky = turn % 4 === 0;
             const dealt = [];
+            if (turn > 1) art.querySelector('[data-play-msg]').hidden = true; // clear the last hand's message
             tiles.forEach((tile, i) => {
                 const face = lucky ? 'heart' : pick(faces);
                 dealt.push(face);
@@ -863,19 +890,22 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             const allSame = dealt.every(face => face === dealt[0]);
             setTimeout(() => {
-                if (allSame && dealt[0] === 'heart') say(art, 'Three hearts! Now that’s a winning hand.');
-                else if (allSame) say(art, 'Three of a kind! You’re ready.');
+                if (allSame && dealt[0] === 'heart') say(art, 'Three hearts! Now that’s a winning hand. Join the tournament:', true);
+                else if (allSame) say(art, 'Three of a kind! You’re ready. Join the tournament:', true);
                 else if (turn === 1) say(art, 'Can you find three hearts?');
             }, noMotion ? 0 : 700);
         },
 
         // Plant another flower somewhere along the bed
-        garden(art, turn) {
+        // (the Reset button, wired up below, clears them again).
+        garden(art) {
             const bed = art.querySelector('#garden-bed');
+            const turn = bed.querySelectorAll('.gd-planted').length + 1;
             if (turn > 30) {
-                say(art, 'The bed is full! Come plant the real thing.');
+                say(art, 'The bed is full! Join the garden class:', true);
                 return;
             }
+            art.querySelector('[data-play-reset]').hidden = false;
             const spot = document.createElementNS(SVG_NS, 'g');
             const x = 30 + Math.random() * 540;
             const y = 386 + Math.random() * 14;
@@ -894,7 +924,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (turn === 1) say(art, 'Planted! Keep going.');
             else if (turn === 5) say(art, 'You have a green thumb.');
             else if (turn === 12) say(art, 'Now that’s a garden!');
-            else if (turn === 30) say(art, 'Thirty flowers. The bees thank you.');
+            else if (turn === 30) say(art, 'Thirty flowers, and the bed is full! Join the garden class:', true);
         },
 
         // A rally against Zeus on the court in the picture: first to 5. The visitor's paddle
@@ -967,7 +997,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 art.classList.remove('is-playing');
                 art.stopGame = null;
                 button.textContent = result ? 'Play again' : 'Play a game';
-                if (result) say(art, result);
+                if (result) say(art, result, true);
                 else msg.hidden = true;
             };
 
@@ -1015,8 +1045,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (game.you === WIN || game.cpu === WIN) {
                         draw();
                         stop(game.you === WIN
-                            ? `You beat Zeus ${game.you} to ${game.cpu}! Bring that to the tournament.`
-                            : `Zeus wins ${game.cpu} to ${game.you}. Not bad for a horse.`);
+                            ? `You beat Zeus ${game.you} to ${game.cpu}! Bring that to the tournament:`
+                            : `Zeus wins ${game.cpu} to ${game.you}. Not bad for a horse. Get even at the tournament:`);
                         return;
                     }
                     serve(youScored); // the ball goes to whoever just won the point
@@ -1061,6 +1091,17 @@ document.addEventListener('DOMContentLoaded', () => {
         button.addEventListener('click', () => {
             turn += 1;
             toy(art, turn, button);
+        });
+    });
+
+    // Reset on the garden: pull up everything the visitor planted
+    document.querySelectorAll('[data-play-reset]').forEach(reset => {
+        const art = reset.closest('.event-art');
+        reset.addEventListener('click', () => {
+            art.querySelectorAll('.gd-planted').forEach(flower => flower.remove());
+            art.querySelector('[data-play-msg]').hidden = true;
+            art.querySelector('.event-play').focus(); // the Reset button is about to disappear
+            reset.hidden = true;
         });
     });
 

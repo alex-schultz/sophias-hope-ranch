@@ -68,18 +68,6 @@
 
             <h2 class="accent serif adopt-subheading">Choose Your Level</h2>
             <div class="tier-grid">
-                <div class="tier-card tier-card-featured" data-tier="trail-partner" data-recommended
-                     data-summary="Everything in Barn Buddy, plus quarterly letters">
-                    <span class="tier-badge">Most helpful</span>
-                    <h3 class="accent serif">Stable Sponsor</h3>
-                    <p class="tier-price"><span class="tier-amount">$25</span> <span class="tier-cadence">per month</span></p>
-                    <ul>
-                        <li>Everything in Barn Buddy</li>
-                        <li>Quarterly &ldquo;letters from your horse&rdquo; by email</li>
-                        <li>Steady support for feed, farrier and vet care</li>
-                    </ul>
-                    <button type="button" class="btn btn-outline tier-btn" aria-haspopup="dialog">Choose<span class="sr-only"> Stable Sponsor</span></button>
-                </div>
                 <div class="tier-card" data-tier="carrot-club"
                      data-summary="Digital certificate">
                     <h3 class="accent serif">Carrot Club</h3>
@@ -100,16 +88,32 @@
                     </ul>
                     <button type="button" class="btn btn-outline tier-btn" aria-haspopup="dialog">Choose<span class="sr-only"> Barn Buddy</span></button>
                 </div>
-                <div class="tier-card" data-tier="herd-hero"
-                     data-summary="Everything in Stable Sponsor, plus donor wall">
-                    <h3 class="accent serif">Herd Hero</h3>
-                    <p class="tier-price"><span class="tier-amount">$500</span> <span class="tier-cadence">per year</span></p>
+                <div class="tier-card tier-card-featured" data-tier="trail-partner" data-recommended
+                     data-summary="Everything in Barn Buddy, plus quarterly letters">
+                    <span class="tier-badge">Most helpful</span>
+                    <h3 class="accent serif">Stable Sponsor</h3>
+                    <p class="tier-price"><span class="tier-amount">$25</span> <span class="tier-cadence tier-cadence-recurring">per month</span></p>
                     <ul>
-                        <li>Everything in Stable Sponsor</li>
-                        <li>Your name on our Herd Heroes donor wall, with your permission</li>
+                        <li>Everything in Barn Buddy</li>
+                        <li>Quarterly &ldquo;letters from your horse&rdquo; by email</li>
+                        <li>Steady support for feed, farrier and vet care</li>
                     </ul>
-                    <button type="button" class="btn btn-outline tier-btn" aria-haspopup="dialog">Choose<span class="sr-only"> Herd Hero</span></button>
+                    <button type="button" class="btn btn-outline tier-btn" aria-haspopup="dialog">Choose<span class="sr-only"> Stable Sponsor</span></button>
                 </div>
+            </div>
+
+            <!-- Herd Hero sits apart from the three main levels. It is still a .tier-card so script.js
+                 offers it in the adoption dialog like the others. -->
+            <div class="tier-card tier-card-more" data-tier="herd-hero"
+                 data-summary="Everything in Stable Sponsor, plus donor wall">
+                <div class="tier-more-text">
+                    <p class="tier-more-eyebrow">Want to do more?</p>
+                    <h3 class="accent serif">Herd Hero</h3>
+                    <p class="tier-more-note">Everything in Stable Sponsor, plus your name on our Herd Heroes
+                        donor wall, with your permission.</p>
+                </div>
+                <p class="tier-price"><span class="tier-amount">$500</span> <span class="tier-cadence tier-cadence-recurring">per year</span></p>
+                <button type="button" class="btn btn-outline tier-btn" aria-haspopup="dialog">Choose<span class="sr-only"> Herd Hero</span></button>
             </div>
 
             <div class="donate-info adopt-disclosure">
