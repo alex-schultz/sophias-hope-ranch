@@ -1,20 +1,30 @@
 ---
-layout: page
+layout: default
 permalink: /events/
 title: Events
-h1: "Come Play, Grow and Give"
+h1: "Upcoming Events"
 seo_title: "Events | Sophia's Hope Ranch | Fundraisers & Classes in Boerne, TX"
 description: "Upcoming events from Sophia's Hope Ranch: the Mahj for Meaning mahjong tournament, a garden class at the ranch, and a pickleball tournament in Boerne, TX."
-lead: "Fundraisers and gatherings in the Texas Hill Country. Every ticket helps a family find healing and hope."
+lead: "Come play, grow and give in the Texas Hill Country. Your ticket helps families find time to rest and reconnect at Sophia’s Hope Ranch."
 hide_cta: true
 events_schema: true
-last_modified: 2026-12-11
+last_modified: 2026-12-13
+faqs:
+  - q: "How do I register?"
+    a: "Choose a ticket to open Stripe checkout in a new tab. Adding an event to your calendar doesn’t reserve a place."
+  - q: "Do I need to print a ticket?"
+    a: "No. Give your name at check-in. For pickleball, have both players’ names ready when you register."
+  - q: "Where can I park, and can I request accommodations?"
+    a: "Each venue is different. Contact the ranch before you buy and tell us which event you’re attending so we can help with parking, accessible routes or seating."
+  - q: "What if the weather changes or I need to cancel?"
+    a: "Ask the ranch about the weather plan, cancellations and refunds for your event before you register."
 ---
 {% comment %}
   Everything on this page comes from _data/events.yml: edit dates, places, prices and links there.
   The pictures are _includes/event-art-NAME.html. The countdowns, "Next up" tag, greying-out of past
   events and the playful buttons on the pictures are in the "Events page" block of script.js.
 {% endcomment %}
+{% include page-hero.html %}
 {% assign events = site.data.events | sort: "date" %}
 
 <!-- At a glance: one card per event, each jumps to its section -->
@@ -31,7 +41,8 @@ last_modified: 2026-12-11
                     <span class="events-glance-text">
                         <span class="events-glance-tag" data-event-tag hidden></span>
                         <span class="events-glance-title serif">{{ ev.title | escape }}</span>
-                        <span class="events-glance-meta"><span class="sr-only">{{ ev.date | date: "%A, %B %-d, %Y" }}, </span>{{ ev.date | date: "%a" }}, {{ ev.time_display }}, {{ ev.city }}</span>
+                        <time class="events-glance-meta" datetime="{{ ev.date }}T{{ ev.start }}">{{ ev.date | date: "%a, %b %-d, %Y" }}<br>{{ ev.time_display }} CT</time>
+                        <span class="events-glance-meta">{{ ev.city }} · <strong>{% include event-price.html %}</strong></span>
                     </span>
                     <span class="events-glance-arrow" aria-hidden="true">&darr;</span>
                 </a>
@@ -45,13 +56,33 @@ last_modified: 2026-12-11
 {% capture address %}{% if ev.street %}{{ ev.street }}, {% endif %}{{ ev.city }}, {{ ev.region }}{% endcapture %}
 {% capture where %}{{ ev.venue }}, {{ address }}{% endcapture %}
 {% assign day = ev.date | remove: "-" %}
-<section id="{{ ev.id }}" class="event event-{{ ev.art }}{% cycle "", " event-flip" %}" aria-labelledby="{{ ev.id }}-heading" data-event-date="{{ ev.date }}">
+<section id="{{ ev.id }}" class="event event-{{ ev.art }}" aria-labelledby="{{ ev.id }}-heading" data-event-date="{{ ev.date }}"
+         data-event-end="{{ ev.date }}T{{ ev.end }}" data-registration-close="{{ ev.registration_close }}">
     <div class="container event-inner">
         <!-- On phones the title sits above the picture; on wider screens it heads the text column -->
         <div class="event-head">
-            <p class="event-eyebrow">{{ ev.eyebrow | escape }}: {{ ev.kind | escape }}</p>
+            <p class="event-eyebrow">{{ ev.kind | escape }}</p>
             <h2 id="{{ ev.id }}-heading" class="accent serif">{{ ev.title | escape }}</h2>
             <p class="event-countdown" data-event-countdown hidden></p>
+            <ul class="event-facts">
+                <li>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-check"/></svg>
+                    <time datetime="{{ ev.date }}T{{ ev.start }}"><strong>{{ ev.date | date: "%A, %B %-d, %Y" }}</strong><br>{{ ev.time_display }} CT</time>
+                </li>
+                <li>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#location-dot"/></svg>
+                    <span><strong>{{ ev.venue | escape }}</strong>{% if ev.venue_note %} ({{ ev.venue_note | escape }}){% endif %}<br>
+                        {{ address | escape }}<br>
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query={{ ev.maps_query | url_encode }}"
+                           target="_blank" rel="noopener noreferrer">Get directions<span class="sr-only"> to {{ ev.venue | escape }} (opens in a new tab)</span></a></span>
+                </li>
+            </ul>
+            <p class="event-summary" data-event-sales>
+                <strong>{% include event-price.html %}</strong>
+                <a class="btn btn-primary" href="#{{ ev.id }}-tickets">View tickets<span class="sr-only"> for {{ ev.title | escape }}</span></a>
+            </p>
+            <p class="event-passed" data-event-status hidden></p>
+            <p class="event-blurb">{{ ev.blurb | escape }}</p>
         </div>
 
         <div class="event-art">
@@ -74,20 +105,8 @@ last_modified: 2026-12-11
         </div>
 
         <div class="event-body">
-            <p class="event-blurb">{{ ev.blurb | escape }}</p>
-
+            <h3>What to expect</h3>
             <ul class="event-facts">
-                <li>
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#calendar-check"/></svg>
-                    <span><strong>{{ ev.date | date: "%A, %B %-d, %Y" }}</strong><br>{{ ev.time_display }}</span>
-                </li>
-                <li>
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#location-dot"/></svg>
-                    <span><strong>{{ ev.venue | escape }}</strong>{% if ev.venue_note %} ({{ ev.venue_note | escape }}){% endif %}<br>
-                        {{ address | escape }}<br>
-                        <a href="https://www.google.com/maps/search/?api=1&amp;query={{ ev.maps_query | url_encode }}"
-                           target="_blank" rel="noopener noreferrer">Get directions<span class="sr-only"> to {{ ev.venue | escape }} (opens in a new tab)</span></a></span>
-                </li>
                 {% for item in ev.highlights %}
                 <li>
                     <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#heart"/></svg>
@@ -96,7 +115,8 @@ last_modified: 2026-12-11
                 {% endfor %}
             </ul>
 
-            <div class="event-tickets" id="{{ ev.id }}-tickets" data-event-tickets>
+            <div class="event-tickets" id="{{ ev.id }}-tickets" data-event-tickets data-event-sales tabindex="-1">
+                <p>Choose a ticket to pay through Stripe in a new tab.</p>
                 {% for ticket in ev.tickets %}
                 <a href="{{ ticket.url }}" class="ticket" target="_blank" rel="noopener noreferrer">
                     <span class="ticket-main">
@@ -111,7 +131,6 @@ last_modified: 2026-12-11
                 </a>
                 {% endfor %}
             </div>
-            <p class="event-passed" data-event-passed hidden>This event has passed. Thank you to everyone who came!</p>
 
             <p class="event-extras-line" data-event-calendar>
                 <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#clock"/></svg>
@@ -120,6 +139,21 @@ last_modified: 2026-12-11
                 <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{ ev.calendar_title | default: ev.title | url_encode }}&amp;dates={{ day }}T{{ ev.start | remove: ':' }}00/{{ day }}T{{ ev.end | remove: ':' }}00&amp;ctz=America/Chicago&amp;location={{ where | url_encode }}&amp;details={{ site.url | append: '/events/#' | append: ev.id | url_encode }}"
                    target="_blank" rel="noopener noreferrer">Google<span class="sr-only"> Calendar, {{ ev.title | escape }} (opens in a new tab)</span></a>
             </p>
+            <div class="event-tools">
+                <a href="/contact/">Ask about {{ ev.title | escape }}</a>
+                <button type="button" data-copy-event hidden>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <g class="copy-icon">
+                            <rect x="8" y="8" width="13" height="13" rx="2"/>
+                            <path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/>
+                        </g>
+                        <path class="copy-check" d="M4 12l5 5L20 6" stroke-width="3"/>
+                    </svg>
+                    <span data-copy-label>Copy event link</span><span class="sr-only"> for {{ ev.title | escape }}</span>
+                </button>
+                <span role="status" data-copy-status></span>
+            </div>
             {% if ev.contact_name %}
             <p class="event-extras-line">
                 <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#phone"/></svg>
@@ -131,6 +165,7 @@ last_modified: 2026-12-11
 </section>
 {% endfor %}
 
+{% include faq.html %}
 <section class="cta-band events-more" aria-labelledby="events-more-heading">
     {% include hill-divider.html tone="dark" %}
     <div class="container">

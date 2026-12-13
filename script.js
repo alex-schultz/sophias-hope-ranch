@@ -772,20 +772,15 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// Events page (/events/): countdowns, the "Next up" tag, greying out events whose date has
-// passed, and the playful button on each picture. Dates come from data-event-date="YYYY-MM-DD".
+// Event times are wall-clock times in Texas, including daylight saving time.
 (() => {
     const eventSections = document.querySelectorAll('.event[data-event-date]');
     if (!eventSections.length) return;
 
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    const daysUntil = (isoDate) => {
-        const [year, month, day] = isoDate.split('-').map(Number);
-        return Math.round((new Date(year, month - 1, day) - today) / 86400000);
-    };
-
+    const central = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Chicago', hourCycle: 'h23',
+        year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+    });
     const countdownText = (days) => {
         if (days === 0) return 'Today!';
         if (days === 1) return 'Tomorrow';
@@ -793,35 +788,74 @@ document.addEventListener('DOMContentLoaded', () => {
         return `In ${Math.round(days / 7)} weeks`;
     };
 
-    let nextUpFound = false;
+    let lastRefresh;
+    function refreshEvents() {
+        const parts = Object.fromEntries(central.formatToParts().map(p => [p.type, p.value]));
+        const today = parts.year + '-' + parts.month + '-' + parts.day;
+        const now = today + 'T' + parts.hour + ':' + parts.minute;
+        if (now === lastRefresh) return;
+        lastRefresh = now;
+        let nextUpFound = false;
+        eventSections.forEach(section => {
+            const {eventDate, eventEnd, registrationClose} = section.dataset;
+            const past = now >= eventEnd;
+            const closed = past || now >= (registrationClose || eventEnd);
+            const card = document.querySelector('.events-glance-card[href="#' + section.id + '"]');
+            const days = (Date.parse(eventDate) - Date.parse(today)) / 86400000;
+            const countdown = section.querySelector('[data-event-countdown]');
+            const status = section.querySelector('[data-event-status]');
+            const label = countdownText(days);
+            const text = nextUpFound ? label : 'Next up: ' + label.toLowerCase();
+            if (!past) nextUpFound = true;
+
+            section.classList.toggle('is-past', past);
+            card.classList.toggle('is-past', past);
+            const tag = card.querySelector('[data-event-tag]');
+            tag.textContent = past ? 'Past event' : closed ? 'Registration closed' : text;
+            tag.hidden = false;
+            countdown.textContent = text;
+            countdown.hidden = past;
+            status.hidden = !closed;
+            status.textContent = past ? 'This event has ended. Thank you for joining us!' : 'Registration is closed.';
+            section.querySelectorAll('[data-event-sales]').forEach(el => { el.hidden = closed; });
+            section.querySelector('[data-event-calendar]').hidden = past;
+            const invite = section.querySelector('.event-play-cta-main[href^="#"]');
+            if (closed && invite) invite.parentElement.replaceWith(inviteLinks(section.querySelector('.event-art')));
+        });
+    }
     eventSections.forEach(section => {
-        const days = daysUntil(section.dataset.eventDate);
-        const card = document.querySelector(`.events-glance-card[href="#${section.id}"]`);
-        const cardTag = card && card.querySelector('[data-event-tag]');
-        const countdown = section.querySelector('[data-event-countdown]');
-
-        if (days < 0) {
-            section.classList.add('is-past');
-            section.querySelectorAll('[data-event-tickets], [data-event-calendar]').forEach(el => {
-                el.hidden = true;
-            });
-            section.querySelector('[data-event-passed]').hidden = false;
-            if (card) card.classList.add('is-past');
-            if (cardTag) {
-                cardTag.textContent = 'Passed';
-                cardTag.hidden = false;
+        const copy = section.querySelector('[data-copy-event]');
+        const status = section.querySelector('[data-copy-status]');
+        const url = new URL('#' + section.id, location.href).href;
+        const label = copy.querySelector('[data-copy-label]');
+        const originalLabel = label.textContent;
+        let resetTimer;
+        function resetCopy() {
+            copy.classList.remove('is-copied');
+            label.textContent = originalLabel;
+            status.textContent = '';
+            status.classList.remove('sr-only');
+        }
+        copy.hidden = false;
+        copy.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(url);
+                clearTimeout(resetTimer);
+                copy.classList.add('is-copied');
+                label.textContent = 'Link copied';
+                status.classList.add('sr-only');
+                status.textContent = label.textContent;
+                resetTimer = setTimeout(resetCopy, 2500);
+            } catch {
+                clearTimeout(resetTimer);
+                resetCopy();
+                status.textContent = 'Copy this link: ' + url;
             }
-            return;
-        }
-
-        const text = nextUpFound ? countdownText(days) : `Next up: ${countdownText(days).toLowerCase()}`;
-        nextUpFound = true;
-        countdown.textContent = text;
-        countdown.hidden = false;
-        if (cardTag) {
-            cardTag.textContent = text;
-            cardTag.hidden = false;
-        }
+        });
+        section.querySelector('[data-event-tickets]').addEventListener('click', event => {
+            refreshEvents();
+            if (event.currentTarget.hidden) event.preventDefault();
+        });
     });
 
     // --- The button on each picture ---
@@ -831,7 +865,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // The nudge shown when a toy reaches its end: a link down to this event's tickets and one to
     // the Donate page. Once an event has passed, only the Donate link is offered.
-    const INVITES = {mahjong: 'Get tickets', garden: 'Save your spot', pickleball: 'Enter your team'};
     const inviteLinks = (art) => {
         const section = art.closest('.event');
         const tickets = section.querySelector('[data-event-tickets]');
@@ -846,13 +879,18 @@ document.addEventListener('DOMContentLoaded', () => {
             line.appendChild(a);
         };
         if (open) {
-            link(`#${tickets.id}`, INVITES[art.querySelector('[data-play]').dataset.play] || 'Get tickets', true);
+            link(`#${tickets.id}`, 'View tickets', true);
             link('/donate/', 'or donate');
         } else {
             link('/donate/', 'Donate to the ranch', true);
         }
         return line;
     };
+
+    refreshEvents();
+    window.setInterval(refreshEvents, 15000);
+    window.addEventListener('pageshow', refreshEvents);
+    document.addEventListener('visibilitychange', refreshEvents);
 
     const say = (art, text, invite) => {
         const msg = art.querySelector('[data-play-msg]');

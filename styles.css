@@ -2988,7 +2988,7 @@ section {
 .date-leaf-month {
     background: var(--event-accent, var(--brand));
     color: #fff;
-    font-size: 0.72rem;
+    font-size: 0.875rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -3003,7 +3003,7 @@ section {
 }
 
 .date-leaf-weekday {
-    font-size: 0.72rem;
+    font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -3076,7 +3076,7 @@ section {
 
 .events-glance-tag {
     justify-self: start;
-    font-size: 0.72rem;
+    font-size: 0.875rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -3091,7 +3091,7 @@ section {
 }
 
 .events-glance-meta {
-    font-size: 0.85rem;
+    font-size: 0.9375rem;
     color: var(--text-muted);
 }
 
@@ -3106,25 +3106,29 @@ section {
 }
 
 .events-glance-card.is-past {
-    opacity: 0.65;
+    border-bottom-color: var(--text-muted);
 }
 
 /* One event: picture on one side, details on the other */
+.event,
+.event + .faq {
+    scroll-margin-top: 0;
+}
+
 .event {
     --section-bg: #fff;
     background: var(--section-bg);
-    padding: 5.5rem 0;
+    padding: 3.75rem 0;
 }
 
 .event-mahjong {
     --section-bg: var(--surface-warm);
     margin-top: -60px; /* the cream runs up behind the glance cards */
-    padding-top: calc(5.5rem + 60px);
+    padding-top: calc(3.75rem + 60px);
 }
 
 .event-pickleball {
     --section-bg: var(--surface-alt);
-    padding-bottom: 8rem; /* room for the hill of the closing band */
 }
 
 .event-inner {
@@ -3133,14 +3137,7 @@ section {
     grid-template-areas:
         "art head"
         "art body";
-    column-gap: 4rem;
-}
-
-.event-flip .event-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    grid-template-areas:
-        "head art"
-        "body art";
+    column-gap: 3rem;
 }
 
 /* Title and details stay together, centred beside the picture */
@@ -3157,9 +3154,6 @@ section {
 .event-art {
     grid-area: art;
     align-self: center;
-}
-
-.event-art {
     position: relative;
     aspect-ratio: 4 / 3;
     border-radius: 28px;
@@ -3185,11 +3179,11 @@ section {
     color: var(--brand);
     font: inherit;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 1rem;
     cursor: pointer;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
     transition: transform 0.15s ease;
-    animation: event-play-nudge 2.4s ease-in-out 1.2s 3;
+    animation: event-play-nudge 2.4s ease-in-out 1.2s 1;
 }
 
 .event-play:hover {
@@ -3210,7 +3204,7 @@ section {
     background: rgba(6, 32, 42, 0.88);
     color: #fff;
     font-weight: 600;
-    font-size: 0.92rem;
+    font-size: 1rem;
     line-height: 1.35;
     text-align: right;
 }
@@ -3256,7 +3250,7 @@ section {
     color: #fff;
     font: inherit;
     font-weight: 600;
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     cursor: pointer;
 }
 
@@ -3300,7 +3294,7 @@ section {
     border-radius: 50px;
     background: var(--event-accent);
     color: #fff;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     font-weight: 600;
 }
 
@@ -3328,6 +3322,60 @@ section {
     color: var(--event-accent);
 }
 
+.event [hidden] {
+    display: none !important;
+}
+
+.event-summary,
+.event-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin: 1rem 0;
+}
+
+.event-summary strong,
+.event-body h3 {
+    color: var(--brand);
+    font-size: 1.2rem;
+}
+
+.event-body h3 {
+    margin-bottom: 0.6rem;
+}
+
+.event-tools button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: transparent;
+    border: 0;
+    padding: 0.65rem 0;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+[data-copy-event]:not(.is-copied) .copy-check,
+[data-copy-event].is-copied .copy-icon {
+    display: none;
+}
+
+.copy-check {
+    color: #23743b;
+}
+
+.event-tools [role="status"] {
+    overflow-wrap: anywhere;
+}
+
+.event + .faq {
+    padding: 3rem 0 6rem;
+}
+
+.event-head a:not(.btn),
+.event-tools button,
 .event-body a:not(.ticket) {
     color: var(--cta-solid);
     font-weight: 600;
@@ -3372,7 +3420,7 @@ section {
 }
 
 .ticket-note {
-    font-size: 0.92rem;
+    font-size: 1rem;
     color: var(--text-muted);
 }
 
@@ -3383,7 +3431,7 @@ section {
     border-radius: 50px;
     background: var(--cta);
     color: var(--cta-text);
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 600;
 }
 
@@ -3428,13 +3476,13 @@ section {
 }
 
 .ticket-per {
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     color: var(--text-muted);
 }
 
 .event-extras-line {
     margin-top: 0.6rem;
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: var(--text-muted);
 }
 
@@ -3483,22 +3531,16 @@ section {
     }
 
     .event {
-        padding: 3.5rem 0;
-        scroll-margin-top: -30px;
+        padding: 2.25rem 0;
     }
 
     .event-mahjong {
         margin-top: -120px;
-        padding-top: calc(3.5rem + 120px);
-    }
-
-    .event-pickleball {
-        padding-bottom: 6.5rem;
+        padding-top: calc(2.25rem + 120px);
     }
 
     /* Phones and small tablets: title, then the picture, then the details */
-    .event-inner,
-    .event-flip .event-inner {
+    .event-inner {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
             "head"
@@ -3512,6 +3554,8 @@ section {
     }
 
     .event-art {
+        width: min(100%, 420px);
+        justify-self: center;
         border-radius: 22px;
     }
 
@@ -3521,6 +3565,22 @@ section {
 }
 
 @media screen and (max-width: 480px) {
+    .ticket-main {
+        min-width: 0;
+        padding: 0.85rem;
+        overflow-wrap: anywhere;
+    }
+
+    .ticket-cta {
+        padding: 0.55rem 0.75rem;
+    }
+
+    .events-glance-card {
+        gap: 0.625rem;
+        padding: 0.8rem;
+        overflow-wrap: anywhere;
+    }
+
     .ticket-stub {
         flex-basis: 100px;
     }
@@ -3539,7 +3599,9 @@ section {
         font-size: 2rem;
     }
 
-    .event-play-msg {
+    .event-art:not(.is-playing) .event-play-msg {
+        max-height: calc(100% - 90px);
+        overflow: auto;
         top: 12px;
         right: 12px;
         max-width: calc(100% - 106px);
@@ -3551,7 +3613,7 @@ section {
 .mj-tile {
     transform-box: fill-box;
     transform-origin: center;
-    animation: mj-bob 3.2s ease-in-out infinite alternate;
+    animation: mj-bob 1.6s ease-in-out 2 alternate;
 }
 
 .mj-tile-2 {
@@ -3598,7 +3660,7 @@ section {
 }
 
 .gd-sway {
-    animation: gd-sway 3.6s ease-in-out infinite alternate;
+    animation: gd-sway 1.8s ease-in-out 2 alternate;
 }
 
 #garden-bed > g:nth-child(even) .gd-sway {
@@ -3621,26 +3683,26 @@ section {
 .gd-delay-5 { animation-delay: 0.6s !important; }
 
 .gd-cloud-1 {
-    animation: gd-drift 38s linear infinite alternate;
+    animation: gd-drift 2s ease-in-out 2 alternate;
 }
 
 .gd-cloud-2 {
-    animation: gd-drift 52s linear infinite alternate-reverse;
+    animation: gd-drift 2s ease-in-out 2 alternate-reverse;
 }
 
 .gd-sun-glow {
     transform-box: fill-box;
     transform-origin: center;
-    animation: gd-glow 5s ease-in-out infinite alternate;
+    animation: gd-glow 2s ease-in-out 2 alternate;
 }
 
 .gd-butterfly {
-    animation: gd-flutter 16s ease-in-out infinite;
+    animation: gd-flutter 4s ease-in-out 1;
 }
 
 .gd-wing {
     transform-box: fill-box;
-    animation: gd-flap 0.22s ease-in-out infinite alternate;
+    animation: gd-flap 0.22s ease-in-out 18 alternate;
 }
 
 .gd-wing-l {
@@ -3662,8 +3724,8 @@ section {
 }
 
 @keyframes gd-drift {
-    from { transform: translateX(-40px); }
-    to { transform: translateX(70px); }
+    from { transform: translateX(-5px); }
+    to { transform: translateX(5px); }
 }
 
 @keyframes gd-glow {
@@ -3691,17 +3753,17 @@ section {
 .pb-ball {
     transform-box: fill-box;
     transform-origin: center;
-    animation: pb-bounce 0.55s cubic-bezier(0.2, 0.6, 0.4, 1) infinite alternate;
+    animation: pb-bounce 0.55s cubic-bezier(0.2, 0.6, 0.4, 1) 6 alternate;
 }
 
 .pb-ball-spin {
     transform-box: fill-box;
     transform-origin: center;
-    animation: pb-spin 2.5s linear infinite;
+    animation: pb-spin 3.3s linear 1;
 }
 
 .pb-paddle {
-    animation: pb-dip 0.55s cubic-bezier(0.2, 0.6, 0.4, 1) infinite alternate;
+    animation: pb-dip 0.55s cubic-bezier(0.2, 0.6, 0.4, 1) 6 alternate;
 }
 
 @keyframes pb-bounce {

@@ -1,0 +1,1 @@
+{% assign lowest = ev.tickets | sort: "price" | first %}{% if ev.tickets.size > 1 %}From {% endif %}${{ lowest.price }} {{ lowest.per }}
