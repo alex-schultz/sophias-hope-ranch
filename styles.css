@@ -3707,10 +3707,6 @@ section {
     transform-box: fill-box;
 }
 
-.butterfly-pause {
-    display: none;
-}
-
 @media (prefers-reduced-motion: no-preference) {
     .gd-butterfly {
         animation: gd-flutter 16s ease-in-out infinite;
@@ -3718,28 +3714,6 @@ section {
 
     .gd-wing {
         animation: gd-flap 0.22s ease-in-out infinite alternate;
-    }
-
-    .butterfly-pause {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        width: fit-content;
-        margin: 0.75rem auto 0;
-        min-height: 44px;
-        color: var(--brand);
-        font-weight: 600;
-        cursor: pointer;
-    }
-
-    .butterfly-pause input {
-        width: 1rem;
-        height: 1rem;
-        accent-color: var(--brand);
-    }
-
-    .event-illustration:has(.butterfly-pause input:checked) :is(.gd-butterfly, .gd-wing) {
-        animation-play-state: paused;
     }
 }
 
