@@ -3151,9 +3151,13 @@ section {
     align-self: start;
 }
 
-.event-art {
+.event-illustration {
     grid-area: art;
     align-self: center;
+    min-width: 0;
+}
+
+.event-art {
     position: relative;
     aspect-ratio: 4 / 3;
     border-radius: 28px;
@@ -3553,9 +3557,12 @@ section {
         margin-bottom: 0;
     }
 
-    .event-art {
+    .event-illustration {
         width: min(100%, 420px);
         justify-self: center;
+    }
+
+    .event-art {
         border-radius: 22px;
     }
 
@@ -3696,13 +3703,44 @@ section {
     animation: gd-glow 2s ease-in-out 2 alternate;
 }
 
-.gd-butterfly {
-    animation: gd-flutter 4s ease-in-out 1;
-}
-
 .gd-wing {
     transform-box: fill-box;
-    animation: gd-flap 0.22s ease-in-out 18 alternate;
+}
+
+.butterfly-pause {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .gd-butterfly {
+        animation: gd-flutter 16s ease-in-out infinite;
+    }
+
+    .gd-wing {
+        animation: gd-flap 0.22s ease-in-out infinite alternate;
+    }
+
+    .butterfly-pause {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: fit-content;
+        margin: 0.75rem auto 0;
+        min-height: 44px;
+        color: var(--brand);
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .butterfly-pause input {
+        width: 1rem;
+        height: 1rem;
+        accent-color: var(--brand);
+    }
+
+    .event-illustration:has(.butterfly-pause input:checked) :is(.gd-butterfly, .gd-wing) {
+        animation-play-state: paused;
+    }
 }
 
 .gd-wing-l {

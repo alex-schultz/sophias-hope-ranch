@@ -85,23 +85,30 @@ faqs:
             <p class="event-blurb">{{ ev.blurb | escape }}</p>
         </div>
 
-        <div class="event-art">
-            {% case ev.art %}
-            {% when "mahjong" %}{% include event-art-mahjong.html %}
-            {% when "garden" %}{% include event-art-garden.html %}
-            {% when "pickleball" %}{% include event-art-pickleball.html %}
-            {% endcase %}
-            <span class="date-leaf date-leaf-lg" aria-hidden="true">
-                <span class="date-leaf-month">{{ ev.date | date: "%b" }}</span>
-                <span class="date-leaf-day">{{ ev.date | date: "%-d" }}</span>
-                <span class="date-leaf-weekday">{{ ev.date | date: "%a" }}</span>
-            </span>
-            <!-- Shown by script.js, which also gives it something fun to do -->
-            <button type="button" class="event-play" data-play="{{ ev.art }}" hidden>
-                {% case ev.art %}{% when "mahjong" %}Shuffle the tiles{% when "garden" %}Plant a flower{% when "pickleball" %}Play a game{% endcase %}
-            </button>
-            {% if ev.art == "garden" %}<button type="button" class="event-reset" data-play-reset hidden>Reset<span class="sr-only"> the flower bed</span></button>{% endif %}
-            <p class="event-play-msg" data-play-msg role="status" hidden></p>
+        <div class="event-illustration">
+            <div class="event-art">
+                {% case ev.art %}
+                {% when "mahjong" %}{% include event-art-mahjong.html %}
+                {% when "garden" %}{% include event-art-garden.html %}
+                {% when "pickleball" %}{% include event-art-pickleball.html %}
+                {% endcase %}
+                <span class="date-leaf date-leaf-lg" aria-hidden="true">
+                    <span class="date-leaf-month">{{ ev.date | date: "%b" }}</span>
+                    <span class="date-leaf-day">{{ ev.date | date: "%-d" }}</span>
+                    <span class="date-leaf-weekday">{{ ev.date | date: "%a" }}</span>
+                </span>
+                <!-- Shown by script.js, which also gives it something fun to do -->
+                <button type="button" class="event-play" data-play="{{ ev.art }}" hidden>
+                    {% case ev.art %}{% when "mahjong" %}Shuffle the tiles{% when "garden" %}Plant a flower{% when "pickleball" %}Play a game{% endcase %}
+                </button>
+                {% if ev.art == "garden" %}<button type="button" class="event-reset" data-play-reset hidden>Reset<span class="sr-only"> the flower bed</span></button>{% endif %}
+                <p class="event-play-msg" data-play-msg role="status" hidden></p>
+            </div>
+            {% if ev.art == "garden" %}
+            <label class="butterfly-pause">
+                <input type="checkbox"> Pause butterfly
+            </label>
+            {% endif %}
         </div>
 
         <div class="event-body">
